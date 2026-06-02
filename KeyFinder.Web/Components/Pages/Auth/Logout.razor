@@ -1,0 +1,7 @@
+@page "/logout"
+@inject NavigationManager Nav
+
+@code {
+    protected override void OnInitialized()
+        => Nav.NavigateTo("/auth/logout", forceLoad: true);
+}

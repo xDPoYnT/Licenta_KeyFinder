@@ -1,0 +1,382 @@
+@page "/admin"
+@rendermode InteractiveServer
+@attribute [Authorize(Roles = "Admin")]
+@inject AdminService AdminSvc
+@inject PriceUpdateWorker PriceWorker
+@using KeyFinder.Web.Services
+
+<PageTitle>Admin Dashboard — KeyFinder</PageTitle>
+
+@if (_stats is null)
+{
+    <div style="display:flex;align-items:center;justify-content:center;height:300px;">
+        <MudProgressCircular Indeterminate="true" Color="Color.Primary" Size="Size.Large" />
+    </div>
+}
+else
+{
+    <div style="margin-bottom:2rem;">
+        <MudText Typo="Typo.h4" Style="font-weight:800;">
+            <span style="color:#A78BFA">Admin</span> Dashboard
+        </MudText>
+        <MudText Typo="Typo.body2" Style="color:#64748B;">Panou de control KeyFinders Solutions</MudText>
+    </div>
+
+    <MudGrid Class="mb-6">
+        @foreach (var card in _statCards)
+        {
+            <MudItem xs="6" md="3">
+                <MudPaper Elevation="0" Style="background:#1E1E35;border:1px solid #2D2D4E;border-radius:16px;padding:1.25rem;">
+                    <div style="display:flex;align-items:center;gap:12px;margin-bottom:10px;">
+                        <div style="width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;background:@card.Bg;">
+                            <span class="mud-icon-root mud-icon-default mud-svg-icon" style="color:@card.Color;font-size:20px;">
+                                <MudIcon Icon="@card.Icon" />
+                            </span>
+                        </div>
+                        <MudText Typo="Typo.caption" Style="color:#64748B;text-transform:uppercase;letter-spacing:.8px;">@card.Label</MudText>
+                    </div>
+                    <div style="font-size:2rem;font-weight:800;color:@card.Color;">@card.Value</div>
+                </MudPaper>
+            </MudItem>
+        }
+    </MudGrid>
+
+    <MudGrid>
+        <MudItem xs="12" md="7">
+            <MudPaper Elevation="0" Style="background:#1E1E35;border:1px solid #2D2D4E;border-radius:16px;padding:1.5rem;">
+                <MudText Typo="Typo.h6" Style="font-weight:600;margin-bottom:1rem;">Activitate Recenta</MudText>
+                @if (_stats.RecentActivity.Count == 0)
+                {
+                    <MudText Typo="Typo.body2" Style="color:#475569;">Nicio activitate inregistrata inca.</MudText>
+                }
+                else
+                {
+                    <MudTable Items="_stats.RecentActivity" Dense="true" Hover="true"
+                              Style="background:transparent;" Elevation="0">
+                        <HeaderContent>
+                            <MudTh>Utilizator</MudTh>
+                            <MudTh>Tip</MudTh>
+                            <MudTh>Joc</MudTh>
+                            <MudTh>Data</MudTh>
+                        </HeaderContent>
+                        <RowTemplate>
+                            <MudTd>
+                                <span style="font-size:13px;color:#E2E8F0;">@(context.User?.DisplayName ?? context.User?.Email ?? "—")</span>
+                            </MudTd>
+                            <MudTd>
+                                <span style="font-size:12px;background:@GetTypeBg(context.Type);color:@GetTypeColor(context.Type);border-radius:6px;padding:2px 8px;">
+                                    @GetTypeLabel(context.Type)
+                                </span>
+                            </MudTd>
+                            <MudTd>
+                                <span style="font-size:13px;color:#94A3B8;">@(context.Game?.Title ?? "—")</span>
+                            </MudTd>
+                            <MudTd>
+                                <span style="font-size:12px;color:#475569;">@context.CreatedAt.ToString("dd.MM.yy HH:mm")</span>
+                            </MudTd>
+                        </RowTemplate>
+                    </MudTable>
+                }
+            </MudPaper>
+        </MudItem>
+
+        <MudItem xs="12" md="5">
+            <MudPaper Elevation="0" Style="background:#1E1E35;border:1px solid #2D2D4E;border-radius:16px;padding:1.5rem;margin-bottom:1rem;">
+                <MudText Typo="Typo.h6" Style="font-weight:600;margin-bottom:1rem;">Top Jocuri Vizualizate</MudText>
+                @if (_stats.TopGames.Count == 0)
+                {
+                    <MudText Typo="Typo.body2" Style="color:#475569;">Date insuficiente.</MudText>
+                }
+                @foreach (var item in _stats.TopGames.Select((g,i) => new { g, i }))
+                {
+                    <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;">
+                        <span style="width:22px;height:22px;border-radius:6px;background:#2D2D4E;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:#A78BFA;flex-shrink:0;">@(item.i+1)</span>
+                        <span style="flex:1;font-size:13px;color:#E2E8F0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">@item.g.Title</span>
+                        <span style="font-size:12px;color:#10B981;font-weight:600;">@item.g.Count vizualizari</span>
+                    </div>
+                }
+            </MudPaper>
+
+            <MudPaper Elevation="0" Style="background:#1E1E35;border:1px solid #2D2D4E;border-radius:16px;padding:1.5rem;">
+                <MudText Typo="Typo.h6" Style="font-weight:600;margin-bottom:1rem;">Activitate dupa Tip</MudText>
+                @foreach (var kv in _stats.ActivityByType)
+                {
+                    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+                        <span style="font-size:13px;color:#94A3B8;">@GetTypeLabel(kv.Key)</span>
+                        <span style="font-size:13px;font-weight:700;color:#A78BFA;">@kv.Value</span>
+                    </div>
+                }
+            </MudPaper>
+        </MudItem>
+    </MudGrid>
+
+    <div style="margin-top:1.5rem;display:flex;gap:12px;flex-wrap:wrap;">
+        <MudButton Href="/admin/users" Variant="Variant.Filled" Color="Color.Primary"
+                   StartIcon="@Icons.Material.Filled.People">
+            Gestioneaza Utilizatori
+        </MudButton>
+        <MudButton Href="/admin/games" Variant="Variant.Filled" Color="Color.Success"
+                   StartIcon="@Icons.Material.Filled.VideogameAsset">
+            Jocuri &amp; Prețuri
+        </MudButton>
+        <MudButton OnClick="Refresh" Variant="Variant.Outlined" Color="Color.Secondary"
+                   StartIcon="@Icons.Material.Filled.Refresh" Disabled="_loading">
+            Reincarca Date
+        </MudButton>
+        <MudButton OnClick="TriggerScrape" Variant="Variant.Filled"
+                   Style="background:#7C3AED;color:#fff;"
+                   StartIcon="@Icons.Material.Filled.CloudSync"
+                   Disabled="@(PriceWorker.IsRunning || _scraping)">
+            @(PriceWorker.IsRunning || _scraping ? "Actualizare în curs..." : "Actualizează Toate Prețurile")
+        </MudButton>
+    </div>
+
+    @* ── Price Worker Status Panel ───────────────────────────────────────────── *@
+    <MudPaper Elevation="0" Style="background:#1E1E35;border:1px solid #2D2D4E;border-radius:16px;padding:1.5rem;margin-top:1.5rem;">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1rem;flex-wrap:wrap;gap:8px;">
+            <MudText Typo="Typo.h6" Style="font-weight:600;">
+                <MudIcon Icon="@Icons.Material.Filled.CloudSync" Style="vertical-align:middle;margin-right:6px;color:#A78BFA;" />
+                Status Actualizare Prețuri
+            </MudText>
+            @if (PriceWorker.IsRunning)
+            {
+                <div style="display:flex;align-items:center;gap:8px;">
+                    <MudProgressCircular Size="Size.Small" Indeterminate="true" Color="Color.Primary" />
+                    <span style="color:#A78BFA;font-size:13px;font-weight:600;">Scraping în curs...</span>
+                </div>
+            }
+            else if (PriceWorker.LastRunAt.HasValue)
+            {
+                <span style="font-size:12px;color:#475569;">Ultima rulare: @PriceWorker.LastRunAt.Value.ToString("dd.MM.yyyy HH:mm")</span>
+            }
+            else
+            {
+                <span style="font-size:12px;color:#475569;">Nu a rulat încă</span>
+            }
+        </div>
+
+        @if (PriceWorker.LastResult is {} res)
+        {
+            <MudGrid Class="mb-3">
+                <MudItem xs="6" sm="3">
+                    <div style="background:#12121E;border:1px solid #2D2D4E;border-radius:10px;padding:.75rem;text-align:center;">
+                        <div style="font-size:1.6rem;font-weight:800;color:#10B981;">@res.Updated</div>
+                        <div style="font-size:11px;color:#64748B;text-transform:uppercase;">Actualizate</div>
+                    </div>
+                </MudItem>
+                <MudItem xs="6" sm="3">
+                    <div style="background:#12121E;border:1px solid #2D2D4E;border-radius:10px;padding:.75rem;text-align:center;">
+                        <div style="font-size:1.6rem;font-weight:800;color:#94A3B8;">@res.Unchanged</div>
+                        <div style="font-size:11px;color:#64748B;text-transform:uppercase;">Nemodificate</div>
+                    </div>
+                </MudItem>
+                <MudItem xs="6" sm="3">
+                    <div style="background:#12121E;border:1px solid #2D2D4E;border-radius:10px;padding:.75rem;text-align:center;">
+                        <div style="font-size:1.6rem;font-weight:800;color:#EF4444;">@res.Failed</div>
+                        <div style="font-size:11px;color:#64748B;text-transform:uppercase;">Eșuate</div>
+                    </div>
+                </MudItem>
+                <MudItem xs="6" sm="3">
+                    <div style="background:#12121E;border:1px solid #2D2D4E;border-radius:10px;padding:.75rem;text-align:center;">
+                        <div style="font-size:1.6rem;font-weight:800;color:#3B82F6;">@res.TotalStores</div>
+                        <div style="font-size:11px;color:#64748B;text-transform:uppercase;">Înregistrări</div>
+                    </div>
+                </MudItem>
+            </MudGrid>
+
+            @if (res.Details.Count > 0)
+            {
+                @* ── Probleme detectate (eșuate + nemodificate) ─────────────────── *@
+                var failed    = res.Details.Where(d => d.Status == "failed").ToList();
+                var unchanged = res.Details.Where(d => d.Status == "unchanged").ToList();
+                var updated   = res.Details.Where(d => d.Status == "updated").ToList();
+
+                @if (failed.Count > 0)
+                {
+                    <div style="background:rgba(239,68,68,.06);border:1px solid rgba(239,68,68,.25);border-radius:12px;padding:1rem;margin-bottom:1rem;">
+                        <div style="display:flex;align-items:center;gap:8px;margin-bottom:.75rem;">
+                            <MudIcon Icon="@Icons.Material.Filled.ErrorOutline" Style="color:#EF4444;" Size="Size.Small" />
+                            <span style="font-weight:700;color:#EF4444;font-size:13px;">@failed.Count înregistrări EȘUATE — prețul nu a putut fi obținut</span>
+                        </div>
+                        @foreach (var grp in failed.GroupBy(d => d.GameTitle))
+                        {
+                            <div style="margin-bottom:4px;">
+                                <span style="font-size:12px;font-weight:600;color:#E2E8F0;">@grp.Key</span>
+                                <span style="font-size:11px;color:#64748B;margin-left:6px;">→ @string.Join(", ", grp.Select(d => d.StoreName))</span>
+                            </div>
+                        }
+                    </div>
+                }
+
+                @if (unchanged.Count > 0)
+                {
+                    <details style="margin-bottom:1rem;">
+                        <summary style="cursor:pointer;background:rgba(100,116,139,.08);border:1px solid rgba(100,116,139,.2);border-radius:10px;padding:.6rem 1rem;font-size:13px;color:#94A3B8;font-weight:600;list-style:none;display:flex;align-items:center;gap:8px;">
+                            <MudIcon Icon="@Icons.Material.Filled.HorizontalRule" Style="color:#64748B;" Size="Size.Small" />
+                            @unchanged.Count înregistrări nemodificate (preț identic) — click pentru detalii
+                        </summary>
+                        <div style="padding:.75rem;border:1px solid rgba(100,116,139,.15);border-top:none;border-radius:0 0 10px 10px;">
+                            @foreach (var grp in unchanged.GroupBy(d => d.GameTitle))
+                            {
+                                <div style="margin-bottom:3px;font-size:12px;">
+                                    <span style="color:#E2E8F0;font-weight:500;">@grp.Key</span>
+                                    <span style="color:#475569;margin-left:6px;">→ @string.Join(", ", grp.Select(d => d.StoreName))</span>
+                                </div>
+                            }
+                        </div>
+                    </details>
+                }
+
+                @if (updated.Count > 0)
+                {
+                    <div style="margin-bottom:.5rem;font-size:12px;font-weight:600;color:#10B981;display:flex;align-items:center;gap:6px;">
+                        <MudIcon Icon="@Icons.Material.Filled.TrendingUp" Size="Size.Small" Style="color:#10B981;" />
+                        @updated.Count prețuri actualizate cu succes:
+                    </div>
+                    <MudTable Items="@updated.Take(30)" Dense="true" Hover="true"
+                              Style="background:transparent;" Elevation="0">
+                        <HeaderContent>
+                            <MudTh>Joc</MudTh>
+                            <MudTh>Magazin</MudTh>
+                            <MudTh>Vechi (RON)</MudTh>
+                            <MudTh>Nou (RON)</MudTh>
+                            <MudTh>Δ</MudTh>
+                            <MudTh>Sursă</MudTh>
+                        </HeaderContent>
+                        <RowTemplate>
+                            <MudTd><span style="font-size:12px;color:#E2E8F0;">@context.GameTitle</span></MudTd>
+                            <MudTd><span style="font-size:12px;color:#94A3B8;">@context.StoreName</span></MudTd>
+                            <MudTd><span style="font-size:12px;color:#64748B;">@context.OldPrice?.ToString("F2")</span></MudTd>
+                            <MudTd><span style="font-size:12px;color:#A78BFA;font-weight:600;">@context.NewPrice?.ToString("F2")</span></MudTd>
+                            <MudTd>
+                                @if (context.OldPrice.HasValue && context.NewPrice.HasValue)
+                                {
+                                    var delta = context.NewPrice.Value - context.OldPrice.Value;
+                                    var col   = delta < 0 ? "#10B981" : "#EF4444";
+                                    var sign  = delta < 0 ? "▼" : "▲";
+                                    <span style="font-size:11px;color:@col;font-weight:600;">@sign @Math.Abs(delta).ToString("F2")</span>
+                                }
+                            </MudTd>
+                            <MudTd><span style="font-size:11px;color:@SourceColor(context.Source);background:@SourceBg(context.Source);border-radius:5px;padding:2px 7px;">@context.Source</span></MudTd>
+                        </RowTemplate>
+                    </MudTable>
+                    @if (updated.Count > 30)
+                    {
+                        <MudText Typo="Typo.caption" Style="color:#475569;margin-top:6px;display:block;">... și @(updated.Count - 30) actualizări suplimentare</MudText>
+                    }
+                }
+            }
+        }
+        else
+        {
+            <MudText Typo="Typo.body2" Style="color:#475569;">
+                Prețurile se actualizează automat la fiecare 6 ore. Apasă butonul de mai sus pentru o actualizare manuală.
+            </MudText>
+        }
+    </MudPaper>
+}
+
+@code {
+    private DashboardStats? _stats;
+    private bool            _loading  = false;
+    private bool            _scraping = false;
+
+    private record StatCard(string Label, string Value, string Icon, string Color, string Bg);
+    private List<StatCard> _statCards = [];
+
+    protected override async Task OnInitializedAsync() => await LoadAsync();
+
+    private async Task Refresh()
+    {
+        _loading = true;
+        await LoadAsync();
+        _loading = false;
+    }
+
+    private async Task TriggerScrape()
+    {
+        if (_scraping || PriceWorker.IsRunning) return;
+        _scraping = true;
+        StateHasChanged();
+
+        // Porneste in background si polling progres la fiecare 2s
+        _ = Task.Run(async () =>
+        {
+            try { await PriceWorker.RunRoundAsync(); }
+            catch { /* loggat intern */ }
+        });
+
+        // Polling pana termina
+        while (PriceWorker.IsRunning || _scraping)
+        {
+            await Task.Delay(2000);
+            await InvokeAsync(StateHasChanged);
+            if (!PriceWorker.IsRunning) break;
+        }
+
+        _scraping = false;
+        await LoadAsync();
+        await InvokeAsync(StateHasChanged);
+    }
+
+    private static string SourceColor(string src) => src switch
+    {
+        "Steam API"   => "#38BDF8",
+        "SteamSpy"    => "#7DD3FC",
+        "AllKeyShop"  => "#F97316",
+        "Kinguin API" => "#F59E0B",
+        "Eneba HTML"  => "#F472B6",
+        _             => "#64748B"
+    };
+
+    private static string SourceBg(string src) => src switch
+    {
+        "Steam API"   => "rgba(56,189,248,.12)",
+        "AllKeyShop"  => "rgba(249,115,22,.15)",
+        "Kinguin API" => "rgba(245,158,11,.12)",
+        "Eneba HTML"  => "rgba(244,114,182,.12)",
+        _             => "rgba(100,116,139,.08)"
+    };
+
+    private async Task LoadAsync()
+    {
+        _stats = await AdminSvc.GetDashboardStatsAsync();
+        _statCards =
+        [
+            new("Utilizatori", _stats.TotalUsers.ToString(),    Icons.Material.Filled.People,          "#A78BFA", "rgba(124,58,237,.12)"),
+            new("Jocuri",      _stats.TotalGames.ToString(),    Icons.Material.Filled.VideogameAsset,  "#10B981", "rgba(16,185,129,.12)"),
+            new("Activitati",  _stats.TotalActivity.ToString(), Icons.Material.Filled.Timeline,        "#3B82F6", "rgba(59,130,246,.12)"),
+            new("Wishlist",    _stats.TotalWishlist.ToString(), Icons.Material.Filled.Favorite,        "#F59E0B", "rgba(245,158,11,.12)"),
+        ];
+    }
+
+    private static string GetTypeLabel(ActivityType t) => t switch
+    {
+        ActivityType.AffiliateLinkClick => "Click Afiliat",
+        ActivityType.WishlistAdd        => "Wishlist +",
+        ActivityType.WishlistRemove     => "Wishlist -",
+        ActivityType.GameView           => "Vizualizare",
+        ActivityType.PriceAlert         => "Alerta Pret",
+        _                               => t.ToString()
+    };
+
+    private static string GetTypeColor(ActivityType t) => t switch
+    {
+        ActivityType.AffiliateLinkClick => "#10B981",
+        ActivityType.WishlistAdd        => "#F59E0B",
+        ActivityType.WishlistRemove     => "#EF4444",
+        ActivityType.GameView           => "#3B82F6",
+        ActivityType.PriceAlert         => "#A78BFA",
+        _                               => "#94A3B8"
+    };
+
+    private static string GetTypeBg(ActivityType t) => t switch
+    {
+        ActivityType.AffiliateLinkClick => "rgba(16,185,129,.15)",
+        ActivityType.WishlistAdd        => "rgba(245,158,11,.15)",
+        ActivityType.WishlistRemove     => "rgba(239,68,68,.15)",
+        ActivityType.GameView           => "rgba(59,130,246,.15)",
+        ActivityType.PriceAlert         => "rgba(167,139,250,.15)",
+        _                               => "rgba(100,116,139,.15)"
+    };
+}

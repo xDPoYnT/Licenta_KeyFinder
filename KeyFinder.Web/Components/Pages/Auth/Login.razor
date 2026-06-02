@@ -1,0 +1,105 @@
+@page "/login"
+
+<PageTitle>Autentificare — KeyFinder</PageTitle>
+
+<div style="min-height:100vh;display:flex;align-items:center;justify-content:center;background:#0F0F1A;padding:1rem;">
+    <div id="loginBox" style="background:#1E1E35;border:1px solid #2D2D4E;border-radius:20px;padding:2.5rem;width:100%;max-width:420px;">
+
+        <div style="text-align:center;margin-bottom:2rem;">
+            <a href="/" style="text-decoration:none;">
+                <div style="font-size:2.2rem;font-weight:800;letter-spacing:-1px;margin-bottom:6px;">
+                    <span style="color:#A78BFA">Key</span><span style="color:#10B981">Finder</span>
+                </div>
+            </a>
+            <p style="color:#64748B;margin:0;font-size:14px;">Autentifica-te in contul tau</p>
+        </div>
+
+        <div id="errBox" style="display:none;background:rgba(239,68,68,.12);border:1px solid rgba(239,68,68,.35);border-radius:10px;padding:12px 16px;color:#FCA5A5;font-size:14px;margin-bottom:18px;"></div>
+
+        <div style="display:flex;flex-direction:column;gap:16px;">
+            <div>
+                <label style="font-size:11px;color:#94A3B8;text-transform:uppercase;letter-spacing:.8px;display:block;margin-bottom:7px;font-weight:600;">Email</label>
+                <input id="loginEmail" type="email" autocomplete="email"
+                       style="width:100%;background:#0F0F1A;border:1.5px solid #2D2D4E;border-radius:10px;padding:13px 15px;color:#E2E8F0;font-size:14px;outline:none;box-sizing:border-box;font-family:inherit;"
+                       placeholder="admin@keyfinder.ro" />
+            </div>
+            <div>
+                <label style="font-size:11px;color:#94A3B8;text-transform:uppercase;letter-spacing:.8px;display:block;margin-bottom:7px;font-weight:600;">Parola</label>
+                <input id="loginPassword" type="password" autocomplete="current-password"
+                       style="width:100%;background:#0F0F1A;border:1.5px solid #2D2D4E;border-radius:10px;padding:13px 15px;color:#E2E8F0;font-size:14px;outline:none;box-sizing:border-box;font-family:inherit;"
+                       placeholder="••••••" />
+            </div>
+            <button id="loginBtn" onclick="doLogin()"
+                    style="width:100%;background:linear-gradient(135deg,#7C3AED,#5B21B6);color:#fff;border:none;border-radius:10px;padding:14px;font-size:15px;font-weight:700;cursor:pointer;letter-spacing:.4px;font-family:inherit;">
+                Autentificare
+            </button>
+        </div>
+
+        <div style="border-top:1px solid #2D2D4E;margin:22px 0 18px;"></div>
+        <p style="text-align:center;color:#64748B;font-size:14px;margin:0 0 16px;">
+            Nu ai cont?
+            <a href="/register" style="color:#A78BFA;font-weight:600;text-decoration:none;">Creeaza unul gratuit</a>
+        </p>
+        <div style="background:rgba(124,58,237,.08);border:1px solid rgba(124,58,237,.2);border-radius:10px;padding:13px 16px;font-size:13px;color:#94A3B8;text-align:center;line-height:1.7;">
+            <strong style="color:#A78BFA;">Cont Admin Demo</strong><br />
+            admin@keyfinder.ro<br />
+            <span style="color:#E2E8F0;font-weight:600;">admin123</span>
+        </div>
+    </div>
+</div>
+
+<script>
+async function doLogin() {
+    var email    = document.getElementById('loginEmail').value.trim();
+    var password = document.getElementById('loginPassword').value;
+    var btn      = document.getElementById('loginBtn');
+    var errBox   = document.getElementById('errBox');
+
+    if (!email || !password) {
+        errBox.textContent = 'Completeaza email-ul si parola.';
+        errBox.style.display = 'block';
+        return;
+    }
+
+    btn.disabled = true;
+    btn.textContent = 'Se autentifica...';
+    errBox.style.display = 'none';
+
+    try {
+        var body = 'email=' + encodeURIComponent(email) +
+                   '&password=' + encodeURIComponent(password) +
+                   '&returnUrl=';
+
+        var resp = await fetch('/auth/login', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+            body: body,
+            credentials: 'include',
+            redirect: 'manual'
+        });
+
+        // 200 = success (our HTML response with cookie already set)
+        // opaqueredirect = the 302 was blocked by redirect:'manual' but cookie is set
+        if (resp.ok || resp.type === 'opaqueredirect' || resp.status === 0 || resp.status === 302) {
+            window.location.replace('/');
+        } else {
+            errBox.textContent = 'Email sau parola incorecta.';
+            errBox.style.display = 'block';
+            btn.disabled = false;
+            btn.textContent = 'Autentificare';
+        }
+    } catch(e) {
+        // Network error or redirect — try navigating anyway (cookie may be set)
+        window.location.replace('/');
+    }
+}
+
+document.addEventListener('keydown', function(e) {
+    if (e.key === 'Enter') doLogin();
+});
+</script>
+
+@code {
+    [SupplyParameterFromQuery] public string? ReturnUrl { get; set; }
+    [SupplyParameterFromQuery] public string? Error     { get; set; }
+}

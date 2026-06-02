@@ -1,0 +1,33 @@
+/* KeyFinder — Global Dark Theme */
+*, *::before, *::after { box-sizing: border-box; }
+
+html, body {
+    background: #0F0F1A !important;
+    color: #E2E8F0;
+    font-family: 'Inter', 'Segoe UI', sans-serif;
+    -webkit-font-smoothing: antialiased;
+}
+
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: #1A1A2E; }
+::-webkit-scrollbar-thumb { background: #7C3AED; border-radius: 3px; }
+
+/* MudBlazor overrides for our dark palette */
+.mud-drawer { background: #16162A !important; border-right: 1px solid #2D2D4E !important; }
+.mud-appbar  { background: #16162A !important; border-bottom: 1px solid #2D2D4E !important; }
+.mud-main-content { background: #0F0F1A !important; }
+.mud-nav-link.active { background: rgba(124,58,237,.18) !important; color: #A78BFA !important; }
+.mud-table-root { background: transparent !important; }
+.mud-table-cell { border-color: #2D2D4E !important; }
+
+.kf-game-card:hover {
+    transform: translateY(-4px);
+    border-color: #7C3AED !important;
+    box-shadow: 0 8px 32px rgba(124,58,237,.18) !important;
+}
+
+@keyframes fadeUp {
+    from { opacity:0; transform:translateY(14px); }
+    to   { opacity:1; transform:translateY(0);    }
+}
+.mud-container > * { animation: fadeUp .35s ease both; }

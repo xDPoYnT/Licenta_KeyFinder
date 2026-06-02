@@ -1,0 +1,99 @@
+@page "/games"
+@using KeyFinder.Web.Models
+@using KeyFinder.Web.Services
+@using KeyFinder.Web.Components.Shared
+@inject GameService GameSvc
+@rendermode InteractiveServer
+
+<PageTitle>Toate Jocurile — KeyFinder</PageTitle>
+
+<MudText Typo="Typo.h4" Style="font-weight:700;margin-bottom:4px;">Toate Jocurile</MudText>
+<MudText Typo="Typo.body2" Style="color:#64748B;margin-bottom:1.5rem;">@_all.Count titluri urmărite</MudText>
+
+<MudPaper Style="background:#1A1A2E;border:1px solid #2D2D4E;border-radius:12px;padding:1rem;margin-bottom:1.5rem;display:flex;flex-wrap:wrap;gap:12px;align-items:center;" Elevation="0">
+    <MudTextField @bind-Value="_search" Placeholder="Filtrează jocuri..."
+                  Adornment="Adornment.Start" AdornmentIcon="@Icons.Material.Filled.FilterList"
+                  Variant="Variant.Outlined" Dense="true" Style="min-width:260px;"
+                  Immediate="true" />
+    <MudSelect T="string" @bind-Value="_genre" Label="Gen" Variant="Variant.Outlined"
+               Dense="true" Style="min-width:160px;">
+        <MudSelectItem Value="@("")">Toate genurile</MudSelectItem>
+        @foreach (var g in _genres)
+        { <MudSelectItem Value="@g">@g</MudSelectItem> }
+    </MudSelect>
+    <MudSelect T="string" @bind-Value="_sort" Label="Sortare" Variant="Variant.Outlined"
+               Dense="true" Style="min-width:220px;">
+        <MudSelectItem Value="@("gvi")">GVI descrescător</MudSelectItem>
+        <MudSelectItem Value="@("price_asc")">Preț: cel mai mic</MudSelectItem>
+        <MudSelectItem Value="@("price_desc")">Preț: cel mai mare</MudSelectItem>
+        <MudSelectItem Value="@("metacritic")">Metacritic descrescător</MudSelectItem>
+        <MudSelectItem Value="@("title")">Titlu A–Z</MudSelectItem>
+        <MudSelectItem Value="@("title_desc")">Titlu Z–A</MudSelectItem>
+        <MudSelectItem Value="@("hours")">Ore gameplay (desc)</MudSelectItem>
+    </MudSelect>
+    <MudText Typo="Typo.caption" Style="color:#64748B;">@Filtered.Count() titluri</MudText>
+</MudPaper>
+
+@if (_loading)
+{
+    <MudProgressCircular Indeterminate="true" Color="Color.Primary" Style="display:block;margin:4rem auto;" />
+}
+else
+{
+    <MudGrid>
+        @foreach (var game in Filtered)
+        {
+            <MudItem xs="12" sm="6" md="4" lg="3">
+                <GameCard Game="game" EditionCount="_editionCounts.GetValueOrDefault(game.Title, 1)" />
+            </MudItem>
+        }
+    </MudGrid>
+
+    @if (!Filtered.Any())
+    {
+        <MudAlert Severity="Severity.Info">Niciun joc nu corespunde filtrelor selectate.</MudAlert>
+    }
+}
+
+@code {
+    private string _search = "";
+    private string _genre  = "";
+    private string _sort   = "gvi";
+    private bool   _loading = true;
+    private List<Game>   _all    = [];
+    private List<string> _genres = [];
+    private Dictionary<string, int> _editionCounts = [];
+
+    private IEnumerable<Game> Filtered
+    {
+        get
+        {
+            var list = _all.AsEnumerable();
+            if (!string.IsNullOrWhiteSpace(_search))
+                list = list.Where(g => g.Title.Contains(_search, StringComparison.OrdinalIgnoreCase)
+                                    || g.Genre.Contains(_search, StringComparison.OrdinalIgnoreCase));
+            if (!string.IsNullOrWhiteSpace(_genre))
+                list = list.Where(g => g.Genre == _genre);
+            return _sort switch
+            {
+                "price_asc"  => list.OrderBy(g => GameService.GetLowestPrice(g)?.CurrentPrice ?? 9999),
+                "price_desc" => list.OrderByDescending(g => GameService.GetLowestPrice(g)?.CurrentPrice ?? 0),
+                "gvi"        => list.OrderByDescending(g => GameService.GetLowestPrice(g)?.GameplayValueIndex ?? 0),
+                "metacritic" => list.OrderByDescending(g => g.MetacriticScore ?? 0),
+                "title"      => list.OrderBy(g => g.Title),
+                "title_desc" => list.OrderByDescending(g => g.Title),
+                "hours"      => list.OrderByDescending(g => g.EstimatedGameplayHours),
+                _            => list
+            };
+        }
+    }
+
+    protected override async Task OnInitializedAsync()
+    {
+        var all = await GameSvc.GetAllAsync();
+        _editionCounts = all.GroupBy(g => g.Title).ToDictionary(g => g.Key, g => g.Count());
+        _all    = await GameSvc.GetGroupedByTitleAsync();
+        _genres = _all.Select(g => g.Genre).Distinct().OrderBy(g => g).ToList();
+        _loading = false;
+    }
+}

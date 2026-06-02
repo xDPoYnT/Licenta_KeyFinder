@@ -1,0 +1,115 @@
+@page "/about"
+<PageTitle>Despre Proiect — KeyFinder</PageTitle>
+
+<MudText Typo="Typo.h4" Style="font-weight:700;margin-bottom:1.5rem;">Despre KeyFinder</MudText>
+
+<MudGrid Spacing="4">
+    <MudItem xs="12" md="8">
+        <MudPaper Style="background:#1A1A2E;border:1px solid #2D2D4E;border-radius:16px;padding:1.75rem;" Elevation="0">
+            <MudText Typo="Typo.h5" Style="font-weight:600;margin-bottom:1rem;">Contextul Academic</MudText>
+            <MudText Typo="Typo.body1" Style="color:#94A3B8;line-height:1.7;margin-bottom:1.25rem;">
+                <strong style="color:#E2E8F0;">KeyFinder</strong> este proiectul de licență la
+                <strong style="color:#E2E8F0;">Universitatea Româno-Americană</strong>,
+                specializarea <em>Informatică Economică</em> (2025–2026).
+                Platforma combină ingineria software cu analiza economică pentru a oferi utilizatorilor
+                un instrument inteligent de decizie în domeniul achizițiilor de jocuri video.
+            </MudText>
+
+            <MudDivider Class="mb-4" />
+
+            <MudText Typo="Typo.h5" Style="font-weight:600;margin-bottom:1rem;">Contribuția Originală: GVI</MudText>
+            <MudText Typo="Typo.body1" Style="color:#94A3B8;line-height:1.7;margin-bottom:1rem;">
+                Noutatea principală este <strong style="color:#E2E8F0;">Indicele de Valoare Gameplay (GVI)</strong> —
+                un indicator economic original care aplică principii de <em>eficiență cost-utilitate</em>:
+            </MudText>
+            <div style="background:rgba(124,58,237,.1);border:1px solid rgba(124,58,237,.3);border-radius:12px;padding:1rem;text-align:center;margin-bottom:1rem;">
+                <code style="font-size:20px;font-weight:700;color:#A78BFA;">GVI = Ore de Gameplay ÷ Preț (RON)</code>
+            </div>
+            <MudText Typo="Typo.body2" Style="color:#64748B;">
+                Spre deosebire de simpla comparare a prețurilor, GVI normalizează valoarea față de
+                utilitatea reală (ore de entertainment), permițând un ROI real și măsurabil pentru
+                bugetul de divertisment al utilizatorului.
+            </MudText>
+
+            <MudDivider Class="my-4" />
+
+            <MudText Typo="Typo.h6" Style="font-weight:600;margin-bottom:1rem;">Exemplu numeric</MudText>
+            <MudSimpleTable Style="background:transparent;" Dense="true">
+                <thead>
+                    <tr style="color:#64748B;font-size:12px;">
+                        <th>Joc</th><th>Ore</th><th>Preț (CDKeys)</th><th>GVI</th><th>Cost/oră</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var ex in _examples)
+                    {
+                        <tr>
+                            <td style="font-weight:500;">@ex.Title</td>
+                            <td style="color:#94A3B8;">@ex.Hours h</td>
+                            <td style="color:#94A3B8;">@ex.Price RON</td>
+                            <td><span style="color:@ex.Color;font-weight:700;">@ex.Gvi</span></td>
+                            <td style="color:#94A3B8;">@ex.CostH RON/h</td>
+                        </tr>
+                    }
+                </tbody>
+            </MudSimpleTable>
+        </MudPaper>
+    </MudItem>
+
+    <MudItem xs="12" md="4">
+        <MudPaper Style="background:#1A1A2E;border:1px solid #2D2D4E;border-radius:16px;padding:1.5rem;margin-bottom:1rem;" Elevation="0">
+            <MudText Typo="Typo.h6" Style="font-weight:600;margin-bottom:1rem;">Stack Tehnologic</MudText>
+            @foreach (var t in _techStack)
+            {
+                <div style="display:flex;align-items:flex-start;gap:10px;margin-bottom:12px;background:#0F0F1A;border-radius:8px;padding:10px 12px;">
+                    <span style="font-size:18px;">@t.Emoji</span>
+                    <div>
+                        <MudText Typo="Typo.body2" Style="font-weight:600;">@t.Name</MudText>
+                        <MudText Typo="Typo.caption" Style="color:#64748B;">@t.Desc</MudText>
+                    </div>
+                </div>
+            }
+        </MudPaper>
+
+        <MudPaper Style="background:#1A1A2E;border:1px solid #2D2D4E;border-radius:16px;padding:1.5rem;" Elevation="0">
+            <MudText Typo="Typo.h6" Style="font-weight:600;margin-bottom:1rem;">Clean Architecture</MudText>
+            @foreach (var item in _layers.Select((l,i)=> new { l, i }))
+            {
+                <div style="display:flex;gap:10px;background:#0F0F1A;border-left:3px solid @item.l.Color;border-radius:0 8px 8px 0;padding:8px 12px;margin-bottom:8px;">
+                    <div style="width:24px;height:24px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;background:@(item.l.Color+"22");color:@item.l.Color;flex-shrink:0;">@(item.i+1)</div>
+                    <div>
+                        <span style="font-size:14px;font-weight:600;color:@item.l.Color;">@item.l.Name</span>
+                        <MudText Typo="Typo.caption" Style="color:#64748B;">@item.l.Desc</MudText>
+                    </div>
+                </div>
+            }
+        </MudPaper>
+    </MudItem>
+</MudGrid>
+
+@code {
+    private readonly (string Title, int Hours, string Price, string Gvi, string CostH, string Color)[] _examples =
+    [
+        ("The Witcher 3", 100, "38.50", "2.597", "0.39", "#10B981"),
+        ("Stardew Valley", 60, "19.00", "3.158", "0.32", "#10B981"),
+        ("Cyberpunk 2077", 70, "75.00", "0.933", "1.07", "#F59E0B"),
+        ("Elden Ring",     80, "115.00","0.696", "1.44", "#F59E0B"),
+    ];
+
+    private readonly (string Emoji, string Name, string Desc)[] _techStack =
+    [
+        ("⚡", "Blazor Web App (.NET 9)", "Frontend C# cu Server-Side Rendering și SignalR"),
+        ("🗄️", "Entity Framework Core 9", "ORM cu migrații automate + SQLite"),
+        ("🎨", "MudBlazor 7", "Componente Material Design, Dark Theme"),
+        ("🕸️", "HtmlAgilityPack", "Motor de scraping HTML cu XPath"),
+        ("⏱️", "IHostedService", "Background worker — actualizare prețuri la 6h"),
+    ];
+
+    private readonly (string Name, string Desc, string Color)[] _layers =
+    [
+        ("Domain",         "Entități pure: Game, Store, PriceRecord",             "#7C3AED"),
+        ("Application",    "Interfețe, DTO-uri, GameService",                     "#3B82F6"),
+        ("Infrastructure", "EF Core, scrapers (Steam/Kinguin/CDKeys), Worker",    "#F59E0B"),
+        ("Web (Blazor)",   "Componente Razor, pagini UI, Program.cs",             "#10B981"),
+    ];
+}

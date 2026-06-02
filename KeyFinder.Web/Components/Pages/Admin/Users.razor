@@ -1,0 +1,136 @@
+@page "/admin/users"
+@rendermode InteractiveServer
+@attribute [Authorize(Roles = "Admin")]
+@inject AdminService AdminSvc
+@inject ISnackbar    Snackbar
+
+<PageTitle>Gestionare Utilizatori — KeyFinder Admin</PageTitle>
+
+<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:2rem;flex-wrap:wrap;gap:12px;">
+    <div>
+        <MudText Typo="Typo.h4" Style="font-weight:800;">
+            <span style="color:#A78BFA">Utilizatori</span> Inregistrati
+        </MudText>
+        <MudText Typo="Typo.body2" Style="color:#64748B;">Gestioneaza conturile si rolurile utilizatorilor</MudText>
+    </div>
+    <MudButton Href="/admin" Variant="Variant.Outlined" Color="Color.Primary"
+               StartIcon="@Icons.Material.Filled.ArrowBack">
+        Dashboard
+    </MudButton>
+</div>
+
+@if (_users is null)
+{
+    <div style="display:flex;align-items:center;justify-content:center;height:200px;">
+        <MudProgressCircular Indeterminate="true" Color="Color.Primary" />
+    </div>
+}
+else
+{
+    <MudTextField @bind-Value="_search" Placeholder="Cauta dupa email sau nume..." Immediate="true"
+                  Variant="Variant.Outlined" FullWidth="true" Class="mb-4"
+                  AdornmentIcon="@Icons.Material.Filled.Search" Adornment="Adornment.Start" />
+
+    <MudPaper Elevation="0" Style="background:#1E1E35;border:1px solid #2D2D4E;border-radius:16px;overflow:hidden;">
+        <MudTable Items="Filtered" Dense="true" Hover="true" Style="background:transparent;" Elevation="0"
+                  @bind-SelectedItem="_selected">
+            <HeaderContent>
+                <MudTh>Utilizator</MudTh>
+                <MudTh>Email</MudTh>
+                <MudTh>Rol</MudTh>
+                <MudTh>Inregistrat</MudTh>
+                <MudTh>Actiuni</MudTh>
+            </HeaderContent>
+            <RowTemplate>
+                <MudTd>
+                    <div style="display:flex;align-items:center;gap:10px;">
+                        <div style="width:34px;height:34px;border-radius:50%;background:@(context.IsAdmin ? "rgba(124,58,237,.3)" : "rgba(30,30,53,1)");border:1px solid @(context.IsAdmin ? "#7C3AED" : "#2D2D4E");display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;color:@(context.IsAdmin ? "#A78BFA" : "#64748B");">
+                            @(context.User.DisplayName?.Length > 0 ? context.User.DisplayName[0].ToString().ToUpper() : "?")
+                        </div>
+                        <div>
+                            <div style="font-size:14px;font-weight:600;color:#E2E8F0;">@(context.User.DisplayName ?? "—")</div>
+                            @if (context.IsAdmin)
+                            {
+                                <span style="font-size:11px;background:rgba(124,58,237,.2);color:#A78BFA;border-radius:4px;padding:1px 6px;">ADMIN</span>
+                            }
+                        </div>
+                    </div>
+                </MudTd>
+                <MudTd><span style="font-size:13px;color:#94A3B8;">@context.User.Email</span></MudTd>
+                <MudTd>
+                    @if (context.Roles.Count > 0)
+                    {
+                        @foreach (var role in context.Roles)
+                        {
+                            <MudChip T="string" Size="Size.Small" Style="@($"background:{(role == "Admin" ? "rgba(124,58,237,.15)" : "rgba(16,185,129,.12)")};color:{(role == "Admin" ? "#A78BFA" : "#10B981")};margin:1px;")">
+                                @role
+                            </MudChip>
+                        }
+                    }
+                </MudTd>
+                <MudTd><span style="font-size:12px;color:#475569;">@context.User.CreatedAt.ToString("dd.MM.yyyy")</span></MudTd>
+                <MudTd>
+                    <div style="display:flex;gap:6px;">
+                        @if (!context.IsAdmin)
+                        {
+                            <MudTooltip Text="Seteaza ca Admin">
+                                <MudIconButton Icon="@Icons.Material.Filled.AdminPanelSettings"
+                                               Color="Color.Primary" Size="Size.Small"
+                                               OnClick="@(() => SetAdmin(context.User.Id, true))" />
+                            </MudTooltip>
+                        }
+                        else if (context.User.Email != "admin@keyfinder.ro")
+                        {
+                            <MudTooltip Text="Elimina rol Admin">
+                                <MudIconButton Icon="@Icons.Material.Filled.PersonOff"
+                                               Color="Color.Warning" Size="Size.Small"
+                                               OnClick="@(() => SetAdmin(context.User.Id, false))" />
+                            </MudTooltip>
+                        }
+                        @if (context.User.Email != "admin@keyfinder.ro")
+                        {
+                            <MudTooltip Text="Sterge utilizator">
+                                <MudIconButton Icon="@Icons.Material.Filled.Delete"
+                                               Color="Color.Error" Size="Size.Small"
+                                               OnClick="@(() => DeleteUser(context.User.Id))" />
+                            </MudTooltip>
+                        }
+                    </div>
+                </MudTd>
+            </RowTemplate>
+        </MudTable>
+    </MudPaper>
+
+    <MudText Typo="Typo.caption" Style="color:#475569;margin-top:8px;">
+        @Filtered.Count() utilizatori afisati din @_users.Count total
+    </MudText>
+}
+
+@code {
+    private List<UserInfo>? _users;
+    private UserInfo?       _selected;
+    private string          _search = "";
+
+    private IEnumerable<UserInfo> Filtered => _users?.Where(u =>
+        string.IsNullOrEmpty(_search) ||
+        (u.User.Email?.Contains(_search, StringComparison.OrdinalIgnoreCase) == true) ||
+        (u.User.DisplayName?.Contains(_search, StringComparison.OrdinalIgnoreCase) == true)
+    ) ?? [];
+
+    protected override async Task OnInitializedAsync()
+        => _users = await AdminSvc.GetAllUsersAsync();
+
+    private async Task SetAdmin(string userId, bool makeAdmin)
+    {
+        await AdminSvc.SetAdminAsync(userId, makeAdmin);
+        _users = await AdminSvc.GetAllUsersAsync();
+        Snackbar.Add(makeAdmin ? "Rol Admin acordat." : "Rol Admin revocat.", Severity.Success);
+    }
+
+    private async Task DeleteUser(string userId)
+    {
+        await AdminSvc.DeleteUserAsync(userId);
+        _users = await AdminSvc.GetAllUsersAsync();
+        Snackbar.Add("Utilizator sters.", Severity.Warning);
+    }
+}

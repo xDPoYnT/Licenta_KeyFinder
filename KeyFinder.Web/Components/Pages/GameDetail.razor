@@ -1,0 +1,408 @@
+@page "/game/{Id:int}"
+@using KeyFinder.Web.Models
+@using KeyFinder.Web.Services
+@using KeyFinder.Web.Data
+@using KeyFinder.Web.Components.Shared
+@using Microsoft.AspNetCore.Components.Authorization
+@using Microsoft.EntityFrameworkCore
+@inject GameService GameSvc
+@inject NavigationManager Nav
+@inject IJSRuntime JS
+@inject AuthenticationStateProvider AuthState
+@inject IDbContextFactory<AppDbContext> DbFactory
+@inject AdminService AdminSvc
+@rendermode InteractiveServer
+
+<PageTitle>@(_game?.Title ?? "Joc") — KeyFinder</PageTitle>
+
+@if (_loading)
+{
+    <MudSkeleton SkeletonType="SkeletonType.Rectangle" Height="280px" Class="mb-4" Style="border-radius:16px;" />
+    <MudSkeleton Width="60%" Height="40px" />
+}
+else if (_game is null)
+{
+    <MudAlert Severity="Severity.Error">Jocul nu a fost găsit.</MudAlert>
+    <MudButton OnClick="@(() => Nav.NavigateTo("/"))" Color="Color.Primary" Class="mt-4">← Acasă</MudButton>
+}
+else
+{
+    @* Breadcrumb *@
+    <MudBreadcrumbs Items="_crumbs" Class="mb-4" Style="font-size:12px;" />
+
+    @* Edition Selector *@
+    @if (_editions.Count > 1)
+    {
+        <MudPaper Elevation="0" Style="background:#1E1E35;border:1px solid #2D2D4E;border-radius:14px;padding:1rem 1.5rem;margin-bottom:1.5rem;display:flex;flex-wrap:wrap;align-items:center;gap:12px;">
+            <div style="display:flex;align-items:center;gap:8px;margin-right:8px;">
+                <MudIcon Icon="@Icons.Material.Filled.LibraryBooks" Style="color:#A78BFA;" Size="Size.Small" />
+                <MudText Typo="Typo.body2" Style="font-weight:600;color:#94A3B8;">Selectează ediția:</MudText>
+            </div>
+            @foreach (var ed in _editions)
+            {
+                var isActive = ed.Id == _game.Id;
+                <MudButton Variant="@(isActive ? Variant.Filled : Variant.Outlined)"
+                           Color="Color.Primary"
+                           Size="Size.Small"
+                           Style="@(isActive ? "border-radius:8px;font-weight:700;" : "border-radius:8px;font-weight:500;opacity:.75;")"
+                           Href="@($"/game/{ed.Id}")">
+                    @(string.IsNullOrEmpty(ed.Edition) ? "Standard" : ed.Edition)
+                </MudButton>
+            }
+        </MudPaper>
+    }
+
+    @* Hero Banner *@
+    <div style="position:relative;border-radius:16px;overflow:hidden;min-height:280px;margin-bottom:2rem;">
+        <img src="@_game.HeaderImageUrl" alt="@_game.Title"
+             style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;"
+             onerror="this.src='https://placehold.co/1280x720/1E1E35/7C3AED?text=KeyFinder'" />
+        <div style="position:absolute;inset:0;background:linear-gradient(to right,rgba(11,11,24,.97) 0%,rgba(11,11,24,.72) 55%,rgba(11,11,24,.15) 100%);"></div>
+        <div style="position:relative;padding:2.5rem;display:flex;flex-direction:column;justify-content:flex-end;min-height:280px;">
+            <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+                <MudChip T="string" Size="Size.Small" Style="background:rgba(124,58,237,.8);color:#E2E8F0;">@_game.Genre</MudChip>
+                @if (_game.MetacriticScore.HasValue)
+                {
+                    <MudChip T="string" Size="Size.Small" Style="background:rgba(245,158,11,.2);color:#F59E0B;border:1px solid rgba(245,158,11,.3);">★ @_game.MetacriticScore Metacritic</MudChip>
+                }
+                <MudChip T="string" Size="Size.Small" Style="background:rgba(30,30,53,.8);color:#94A3B8;">⏱ ~@_game.EstimatedGameplayHours ore</MudChip>
+                @if (_game.IsFreeToPlay)
+                {
+                    <MudChip T="string" Size="Size.Small" Style="background:rgba(16,185,129,.2);color:#10B981;border:1px solid rgba(16,185,129,.3);">🎁 FREE TO PLAY</MudChip>
+                }
+                @foreach (var plat in (_game.Platforms ?? "PC").Split('/').Select(p => p.Trim()))
+                {
+                    <MudChip T="string" Size="Size.Small" Style="@($"background:{PlatBg(plat)};color:{PlatColor(plat)};border:1px solid {PlatColor(plat)}33;")">
+                        @PlatIcon(plat) @plat
+                    </MudChip>
+                }
+            </div>
+            <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;">
+                <MudText Typo="Typo.h4" Style="font-weight:800;text-shadow:0 2px 8px rgba(0,0,0,.6);">@_game.Title</MudText>
+                <MudButton Variant="Variant.Outlined"
+                           Size="Size.Small"
+                           StartIcon="@(_inWishlist ? Icons.Material.Filled.Favorite : Icons.Material.Outlined.FavoriteBorder)"
+                           Style="@($"border-color:{(_inWishlist ? "#EF4444" : "#94A3B8")};color:{(_inWishlist ? "#EF4444" : "#94A3B8")};border-radius:999px;white-space:nowrap;font-weight:600;background:rgba(15,15,26,.6);backdrop-filter:blur(4px);")"
+                           OnClick="ToggleWishlistDetail">
+                    @(_inWishlist ? "În Wishlist" : "Adaugă la Wishlist")
+                </MudButton>
+            </div>
+            @if (!string.IsNullOrEmpty(_game.Edition))
+            {
+                <div style="margin-top:6px;">
+                    <span style="background:rgba(124,58,237,0.2);color:#C4B5FD;border:1px solid rgba(124,58,237,0.4);border-radius:8px;padding:3px 12px;font-size:12px;font-weight:600;letter-spacing:.5px;">
+                        @_game.Edition
+                    </span>
+                </div>
+            }
+            @* Developer / Publisher / Key Type *@
+            <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:10px;align-items:center;">
+                @if (!string.IsNullOrEmpty(_game.Developer))
+                {
+                    <div style="display:flex;align-items:center;gap:5px;">
+                        <span style="color:#64748B;font-size:11px;text-transform:uppercase;letter-spacing:.5px;">Developer</span>
+                        <span style="color:#E2E8F0;font-size:13px;font-weight:600;">@_game.Developer</span>
+                    </div>
+                    <span style="color:#2D2D4E;">│</span>
+                }
+                @if (!string.IsNullOrEmpty(_game.Publisher) && _game.Publisher != _game.Developer)
+                {
+                    <div style="display:flex;align-items:center;gap:5px;">
+                        <span style="color:#64748B;font-size:11px;text-transform:uppercase;letter-spacing:.5px;">Publisher</span>
+                        <span style="color:#E2E8F0;font-size:13px;font-weight:600;">@_game.Publisher</span>
+                    </div>
+                    <span style="color:#2D2D4E;">│</span>
+                }
+                @if (!string.IsNullOrEmpty(_game.KeyType) && !_game.IsFreeToPlay)
+                {
+                    <div style="display:flex;align-items:center;gap:5px;">
+                        <span style="font-size:14px;">🔑</span>
+                        <span style="color:#A78BFA;font-size:13px;font-weight:600;">@_game.KeyType</span>
+                    </div>
+                }
+            </div>
+            @* Tags *@
+            @if (!string.IsNullOrEmpty(_game.Tags))
+            {
+                <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;">
+                    @foreach (var tag in _game.Tags.Split(',').Select(t => t.Trim()).Where(t => !string.IsNullOrEmpty(t)))
+                    {
+                        <span style="background:rgba(30,30,53,.9);border:1px solid #2D2D4E;color:#94A3B8;border-radius:6px;padding:2px 10px;font-size:11px;font-weight:500;">
+                            @tag
+                        </span>
+                    }
+                </div>
+            }
+            <MudText Typo="Typo.body2" Style="color:#94A3B8;max-width:540px;margin-top:10px;">@_game.Description</MudText>
+        </div>
+    </div>
+
+    @* FREE TO PLAY — linkuri de download *@
+    @if (_game.IsFreeToPlay)
+    {
+        <MudAlert Severity="Severity.Success" Style="background:rgba(16,185,129,.08);border:1px solid rgba(16,185,129,.25);margin-bottom:1.5rem;">
+            <strong>Joc Free-to-Play</strong> — GVI = ∞ — Cost de intrare zero, valoare maximă!
+        </MudAlert>
+
+        @if (_ftpLinks.Count > 0)
+        {
+            <MudPaper Elevation="0" Style="background:#1E1E35;border:1px solid #2D2D4E;border-radius:16px;padding:1.5rem;margin-bottom:2rem;">
+                <div style="display:flex;align-items:center;gap:8px;margin-bottom:1rem;">
+                    <MudIcon Icon="@Icons.Material.Filled.Download" Style="color:#10B981;" />
+                    <MudText Typo="Typo.h6" Style="font-weight:600;">De unde îl poți juca gratuit</MudText>
+                </div>
+                <MudGrid>
+                    @foreach (var link in _ftpLinks)
+                    {
+                        <MudItem xs="12" sm="6" md="4">
+                            <MudButton FullWidth="true" Variant="Variant.Outlined"
+                                       Style="border-color:#10B981;color:#10B981;border-radius:10px;padding:12px;justify-content:flex-start;gap:10px;"
+                                       OnClick="@(() => JS.InvokeVoidAsync("open", link.Url, "_blank"))">
+                                <span style="font-size:20px;">@link.Emoji</span>
+                                <div style="text-align:left;">
+                                    <div style="font-weight:700;font-size:13px;">@link.StoreName</div>
+                                    <div style="font-size:11px;opacity:.7;">Joacă gratuit →</div>
+                                </div>
+                            </MudButton>
+                        </MudItem>
+                    }
+                </MudGrid>
+            </MudPaper>
+        }
+    }
+    else if (_lowestPrice is not null)
+    {
+        @* Stats Row *@
+        <MudGrid Class="mb-6">
+            @foreach (var s in _stats)
+            {
+                <MudItem xs="6" md="3">
+                    <MudPaper Style="background:#1E1E35;border:1px solid #2D2D4E;border-radius:12px;padding:1rem;" Elevation="0">
+                        <MudText Typo="Typo.caption" Style="color:#64748B;text-transform:uppercase;letter-spacing:.8px;display:block;margin-bottom:4px;">@s.Label</MudText>
+                        <div style="font-size:1.5rem;font-weight:700;color:@s.Color;line-height:1.1;margin-bottom:2px;">@s.Value</div>
+                        @if (!string.IsNullOrEmpty(s.Sub))
+                        {
+                            <MudText Typo="Typo.caption" Style="color:#475569;">@s.Sub</MudText>
+                        }
+                    </MudPaper>
+                </MudItem>
+            }
+        </MudGrid>
+    }
+
+    @* Price Table *@
+    @if (!_game.IsFreeToPlay)
+    {
+        <MudText Typo="Typo.h6" Style="font-weight:600;margin-bottom:1rem;display:flex;align-items:center;gap:8px;">
+            <MudIcon Icon="@Icons.Material.Filled.ShoppingCart" Style="color:#7C3AED;" />
+            Comparație Prețuri între Magazine
+        </MudText>
+
+        @if (_sortedPrices.Count == 0)
+        {
+            <MudAlert Severity="Severity.Warning">Prețuri indisponibile momentan.</MudAlert>
+        }
+        else
+        {
+            <PriceTable Prices="_sortedPrices" />
+        }
+
+        @* Economic Analysis *@
+        @if (_lowestPrice is not null)
+        {
+            <MudPaper Style="background:linear-gradient(135deg,#1A1A2E,#1E1635);border:1px solid #3D2D5E;border-radius:16px;padding:1.75rem;margin-top:2rem;" Elevation="0">
+                <MudText Typo="Typo.h6" Style="font-weight:600;margin-bottom:1.25rem;display:flex;align-items:center;gap:8px;">
+                    <MudIcon Icon="@Icons.Material.Filled.Analytics" Style="color:#A78BFA;" />
+                    Analiză Economică
+                </MudText>
+                <MudGrid>
+                    <MudItem xs="12" md="4">
+                        <div style="background:rgba(124,58,237,.1);border:1px solid rgba(124,58,237,.25);border-radius:12px;padding:1rem;">
+                            <MudText Typo="Typo.caption" Style="color:#64748B;text-transform:uppercase;letter-spacing:.8px;display:block;margin-bottom:6px;">Formula GVI aplicată</MudText>
+                            <code style="color:#A78BFA;font-size:14px;">GVI = @_game.EstimatedGameplayHours h ÷ @_lowestPrice.CurrentPrice.ToString("N2") RON</code>
+                            <MudText Typo="Typo.h5" Style="color:#A78BFA;font-weight:700;margin-top:6px;">= @_lowestPrice.GameplayValueIndex?.ToString("F3") ore/RON</MudText>
+                        </div>
+                    </MudItem>
+                    <MudItem xs="12" md="4">
+                        <div style="background:rgba(16,185,129,.08);border:1px solid rgba(16,185,129,.2);border-radius:12px;padding:1rem;">
+                            <MudText Typo="Typo.caption" Style="color:#64748B;text-transform:uppercase;letter-spacing:.8px;display:block;margin-bottom:6px;">Concluzie ROI</MudText>
+                            <div style="font-size:1.125rem;font-weight:600;color:@GameService.GetGviColor(_lowestPrice.GameplayValueIndex);">
+                                @GameService.GetGviRatingLabel(_lowestPrice.GameplayValueIndex)
+                            </div>
+                            <MudText Typo="Typo.caption" Style="color:#94A3B8;margin-top:4px;display:block;">
+                                Costă <strong style="color:#E2E8F0;">@_lowestPrice.CostPerHour?.ToString("N2") RON</strong> per oră de divertisment
+                            </MudText>
+                        </div>
+                    </MudItem>
+                    <MudItem xs="12" md="4">
+                        @if (_sortedPrices.Count > 1)
+                        {
+                            var saving = _sortedPrices.Last().CurrentPrice - _sortedPrices.First().CurrentPrice;
+                            <div style="background:rgba(59,130,246,.08);border:1px solid rgba(59,130,246,.2);border-radius:12px;padding:1rem;">
+                                <MudText Typo="Typo.caption" Style="color:#64748B;text-transform:uppercase;letter-spacing:.8px;display:block;margin-bottom:6px;">Economii posibile</MudText>
+                                <MudText Typo="Typo.h5" Style="color:#3B82F6;font-weight:700;">-@saving.ToString("N2") RON</MudText>
+                                <MudText Typo="Typo.caption" Style="color:#94A3B8;margin-top:4px;display:block;">față de cel mai scump magazin</MudText>
+                            </div>
+                        }
+                    </MudItem>
+                </MudGrid>
+            </MudPaper>
+        }
+    }
+
+    <MudButton Href="/games" Variant="Variant.Text" Color="Color.Primary"
+               StartIcon="@Icons.Material.Filled.ArrowBack" Class="mt-6">
+        Înapoi la toate jocurile
+    </MudButton>
+}
+
+@code {
+    [Parameter] public int Id { get; set; }
+
+    private Game?              _game         = null;
+    private PriceRecord?       _lowestPrice  = null;
+    private List<PriceRecord>  _sortedPrices = [];
+    private List<Game>         _editions     = [];
+    private bool               _loading      = true;
+    private List<BreadcrumbItem> _crumbs     = [];
+    private List<FtpLink>      _ftpLinks     = [];
+
+    private bool    _inWishlist = false;
+    private string? _userId     = null;
+
+    private (string Label, string Value, string Sub, string Color)[] _stats = [];
+
+    // Linkuri FTP per titlu
+    private static readonly Dictionary<string, List<FtpLink>> FtpLinkMap = new(StringComparer.OrdinalIgnoreCase)
+    {
+        ["Dota 2"]           = [new("Steam", "🎮", "https://store.steampowered.com/app/570"), new("Dota 2 Site", "🌐", "https://www.dota2.com")],
+        ["Counter-Strike 2"] = [new("Steam", "🎮", "https://store.steampowered.com/app/730"), new("CS2 Site", "🌐", "https://www.counter-strike.net")],
+        ["Path of Exile"]    = [new("Steam", "🎮", "https://store.steampowered.com/app/238960"), new("Site Oficial", "🌐", "https://www.pathofexile.com/downloads")],
+        ["Warframe"]         = [new("Steam", "🎮", "https://store.steampowered.com/app/230410"), new("Site Oficial", "🌐", "https://www.warframe.com/download")],
+    };
+
+    record FtpLink(string StoreName, string Emoji, string Url);
+
+    private int _loadedId = -1;
+
+    private static string PlatBg(string p) => p switch
+    {
+        var s when s.StartsWith("PS")      => "rgba(0,112,209,.2)",
+        var s when s.StartsWith("Xbox")    => "rgba(16,124,16,.2)",
+        "Nintendo Switch"                  => "rgba(229,0,0,.2)",
+        "Mobile"                           => "rgba(234,179,8,.2)",
+        _                                  => "rgba(100,116,139,.15)"
+    };
+
+    private static string PlatColor(string p) => p switch
+    {
+        var s when s.StartsWith("PS")      => "#60A5FA",
+        var s when s.StartsWith("Xbox")    => "#4ADE80",
+        "Nintendo Switch"                  => "#F87171",
+        "Mobile"                           => "#FDE047",
+        _                                  => "#94A3B8"
+    };
+
+    private static string PlatIcon(string p) => p switch
+    {
+        "PC"                               => "🖥",
+        var s when s.StartsWith("PS")      => "🎮",
+        var s when s.StartsWith("Xbox")    => "🟢",
+        "Nintendo Switch"                  => "🔴",
+        "Mobile"                           => "📱",
+        _                                  => "🎮"
+    };
+
+    protected override async Task OnParametersSetAsync()
+    {
+        if (Id == _loadedId) return;
+        _loadedId = Id;
+        _loading  = true;
+        _game     = null;
+        StateHasChanged();
+
+        _game = await GameSvc.GetByIdAsync(Id);
+        _loading = false;
+
+        if (_game is not null)
+        {
+            _lowestPrice  = GameService.GetLowestPrice(_game);
+            _sortedPrices = GameService.GetSortedPrices(_game);
+            _editions     = await GameSvc.GetEditionsForTitleAsync(_game.Title);
+
+            // Linkuri FTP
+            _ftpLinks = [];
+            if (_game.IsFreeToPlay && FtpLinkMap.TryGetValue(_game.Title, out var links))
+                _ftpLinks = links;
+
+            _crumbs =
+            [
+                new("Acasă",  "/"),
+                new("Jocuri", "/games"),
+                new(_game.Title, null, true)
+            ];
+
+            if (!_game.IsFreeToPlay && _lowestPrice is not null)
+            {
+                _stats =
+                [
+                    ("Cel mai mic preț",  $"{_lowestPrice.CurrentPrice:N2} RON",                       $"via {_lowestPrice.Store?.StoreName}", "#A78BFA"),
+                    ("GVI (ore/RON)",     _lowestPrice.GameplayValueIndex?.ToString("F3") ?? "—",        "Indice Valoare Gameplay",             GameService.GetGviColor(_lowestPrice.GameplayValueIndex)),
+                    ("Cost per oră",      $"{_lowestPrice.CostPerHour?.ToString("N2") ?? "—"} RON",     "Divertisment per leu",                "#F59E0B"),
+                    ("Ore gameplay",      $"{_game.EstimatedGameplayHours} h",                           "Sursa: HowLongToBeat",                "#3B82F6"),
+                ];
+            }
+            else
+            {
+                _stats = [];
+            }
+
+            // Wishlist state
+            var auth = await AuthState.GetAuthenticationStateAsync();
+            _userId = auth.User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value;
+            if (_userId is not null)
+            {
+                await using var db = await DbFactory.CreateDbContextAsync();
+                _inWishlist = await db.WishlistItems.AnyAsync(w => w.UserId == _userId && w.GameId == Id);
+            }
+            else
+            {
+                _inWishlist = false;
+            }
+        }
+    }
+
+    private async Task ToggleWishlistDetail()
+    {
+        if (_userId is null)
+        {
+            Nav.NavigateTo("/account/login", forceLoad: false);
+            return;
+        }
+
+        await using var db = await DbFactory.CreateDbContextAsync();
+
+        if (_inWishlist)
+        {
+            var item = await db.WishlistItems.FirstOrDefaultAsync(w => w.UserId == _userId && w.GameId == Id);
+            if (item is not null)
+            {
+                db.WishlistItems.Remove(item);
+                await db.SaveChangesAsync();
+                await AdminSvc.LogActivityAsync(_userId, ActivityType.WishlistRemove, Id);
+                _inWishlist = false;
+            }
+        }
+        else
+        {
+            var exists = await db.WishlistItems.AnyAsync(w => w.UserId == _userId && w.GameId == Id);
+            if (!exists)
+            {
+                db.WishlistItems.Add(new WishlistItem { UserId = _userId, GameId = Id });
+                await db.SaveChangesAsync();
+                await AdminSvc.LogActivityAsync(_userId, ActivityType.WishlistAdd, Id);
+            }
+            _inWishlist = true;
+        }
+    }
+}

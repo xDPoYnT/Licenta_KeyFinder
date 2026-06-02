@@ -1,0 +1,188 @@
+@inherits LayoutComponentBase
+@using MudBlazor
+
+<MudThemeProvider Theme="_theme" IsDarkMode="true" />
+<MudPopoverProvider />
+<MudDialogProvider />
+<MudSnackbarProvider />
+
+<CascadingAuthenticationState>
+<MudLayout>
+
+    <MudAppBar Elevation="0" Dense="true" Style="background:#16162A;border-bottom:1px solid #2D2D4E;">
+        <MudIconButton Icon="@Icons.Material.Filled.Menu" Color="Color.Inherit"
+                       Edge="Edge.Start" OnClick="@(() => _drawerOpen = !_drawerOpen)" />
+        <MudText Typo="Typo.h6" Style="font-weight:700;letter-spacing:-0.5px;margin-left:8px;">
+            <span style="color:#A78BFA">Key</span><span style="color:#10B981">Finder</span>
+        </MudText>
+        <MudSpacer />
+        <MudText Typo="Typo.caption" Style="color:#475569;" Class="mr-3 d-none d-sm-flex">KeyFinders Solutions</MudText>
+
+        <AuthorizeView>
+            <Authorized Context="authCtx">
+                <AuthorizeView Roles="Admin" Context="adminNavCtx">
+                    <Authorized Context="adminNavCtx2">
+                        <MudTooltip Text="Admin Panel">
+                            <MudIconButton Icon="@Icons.Material.Filled.AdminPanelSettings"
+                                           Href="/admin" Color="Color.Primary" Class="mr-1" />
+                        </MudTooltip>
+                    </Authorized>
+                </AuthorizeView>
+                <MudMenu AnchorOrigin="Origin.BottomRight" TransformOrigin="Origin.TopRight">
+                    <ActivatorContent>
+                        <div style="display:flex;align-items:center;gap:8px;cursor:pointer;padding:4px 10px;border-radius:8px;background:rgba(124,58,237,.1);border:1px solid rgba(124,58,237,.25);">
+                            <div style="width:28px;height:28px;border-radius:50%;background:rgba(124,58,237,.4);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;color:#A78BFA;">
+                                @(authCtx.User.Identity?.Name?.Length > 0 ? authCtx.User.Identity.Name[0].ToString().ToUpper() : "U")
+                            </div>
+                            <span style="font-size:13px;color:#E2E8F0;max-width:120px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">
+                                @authCtx.User.Identity?.Name
+                            </span>
+                            <MudIcon Icon="@Icons.Material.Filled.ExpandMore" Style="font-size:16px;color:#64748B;" />
+                        </div>
+                    </ActivatorContent>
+                    <ChildContent>
+                        <MudMenuItem Href="/profile" Icon="@Icons.Material.Filled.Person">Profilul meu</MudMenuItem>
+                        <MudMenuItem Href="/wishlist" Icon="@Icons.Material.Filled.Favorite">Wishlist</MudMenuItem>
+                        <MudDivider />
+                        <MudMenuItem Href="/logout" Icon="@Icons.Material.Filled.Logout" IconColor="Color.Error">
+                            Deconectare
+                        </MudMenuItem>
+                    </ChildContent>
+                </MudMenu>
+            </Authorized>
+            <NotAuthorized>
+                <MudButton Href="/login" Variant="Variant.Outlined" Color="Color.Primary" Size="Size.Small"
+                           Style="border-radius:8px;margin-right:6px;font-weight:600;">
+                    Login
+                </MudButton>
+                <MudButton Href="/register" Variant="Variant.Filled" Color="Color.Primary" Size="Size.Small"
+                           Style="border-radius:8px;font-weight:600;">
+                    Register
+                </MudButton>
+            </NotAuthorized>
+        </AuthorizeView>
+    </MudAppBar>
+
+    <MudDrawer @bind-Open="_drawerOpen" ClipMode="DrawerClipMode.Always" Elevation="0"
+               Variant="DrawerVariant.Responsive"
+               Style="background:#16162A;border-right:1px solid #2D2D4E;">
+        <MudDrawerHeader Style="border-bottom:1px solid #2D2D4E;padding:12px 16px;">
+            <MudText Typo="Typo.h6" Style="font-weight:700;">
+                <span style="color:#A78BFA">Key</span><span style="color:#10B981">Finder</span>
+            </MudText>
+        </MudDrawerHeader>
+
+        <MudNavMenu Class="pa-2">
+            <MudNavLink Href="/" Match="NavLinkMatch.All"
+                        Icon="@Icons.Material.Filled.Home" IconColor="Color.Inherit">
+                Acasa
+            </MudNavLink>
+            <MudNavLink Href="/games"
+                        Icon="@Icons.Material.Filled.VideogameAsset" IconColor="Color.Inherit">
+                Toate Jocurile
+            </MudNavLink>
+            <MudNavLink Href="/top-value"
+                        Icon="@Icons.Material.Filled.TrendingUp" IconColor="Color.Inherit">
+                Top GVI
+            </MudNavLink>
+            <MudDivider Class="my-2" />
+
+            <AuthorizeView>
+                <Authorized>
+                    <MudNavLink Href="/wishlist"
+                                Icon="@Icons.Material.Filled.Favorite" IconColor="Color.Inherit">
+                        Wishlist
+                    </MudNavLink>
+                    <MudNavLink Href="/profile"
+                                Icon="@Icons.Material.Filled.Person" IconColor="Color.Inherit">
+                        Profilul meu
+                    </MudNavLink>
+                    <AuthorizeView Roles="Admin" Context="adminDrawerCtx">
+                        <Authorized Context="adminDrawerCtx2">
+                            <MudDivider Class="my-2" />
+                            <MudNavLink Href="/admin"
+                                        Icon="@Icons.Material.Filled.Dashboard" IconColor="Color.Inherit">
+                                Admin Dashboard
+                            </MudNavLink>
+                            <MudNavLink Href="/admin/users"
+                                        Icon="@Icons.Material.Filled.People" IconColor="Color.Inherit">
+                                Utilizatori
+                            </MudNavLink>
+                            <MudNavLink Href="/admin/games"
+                                        Icon="@Icons.Material.Filled.VideogameAsset" IconColor="Color.Inherit">
+                                Jocuri &amp; Prețuri
+                            </MudNavLink>
+                        </Authorized>
+                    </AuthorizeView>
+                    <MudDivider Class="my-2" />
+                    <MudNavLink Href="/logout"
+                                Icon="@Icons.Material.Filled.Logout" IconColor="Color.Inherit">
+                        Deconectare
+                    </MudNavLink>
+                </Authorized>
+                <NotAuthorized>
+                    <MudNavLink Href="/login" Icon="@Icons.Material.Filled.Login" IconColor="Color.Inherit">
+                        Autentificare
+                    </MudNavLink>
+                    <MudNavLink Href="/register" Icon="@Icons.Material.Filled.PersonAdd" IconColor="Color.Inherit">
+                        Inregistrare
+                    </MudNavLink>
+                </NotAuthorized>
+            </AuthorizeView>
+
+            <MudDivider Class="my-2" />
+            <MudNavLink Href="/about"
+                        Icon="@Icons.Material.Filled.Info" IconColor="Color.Inherit">
+                Despre Proiect
+            </MudNavLink>
+        </MudNavMenu>
+
+        <MudSpacer />
+        <div style="padding:12px 16px;border-top:1px solid #2D2D4E;">
+            <MudText Typo="Typo.caption" Style="color:#475569;display:block;">Univ. Romano-Americana</MudText>
+            <MudText Typo="Typo.caption" Style="color:#475569;display:block;">Informatica Economica</MudText>
+            <MudText Typo="Typo.caption" Style="color:#475569;display:block;">Licenta 2025–2026</MudText>
+        </div>
+    </MudDrawer>
+
+    <MudMainContent Style="background:#0F0F1A;min-height:100vh;">
+        <MudContainer MaxWidth="MaxWidth.ExtraLarge" Class="py-6">
+            @Body
+        </MudContainer>
+    </MudMainContent>
+
+</MudLayout>
+</CascadingAuthenticationState>
+
+@code {
+    private bool _drawerOpen = true;
+
+    private readonly MudTheme _theme = new()
+    {
+        PaletteDark = new PaletteDark
+        {
+            Primary        = "#7C3AED",
+            PrimaryLighten = "#A78BFA",
+            PrimaryDarken  = "#5B21B6",
+            Secondary      = "#10B981",
+            Background     = "#0F0F1A",
+            BackgroundGray = "#1A1A2E",
+            Surface        = "#1E1E35",
+            DrawerBackground = "#16162A",
+            AppbarBackground = "#16162A",
+            TextPrimary    = "#E2E8F0",
+            TextSecondary  = "#94A3B8",
+            LinesDefault   = "#2D2D4E",
+            TableLines     = "#2D2D4E",
+            Divider        = "#2D2D4E",
+            ActionDefault  = "#A78BFA",
+        },
+        Typography = new Typography
+        {
+            Default = new Default { FontFamily = ["Inter","sans-serif"] },
+            H4 = new H4 { FontFamily = ["Inter","sans-serif"], FontWeight = 700 },
+            H5 = new H5 { FontFamily = ["Inter","sans-serif"], FontWeight = 600 },
+            H6 = new H6 { FontFamily = ["Inter","sans-serif"], FontWeight = 600 },
+        }
+    };
+}

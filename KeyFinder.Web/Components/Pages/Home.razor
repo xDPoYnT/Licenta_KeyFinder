@@ -1,0 +1,210 @@
+@page "/"
+@using KeyFinder.Web.Models
+@using KeyFinder.Web.Services
+@using KeyFinder.Web.Components.Shared
+@inject GameService GameSvc
+@inject NavigationManager Nav
+@rendermode InteractiveServer
+
+<PageTitle>KeyFinder — Gaseste Cel Mai Bun Pret</PageTitle>
+
+<div style="background:linear-gradient(135deg,#1A1A2E 0%,#16162A 50%,#1E1635 100%);border:1px solid #2D2D4E;border-radius:16px;padding:3rem 2.5rem;position:relative;overflow:hidden;margin-bottom:2rem;">
+    <div style="position:absolute;top:-80px;right:-40px;width:400px;height:400px;background:radial-gradient(circle,rgba(124,58,237,.13) 0%,transparent 70%);pointer-events:none;"></div>
+    <div style="position:relative;max-width:680px;">
+        <span style="display:inline-flex;align-items:center;gap:6px;background:rgba(124,58,237,.15);color:#A78BFA;border:1px solid rgba(124,58,237,.3);border-radius:999px;padding:4px 12px;font-size:12px;font-weight:500;margin-bottom:1.25rem;">
+            KeyFinders Solutions — Proiect de Licenta 2025-2026
+        </span>
+        <MudText Typo="Typo.h4" Style="font-weight:800;line-height:1.2;margin-bottom:1rem;">
+            Gaseste Cel Mai Bun
+            <span style="color:#A78BFA;"> Pret</span> si
+            <span style="color:#10B981;"> Valoare</span>
+            pentru Jocurile Tale
+        </MudText>
+        <MudText Typo="Typo.body1" Style="color:#94A3B8;margin-bottom:1.5rem;max-width:580px;">
+            Compara preturi de pe Steam, Kinguin, CDKeys si GOG. Calculam
+            <strong style="color:#E2E8F0;">Indicele de Valoare Gameplay (GVI)</strong>
+            pentru a-ti arata care joc iti ofera cel mai bun Return on Investment.
+        </MudText>
+        <MudTextField @bind-Value="_search" @bind-Value:after="ApplyFilters"
+                      Placeholder="Cauta un joc (ex: Witcher, Elden Ring...)"
+                      Adornment="Adornment.Start" AdornmentIcon="@Icons.Material.Filled.Search"
+                      Variant="Variant.Outlined" Style="max-width:560px;" />
+    </div>
+</div>
+
+@if (_topThree.Count > 0)
+{
+    <div style="margin-bottom:2rem;">
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:12px;">
+            <MudIcon Icon="@Icons.Material.Filled.TrendingUp" Style="color:#A78BFA;" />
+            <MudText Typo="Typo.h6" Style="font-weight:600;">Top 3 Valoare GVI</MudText>
+            <MudSpacer />
+            <MudButton Variant="Variant.Text" Color="Color.Primary" Href="/top-value"
+                       EndIcon="@Icons.Material.Filled.ArrowForward" Size="Size.Small">
+                Vezi tot
+            </MudButton>
+        </div>
+        <MudGrid>
+            @foreach (var item in _topThree.Select((g, i) => new { g, i }))
+            {
+                var lp     = GameService.GetLowestPrice(item.g);
+                var medal  = item.i == 0 ? "#FBbf24" : item.i == 1 ? "#94A3B8" : "#B45309";
+                var gameId = item.g.Id;
+                <MudItem xs="12" sm="4">
+                    <MudPaper Style="background:#1A1A2E;border:1px solid #2D2D4E;border-radius:12px;padding:.75rem;display:flex;align-items:center;gap:12px;cursor:pointer;"
+                              Elevation="0" @onclick="@(() => Nav.NavigateTo($"/game/{gameId}"))">
+                        <div style="width:32px;height:32px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;flex-shrink:0;color:@medal;">
+                            @(item.i + 1)
+                        </div>
+                        <img src="@item.g.HeaderImageUrl" style="width:56px;height:32px;object-fit:cover;border-radius:6px;flex-shrink:0;"
+                             onerror="this.src='https://placehold.co/56x32/1E1E35/7C3AED'" />
+                        <div style="min-width:0;">
+                            <MudText Typo="Typo.body2" Style="font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">@item.g.Title</MudText>
+                            @if (lp?.GameplayValueIndex.HasValue == true)
+                            {
+                                <span style="background:@GameService.GetGviBg(lp.GameplayValueIndex);color:@GameService.GetGviColor(lp.GameplayValueIndex);border-radius:999px;padding:1px 8px;font-size:10px;font-weight:600;">
+                                    GVI @lp.GameplayValueIndex.Value.ToString("F2")
+                                </span>
+                            }
+                        </div>
+                    </MudPaper>
+                </MudItem>
+            }
+        </MudGrid>
+    </div>
+}
+
+<div style="display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-bottom:1.5rem;">
+    <div style="display:flex;align-items:center;gap:8px;">
+        <MudIcon Icon="@Icons.Material.Filled.BarChart" Style="color:#7C3AED;" />
+        <MudText Typo="Typo.h6" Style="font-weight:600;">
+            @(string.IsNullOrWhiteSpace(_search) ? "Jocuri Recomandate" : $"Rezultate pentru {_search}")
+            <span style="color:#64748B;font-weight:400;font-size:14px;margin-left:8px;">(@_displayed.Count jocuri)</span>
+        </MudText>
+    </div>
+    <MudSpacer />
+    <MudSelect T="string" @bind-Value="_sort" @bind-Value:after="StateHasChanged" Label="Sortare" Variant="Variant.Outlined" Dense="true" Style="min-width:200px;">
+        <MudSelectItem Value="@("gvi")">GVI descrescator</MudSelectItem>
+        <MudSelectItem Value="@("price")">Pret crescator</MudSelectItem>
+        <MudSelectItem Value="@("title")">Titlu A-Z</MudSelectItem>
+        <MudSelectItem Value="@("hours")">Ore gameplay</MudSelectItem>
+    </MudSelect>
+    <MudSelect T="string" @bind-Value="_genre" @bind-Value:after="ApplyFilters" Label="Gen" Variant="Variant.Outlined" Dense="true" Style="min-width:160px;">
+        <MudSelectItem Value="@("")">Toate genurile</MudSelectItem>
+        @foreach (var g in _allGenres)
+        {
+            <MudSelectItem Value="@g">@g</MudSelectItem>
+        }
+    </MudSelect>
+</div>
+
+@if (_loading)
+{
+    <MudGrid>
+        @for (int sk = 0; sk < 8; sk++)
+        {
+            <MudItem xs="12" sm="6" md="4" lg="3">
+                <MudPaper Style="background:#1A1A2E;border:1px solid #2D2D4E;border-radius:14px;overflow:hidden;" Elevation="0">
+                    <MudSkeleton SkeletonType="SkeletonType.Rectangle" Height="152px" />
+                    <div style="padding:1rem;"><MudSkeleton Width="70%" /><MudSkeleton Width="40%" Class="mt-2" /></div>
+                </MudPaper>
+            </MudItem>
+        }
+    </MudGrid>
+}
+else if (_displayed.Count == 0)
+{
+    <MudAlert Severity="Severity.Info">Nu au fost gasite jocuri pentru "@_search".</MudAlert>
+}
+else
+{
+    <MudGrid>
+        @foreach (var game in SortedGames)
+        {
+            <MudItem xs="12" sm="6" md="4" lg="3">
+                <GameCard Game="game" />
+            </MudItem>
+        }
+    </MudGrid>
+}
+
+<MudPaper Style="background:linear-gradient(135deg,#1A1A2E,#1E1635);border:1px solid #3D2D5E;border-radius:16px;padding:1.75rem 2rem;margin-top:3rem;" Elevation="0">
+    <div style="display:flex;align-items:center;gap:10px;margin-bottom:1.25rem;">
+        <MudIcon Icon="@Icons.Material.Filled.Calculate" Style="color:#A78BFA;" />
+        <MudText Typo="Typo.h6" Style="font-weight:600;">Ce este Indicele de Valoare Gameplay (GVI)?</MudText>
+    </div>
+    <MudGrid>
+        <MudItem xs="12" md="6">
+            <MudText Typo="Typo.body2" Style="color:#94A3B8;margin-bottom:12px;">
+                GVI aplica principii de <strong style="color:#E2E8F0;">eficienta cost-utilitate</strong> in domeniul gaming-ului:
+            </MudText>
+            <div style="background:rgba(124,58,237,.1);border:1px solid rgba(124,58,237,.3);border-radius:12px;padding:1rem;text-align:center;margin-bottom:10px;">
+                <MudText Typo="Typo.h6" Style="color:#A78BFA;font-weight:700;font-family:monospace;">
+                    GVI = Ore Gameplay / Pret (RON)
+                </MudText>
+            </div>
+            <MudText Typo="Typo.caption" Style="color:#64748B;">
+                Ex: The Witcher 3 (100h) la 38.50 RON: GVI = <strong style="color:#10B981;">2.597</strong> ore/RON — Excelent!
+            </MudText>
+        </MudItem>
+        <MudItem xs="12" md="6">
+            @foreach (var r in _gviScale)
+            {
+                <div style="display:flex;align-items:center;gap:10px;background:@r.Bg;border-radius:8px;padding:8px 12px;margin-bottom:6px;">
+                    <span style="font-size:12px;font-weight:700;min-width:70px;color:@r.Color;">@r.Label</span>
+                    <MudText Typo="Typo.caption" Style="color:#94A3B8;">@r.Desc</MudText>
+                </div>
+            }
+        </MudItem>
+    </MudGrid>
+</MudPaper>
+
+@code {
+    private string _search = "";
+    private string _sort   = "gvi";
+    private string _genre  = "";
+    private bool   _loading = true;
+
+    private List<Game>   _allGames  = [];
+    private List<Game>   _displayed = [];
+    private List<Game>   _topThree  = [];
+    private List<string> _allGenres = [];
+
+    private IEnumerable<Game> SortedGames => _sort switch
+    {
+        "price" => _displayed.OrderBy(g  => GameService.GetLowestPrice(g)?.CurrentPrice ?? 999),
+        "gvi"   => _displayed.OrderByDescending(g => GameService.GetLowestPrice(g)?.GameplayValueIndex ?? 0),
+        "title" => _displayed.OrderBy(g  => g.Title),
+        "hours" => _displayed.OrderByDescending(g => g.EstimatedGameplayHours),
+        _       => _displayed
+    };
+
+    protected override async Task OnInitializedAsync()
+    {
+        _allGames  = await GameSvc.GetAllAsync();
+        _allGenres = _allGames.Select(g => g.Genre).Distinct().OrderBy(g => g).ToList();
+        _topThree  = await GameSvc.GetTopValueAsync(3);
+        ApplyFilters();
+        _loading = false;
+    }
+
+    private void ApplyFilters()
+    {
+        var list = _allGames.AsEnumerable();
+        if (!string.IsNullOrWhiteSpace(_search))
+            list = list.Where(g => g.Title.Contains(_search, StringComparison.OrdinalIgnoreCase)
+                                || g.Genre.Contains(_search, StringComparison.OrdinalIgnoreCase));
+        if (!string.IsNullOrWhiteSpace(_genre))
+            list = list.Where(g => g.Genre == _genre);
+        _displayed = list.ToList();
+    }
+
+    private readonly (string Label, string Desc, string Color, string Bg)[] _gviScale =
+    [
+        ("GVI > 2.0", "Excelent — ROI maxim",         "#10B981", "rgba(16,185,129,.1)"),
+        ("1.0 - 2.0", "Bun — Valoare peste medie",    "#3B82F6", "rgba(59,130,246,.1)"),
+        ("0.5 - 1.0", "Mediu — Valoare acceptabila",  "#F59E0B", "rgba(245,158,11,.1)"),
+        ("<  0.5",    "Scazut — Asteapta reduceri",   "#EF4444", "rgba(239,68,68,.1)"),
+        ("FREE  inf", "F2P — Investitie zero",         "#10B981", "rgba(16,185,129,.1)"),
+    ];
+}

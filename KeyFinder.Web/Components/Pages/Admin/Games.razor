@@ -1,0 +1,578 @@
+@page "/admin/games"
+@rendermode InteractiveServer
+@attribute [Authorize(Roles = "Admin")]
+@inject AppDbContext        Db
+@inject ISnackbar           Snackbar
+@inject PriceUpdateWorker   PriceWorker
+@using Microsoft.EntityFrameworkCore
+@using KeyFinder.Web.Services
+
+<PageTitle>Jocuri &amp; Prețuri — Admin</PageTitle>
+
+<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:2rem;flex-wrap:wrap;gap:12px;">
+    <div>
+        <MudText Typo="Typo.h4" Style="font-weight:800;">
+            <span style="color:#A78BFA">Jocuri</span> &amp; Prețuri
+        </MudText>
+        <MudText Typo="Typo.body2" Style="color:#64748B;">
+            Adaugă sau editează jocuri, setează link-uri afiliate și actualizează prețurile
+        </MudText>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <MudButton OnClick="OpenAddGame" Variant="Variant.Filled" Color="Color.Primary"
+                   StartIcon="@Icons.Material.Filled.AddCircle">
+            Adaugă Joc
+        </MudButton>
+        <MudButton Href="/admin" Variant="Variant.Outlined" Color="Color.Default"
+                   StartIcon="@Icons.Material.Filled.ArrowBack">
+            Dashboard
+        </MudButton>
+    </div>
+</div>
+
+@if (_games is null)
+{
+    <div style="display:flex;align-items:center;justify-content:center;height:200px;">
+        <MudProgressCircular Indeterminate="true" Color="Color.Primary" />
+    </div>
+}
+else
+{
+    <MudTextField @bind-Value="_search" Placeholder="Cauta dupa titlu sau gen..." Immediate="true"
+                  Variant="Variant.Outlined" FullWidth="true" Class="mb-4"
+                  AdornmentIcon="@Icons.Material.Filled.Search" Adornment="Adornment.Start" />
+
+    <MudPaper Elevation="0" Style="background:#1E1E35;border:1px solid #2D2D4E;border-radius:16px;overflow:hidden;">
+        <MudTable Items="Filtered" Dense="true" Hover="true" Style="background:transparent;" Elevation="0">
+            <HeaderContent>
+                <MudTh Style="width:36px;">#</MudTh>
+                <MudTh>Titlu</MudTh>
+                <MudTh>Gen</MudTh>
+                <MudTh>Score</MudTh>
+                <MudTh>Magazine</MudTh>
+                <MudTh>Prețuri</MudTh>
+                <MudTh>Acțiuni</MudTh>
+            </HeaderContent>
+            <RowTemplate>
+                <MudTd><span style="font-size:11px;color:#475569;">@context.Id</span></MudTd>
+                <MudTd>
+                    <div style="display:flex;align-items:center;gap:8px;">
+                        <img src="@context.HeaderImageUrl" alt=""
+                             style="width:56px;height:26px;object-fit:cover;border-radius:4px;"
+                             onerror="this.style.display='none'" />
+                        <div>
+                            <div style="font-size:13px;font-weight:600;color:#E2E8F0;max-width:180px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">
+                                @context.Title
+                            </div>
+                            @if (context.IsFreeToPlay)
+                            {
+                                <span style="font-size:10px;background:rgba(16,185,129,.15);color:#10B981;border-radius:4px;padding:1px 5px;">F2P</span>
+                            }
+                        </div>
+                    </div>
+                </MudTd>
+                <MudTd><span style="font-size:12px;color:#94A3B8;">@context.Genre</span></MudTd>
+                <MudTd>
+                    @if (context.MetacriticScore.HasValue)
+                    {
+                        var col = context.MetacriticScore >= 90 ? "#10B981" : context.MetacriticScore >= 75 ? "#F59E0B" : "#EF4444";
+                        <span style="font-size:13px;font-weight:700;color:@col;">@context.MetacriticScore</span>
+                    }
+                </MudTd>
+                <MudTd>
+                    <span style="font-size:12px;color:#A78BFA;font-weight:600;">
+                        @context.PriceRecords.Count magazine
+                    </span>
+                </MudTd>
+                <MudTd>
+                    @{ var prices = context.PriceRecords.Where(p => p.CurrentPrice > 0).Select(p => p.CurrentPrice).ToList(); }
+                    @if (prices.Count > 0)
+                    {
+                        <span style="font-size:12px;color:#10B981;font-weight:600;">@prices.Min().ToString("F0") – @prices.Max().ToString("F0") RON</span>
+                    }
+                    else
+                    {
+                        <span style="font-size:11px;color:#475569;">—</span>
+                    }
+                </MudTd>
+                <MudTd>
+                    <div style="display:flex;gap:3px;align-items:center;">
+                        <MudTooltip Text="Link-uri & Prețuri">
+                            <MudIconButton Icon="@Icons.Material.Filled.Link"
+                                           Color="Color.Warning" Size="Size.Small"
+                                           OnClick="@(() => OpenLinks(context))" />
+                        </MudTooltip>
+                        <MudTooltip Text="Actualizează prețuri acum">
+                            <MudIconButton Icon="@Icons.Material.Filled.Refresh"
+                                           Color="Color.Success" Size="Size.Small"
+                                           Disabled="@(_refreshingId == context.Id)"
+                                           OnClick="@(() => RefreshGamePrices(context))" />
+                        </MudTooltip>
+                        <MudTooltip Text="Editează joc">
+                            <MudIconButton Icon="@Icons.Material.Filled.Edit"
+                                           Color="Color.Primary" Size="Size.Small"
+                                           OnClick="@(() => OpenEditGame(context))" />
+                        </MudTooltip>
+                        <MudTooltip Text="Șterge joc">
+                            <MudIconButton Icon="@Icons.Material.Filled.Delete"
+                                           Color="Color.Error" Size="Size.Small"
+                                           OnClick="@(() => ConfirmDelete(context))" />
+                        </MudTooltip>
+                    </div>
+                </MudTd>
+            </RowTemplate>
+        </MudTable>
+    </MudPaper>
+
+    <MudText Typo="Typo.caption" Style="color:#475569;margin-top:8px;">
+        @Filtered.Count() jocuri din @_games.Count total
+    </MudText>
+}
+
+@* ── Dialog Link-uri & Prețuri ───────────────────────────────────────────── *@
+<MudDialog @bind-Visible="_showLinksDialog"
+           Options="@(new DialogOptions { MaxWidth = MaxWidth.Large, FullWidth = true, CloseButton = true })">
+    <TitleContent>
+        <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
+            <MudText Typo="Typo.h6" Style="font-weight:700;">
+                Link-uri &amp; Prețuri —
+                <span style="color:#A78BFA">@_linksGame?.Title</span>
+            </MudText>
+            <MudButton OnClick="@(() => RefreshGamePrices(_linksGame!))"
+                       Variant="Variant.Filled" Size="Size.Small"
+                       Style="background:#10B981;color:#fff;"
+                       StartIcon="@Icons.Material.Filled.Refresh"
+                       Disabled="@(_refreshingId == _linksGame?.Id)">
+                @(_refreshingId == _linksGame?.Id ? "Se actualizează..." : "Actualizează Prețuri")
+            </MudButton>
+        </div>
+    </TitleContent>
+    <DialogContent>
+        <MudText Typo="Typo.caption" Style="color:#64748B;margin-bottom:16px;display:block;">
+            Setează link-ul direct de pe pagina de produs (nu pagina de start a magazinului).
+            Scraper-ul va citi HTML-ul de pe acel URL exact și va extrage prețul automat.
+        </MudText>
+
+        @if (_stores != null && _linksGame != null)
+        {
+            <MudGrid Spacing="2">
+                @foreach (var store in _stores)
+                {
+                    var rec   = _editPrices.FirstOrDefault(p => p.StoreId == store.Id);
+                    var price = rec?.CurrentPrice ?? 0m;
+                    var link  = rec?.AffiliateLink ?? "";
+                    var hasLink = !string.IsNullOrWhiteSpace(link);
+
+                    <MudItem xs="12" md="6">
+                        <MudPaper Elevation="0"
+                                  Style="@($"background:#12121E;border:1px solid {(hasLink ? "#2D4E3A" : "#2D2D4E")};border-radius:12px;padding:1rem;position:relative;")">
+                            @* Indicator dacă are link *@
+                            @if (hasLink)
+                            {
+                                <div style="position:absolute;top:8px;right:8px;width:8px;height:8px;border-radius:50%;background:#10B981;" title="Link setat"></div>
+                            }
+                            <div style="display:flex;align-items:center;gap:8px;margin-bottom:10px;">
+                                <span style="font-size:20px;">@store.LogoEmoji</span>
+                                <div style="flex:1;">
+                                    <div style="font-weight:600;color:#E2E8F0;font-size:14px;">@store.StoreName</div>
+                                    @if (price > 0)
+                                    {
+                                        <div style="font-size:12px;color:#10B981;font-weight:600;">@price.ToString("F2") RON</div>
+                                    }
+                                    else
+                                    {
+                                        <div style="font-size:11px;color:#475569;">Fără preț</div>
+                                    }
+                                </div>
+                            </div>
+
+                            @* Link afiliat — câmpul principal *@
+                            <MudTextField Value="link"
+                                          Label="Link produs (URL direct)"
+                                          Variant="Variant.Outlined"
+                                          FullWidth="true"
+                                          Placeholder="https://..."
+                                          Adornment="@(hasLink ? Adornment.End : Adornment.None)"
+                                          AdornmentIcon="@Icons.Material.Filled.OpenInNew"
+                                          OnAdornmentClick="@(() => OpenLink(link))"
+                                          ValueChanged="@((string v) => SetLink(store.Id, price, v))" />
+
+                            @* Preț manual opțional *@
+                            <MudNumericField Value="price"
+                                             Label="Preț manual RON (opțional)"
+                                             Variant="Variant.Outlined"
+                                             Min="0" FullWidth="true" Class="mt-2"
+                                             HideSpinButtons="true"
+                                             ValueChanged="@((decimal v) => SetPrice(store.Id, v, link))" />
+                        </MudPaper>
+                    </MudItem>
+                }
+            </MudGrid>
+        }
+
+        @* Rezultate refresh *@
+        @if (_lastRefreshDetails.Count > 0)
+        {
+            <div style="margin-top:1.5rem;background:#0D0D1A;border-radius:10px;padding:12px;">
+                <MudText Typo="Typo.subtitle2" Style="color:#94A3B8;margin-bottom:10px;">
+                    Rezultat actualizare:
+                </MudText>
+                <div style="display:flex;flex-direction:column;gap:6px;">
+                    @foreach (var d in _lastRefreshDetails)
+                    {
+                        var bg  = d.Status == "updated"   ? "rgba(16,185,129,.08)"
+                                : d.Status == "failed"    ? "rgba(239,68,68,.08)"
+                                : "transparent";
+                        var col = d.Status == "updated"   ? "#10B981"
+                                : d.Status == "failed"    ? "#EF4444"
+                                : "#475569";
+                        var label = d.Status == "updated"   ? "ACTUALIZAT"
+                                  : d.Status == "failed"    ? "EȘUAT"
+                                  : "NESCHIMBAT";
+                        <div style="display:flex;align-items:center;gap:8px;font-size:12px;background:@bg;border-radius:6px;padding:5px 8px;">
+                            <span style="width:90px;color:#E2E8F0;font-weight:600;">@d.StoreName</span>
+                            <span style="width:80px;color:@col;font-size:10px;font-weight:700;">@label</span>
+                            @if (d.NewPrice.HasValue)
+                            {
+                                <span style="color:#A78BFA;font-weight:600;">@d.NewPrice.Value.ToString("F2") RON</span>
+                            }
+                            else
+                            {
+                                <span style="color:#475569;font-size:11px;">@d.Source</span>
+                            }
+                            @if (d.NewPrice.HasValue)
+                            {
+                                <span style="color:#475569;font-size:11px;">[@d.Source]</span>
+                            }
+                        </div>
+                    }
+                </div>
+            </div>
+        }
+    </DialogContent>
+    <DialogActions>
+        <MudButton OnClick="@(() => { _showLinksDialog = false; _lastRefreshDetails.Clear(); })"
+                   Color="Color.Default">Închide</MudButton>
+        <MudButton OnClick="SaveLinks" Color="Color.Primary" Variant="Variant.Filled" Disabled="_saving">
+            @(_saving ? "Se salvează..." : "Salvează Link-uri")
+        </MudButton>
+    </DialogActions>
+</MudDialog>
+
+@* ── Dialog Adaugă/Editează Joc ─────────────────────────────────────────── *@
+<MudDialog @bind-Visible="_showGameDialog"
+           Options="@(new DialogOptions { MaxWidth = MaxWidth.Medium, FullWidth = true })">
+    <TitleContent>
+        <MudText Typo="Typo.h6" Style="font-weight:700;">
+            @(_editGame.Id == 0 ? "Adaugă Joc Nou" : "Editează Joc")
+        </MudText>
+    </TitleContent>
+    <DialogContent>
+        <MudGrid>
+            <MudItem xs="12">
+                <MudTextField @bind-Value="_editGame.Title" Label="Titlu" Variant="Variant.Outlined" Required="true" FullWidth="true" />
+            </MudItem>
+            <MudItem xs="12" md="6">
+                <MudTextField @bind-Value="_editGame.Genre" Label="Gen" Variant="Variant.Outlined" FullWidth="true" />
+            </MudItem>
+            <MudItem xs="12" md="6">
+                <MudNumericField @bind-Value="_editGame.EstimatedGameplayHours" Label="Ore Gameplay" Variant="Variant.Outlined" FullWidth="true" Min="0" />
+            </MudItem>
+            <MudItem xs="12" md="6">
+                <MudNumericField @bind-Value="_editGame.MetacriticScore" Label="Scor Metacritic (0-100)" Variant="Variant.Outlined" FullWidth="true" Min="0" Max="100" />
+            </MudItem>
+            <MudItem xs="12" md="6">
+                <MudCheckBox @bind-Value="_editGame.IsFreeToPlay" Label="Free to Play" Color="Color.Primary" />
+            </MudItem>
+            <MudItem xs="12">
+                <MudTextField @bind-Value="_editGame.HeaderImageUrl" Label="URL Imagine (Steam CDN)" Variant="Variant.Outlined" FullWidth="true" />
+            </MudItem>
+            <MudItem xs="12">
+                <MudTextField @bind-Value="_editGame.Description" Label="Descriere" Variant="Variant.Outlined" Lines="3" FullWidth="true" />
+            </MudItem>
+        </MudGrid>
+    </DialogContent>
+    <DialogActions>
+        <MudButton OnClick="@(() => _showGameDialog = false)" Color="Color.Default">Anulează</MudButton>
+        <MudButton OnClick="SaveGame" Color="Color.Primary" Variant="Variant.Filled" Disabled="_saving">
+            @(_saving ? "Se salvează..." : "Salvează")
+        </MudButton>
+    </DialogActions>
+</MudDialog>
+
+@* ── Dialog Confirmare Ștergere ───────────────────────────────────────────── *@
+<MudDialog @bind-Visible="_showDeleteDialog"
+           Options="@(new DialogOptions { MaxWidth = MaxWidth.Small })">
+    <TitleContent>
+        <MudText Typo="Typo.h6" Style="color:#EF4444;font-weight:700;">Confirmare Ștergere</MudText>
+    </TitleContent>
+    <DialogContent>
+        <MudText>Ești sigur că vrei să ștergi <b style="color:#A78BFA">@_deleteTarget?.Title</b>?</MudText>
+        <MudText Typo="Typo.caption" Style="color:#64748B;">Această acțiune va șterge și toate prețurile asociate.</MudText>
+    </DialogContent>
+    <DialogActions>
+        <MudButton OnClick="@(() => _showDeleteDialog = false)" Color="Color.Default">Anulează</MudButton>
+        <MudButton OnClick="DeleteGame" Color="Color.Error" Variant="Variant.Filled" Disabled="_saving">Șterge</MudButton>
+    </DialogActions>
+</MudDialog>
+
+@code {
+    private List<Game>?       _games;
+    private List<Store>?      _stores;
+    private string            _search       = "";
+    private bool              _saving       = false;
+    private int               _refreshingId = 0;
+
+    // Links dialog
+    private bool              _showLinksDialog = false;
+    private Game?             _linksGame;
+    private List<PriceRecord> _editPrices      = [];
+    private List<ScrapeDetail> _lastRefreshDetails = [];
+
+    // Game dialog
+    private bool              _showGameDialog  = false;
+    private GameEditModel     _editGame        = new();
+
+    // Delete dialog
+    private bool              _showDeleteDialog = false;
+    private Game?             _deleteTarget;
+
+    private IEnumerable<Game> Filtered => _games?.Where(g =>
+        string.IsNullOrEmpty(_search) ||
+        g.Title.Contains(_search, StringComparison.OrdinalIgnoreCase) ||
+        g.Genre.Contains(_search, StringComparison.OrdinalIgnoreCase)) ?? [];
+
+    protected override async Task OnInitializedAsync()
+    {
+        _stores = await Db.Stores.OrderBy(s => s.StoreName).ToListAsync();
+        await LoadGamesAsync();
+    }
+
+    private async Task LoadGamesAsync()
+    {
+        _games = await Db.Games
+            .Include(g => g.PriceRecords)
+            .OrderBy(g => g.Title)
+            .ToListAsync();
+    }
+
+    // ── Refresh prețuri per joc ───────────────────────────────────────────────
+    private async Task RefreshGamePrices(Game g)
+    {
+        if (g is null) return;
+        _refreshingId = g.Id;
+        _lastRefreshDetails.Clear();
+        StateHasChanged();
+
+        try
+        {
+            using var cts = new System.Threading.CancellationTokenSource(TimeSpan.FromSeconds(90));
+            var details = await PriceWorker.RefreshGameAsync(g.Id, cts.Token);
+            _lastRefreshDetails = details;
+
+            var updated  = details.Count(d => d.Status == "updated");
+            var failed   = details.Count(d => d.Status == "failed");
+            var total    = details.Count;
+
+            if (updated > 0)
+                Snackbar.Add($"{g.Title}: {updated}/{total} prețuri actualizate!", Severity.Success);
+            else if (failed > 0 && failed == total)
+                Snackbar.Add($"{g.Title}: niciun preț găsit. Verifică link-urile.", Severity.Warning);
+            else if (failed > 0)
+                Snackbar.Add($"{g.Title}: {updated} actualizate, {failed} eșuate.", Severity.Warning);
+            else
+                Snackbar.Add($"{g.Title}: prețuri neschimbate ({total} magazine).", Severity.Info);
+
+            await LoadGamesAsync();
+        }
+        catch (Exception ex)
+        {
+            Snackbar.Add($"Eroare: {ex.Message}", Severity.Error);
+        }
+        finally
+        {
+            _refreshingId = 0;
+            StateHasChanged();
+        }
+    }
+
+    // ── Links dialog ─────────────────────────────────────────────────────────
+    private async Task OpenLinks(Game g)
+    {
+        _linksGame  = g;
+        _editPrices = await Db.PriceRecords.Where(p => p.GameId == g.Id).ToListAsync();
+        _lastRefreshDetails.Clear();
+        _showLinksDialog = true;
+    }
+
+    private void SetPrice(int storeId, decimal price, string link)
+    {
+        var r = _editPrices.FirstOrDefault(p => p.StoreId == storeId);
+        if (r != null) { r.CurrentPrice = price; }
+        else if (price > 0 || !string.IsNullOrWhiteSpace(link))
+            _editPrices.Add(new PriceRecord { GameId = _linksGame!.Id, StoreId = storeId, CurrentPrice = price, Currency = "RON", AffiliateLink = link, LastUpdated = DateTime.UtcNow });
+    }
+
+    private void SetLink(int storeId, decimal price, string link)
+    {
+        var r = _editPrices.FirstOrDefault(p => p.StoreId == storeId);
+        if (r != null) { r.AffiliateLink = link; }
+        else if (!string.IsNullOrWhiteSpace(link))
+            _editPrices.Add(new PriceRecord { GameId = _linksGame!.Id, StoreId = storeId, CurrentPrice = price, Currency = "RON", AffiliateLink = link, LastUpdated = DateTime.UtcNow });
+    }
+
+    private void OpenLink(string url)
+    {
+        // Deschide link-ul într-un tab nou (prin JS interop nu e necesar — e doar feedback vizual)
+        if (!string.IsNullOrWhiteSpace(url))
+            Snackbar.Add($"Link: {url}", Severity.Normal);
+    }
+
+    private async Task SaveLinks()
+    {
+        if (_linksGame is null) return;
+        _saving = true;
+
+        var existing = await Db.PriceRecords.Where(p => p.GameId == _linksGame.Id).ToListAsync();
+
+        foreach (var store in _stores!)
+        {
+            var edited = _editPrices.FirstOrDefault(p => p.StoreId == store.Id);
+            var inDb   = existing.FirstOrDefault(p => p.StoreId == store.Id);
+
+            var hasContent = edited != null && (!string.IsNullOrWhiteSpace(edited.AffiliateLink) || edited.CurrentPrice > 0);
+
+            if (!hasContent)
+            {
+                if (inDb != null) Db.PriceRecords.Remove(inDb);
+            }
+            else if (inDb == null)
+            {
+                Db.PriceRecords.Add(new PriceRecord
+                {
+                    GameId        = _linksGame.Id,
+                    StoreId       = store.Id,
+                    CurrentPrice  = edited!.CurrentPrice,
+                    Currency      = "RON",
+                    AffiliateLink = edited.AffiliateLink,
+                    LastUpdated   = DateTime.UtcNow
+                });
+            }
+            else
+            {
+                inDb.AffiliateLink = edited!.AffiliateLink;
+                if (edited.CurrentPrice > 0) inDb.CurrentPrice = edited.CurrentPrice;
+                inDb.LastUpdated = DateTime.UtcNow;
+            }
+        }
+
+        await Db.SaveChangesAsync();
+        Snackbar.Add("Link-uri salvate!", Severity.Success);
+        _saving = false;
+        _showLinksDialog = false;
+        await LoadGamesAsync();
+    }
+
+    // ── Add/Edit Game ─────────────────────────────────────────────────────────
+    private void OpenAddGame()
+    {
+        _editGame = new GameEditModel();
+        _showGameDialog = true;
+    }
+
+    private void OpenEditGame(Game g)
+    {
+        _editGame = new GameEditModel
+        {
+            Id                     = g.Id,
+            Title                  = g.Title,
+            Genre                  = g.Genre,
+            Description            = g.Description,
+            EstimatedGameplayHours = g.EstimatedGameplayHours,
+            MetacriticScore        = g.MetacriticScore,
+            IsFreeToPlay           = g.IsFreeToPlay,
+            HeaderImageUrl         = g.HeaderImageUrl
+        };
+        _showGameDialog = true;
+    }
+
+    private async Task SaveGame()
+    {
+        if (string.IsNullOrWhiteSpace(_editGame.Title)) return;
+        _saving = true;
+
+        if (_editGame.Id == 0)
+        {
+            var game = new Game
+            {
+                Title                  = _editGame.Title.Trim(),
+                Genre                  = _editGame.Genre?.Trim() ?? "",
+                Description            = _editGame.Description?.Trim() ?? "",
+                EstimatedGameplayHours = _editGame.EstimatedGameplayHours,
+                MetacriticScore        = _editGame.MetacriticScore,
+                IsFreeToPlay           = _editGame.IsFreeToPlay,
+                HeaderImageUrl         = _editGame.HeaderImageUrl?.Trim() ?? "",
+                CreatedAt              = DateTime.UtcNow
+            };
+            Db.Games.Add(game);
+            await Db.SaveChangesAsync();
+            Snackbar.Add($"Joc \"{game.Title}\" adăugat!", Severity.Success);
+        }
+        else
+        {
+            var game = await Db.Games.FindAsync(_editGame.Id);
+            if (game != null)
+            {
+                game.Title                  = _editGame.Title.Trim();
+                game.Genre                  = _editGame.Genre?.Trim() ?? "";
+                game.Description            = _editGame.Description?.Trim() ?? "";
+                game.EstimatedGameplayHours = _editGame.EstimatedGameplayHours;
+                game.MetacriticScore        = _editGame.MetacriticScore;
+                game.IsFreeToPlay           = _editGame.IsFreeToPlay;
+                game.HeaderImageUrl         = _editGame.HeaderImageUrl?.Trim() ?? "";
+                await Db.SaveChangesAsync();
+                Snackbar.Add($"Joc \"{game.Title}\" actualizat!", Severity.Success);
+            }
+        }
+
+        _saving = false;
+        _showGameDialog = false;
+        await LoadGamesAsync();
+    }
+
+    // ── Delete ───────────────────────────────────────────────────────────────
+    private void ConfirmDelete(Game g)
+    {
+        _deleteTarget     = g;
+        _showDeleteDialog = true;
+    }
+
+    private async Task DeleteGame()
+    {
+        if (_deleteTarget is null) return;
+        _saving = true;
+        var game = await Db.Games.FindAsync(_deleteTarget.Id);
+        if (game != null)
+        {
+            Db.Games.Remove(game);
+            await Db.SaveChangesAsync();
+            Snackbar.Add($"Joc \"{game.Title}\" șters.", Severity.Warning);
+        }
+        _saving = false;
+        _showDeleteDialog = false;
+        _deleteTarget = null;
+        await LoadGamesAsync();
+    }
+
+    private class GameEditModel
+    {
+        public int    Id                     { get; set; }
+        public string Title                  { get; set; } = "";
+        public string Genre                  { get; set; } = "";
+        public string Description            { get; set; } = "";
+        public double EstimatedGameplayHours { get; set; }
+        public int?   MetacriticScore        { get; set; }
+        public bool   IsFreeToPlay           { get; set; }
+        public string HeaderImageUrl         { get; set; } = "";
+    }
+}

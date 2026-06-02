@@ -1,0 +1,142 @@
+@page "/top-value"
+@using KeyFinder.Web.Models
+@using KeyFinder.Web.Services
+@inject GameService GameSvc
+@rendermode InteractiveServer
+
+<PageTitle>Top GVI — KeyFinder</PageTitle>
+
+<div style="display:flex;align-items:center;gap:10px;margin-bottom:4px;">
+    <MudIcon Icon="@Icons.Material.Filled.EmojiEvents" Style="color:#FBbf24;font-size:28px;" />
+    <MudText Typo="Typo.h4" Style="font-weight:700;">Top Jocuri după Valoare GVI</MudText>
+</div>
+<MudText Typo="Typo.body2" Style="color:#64748B;margin-bottom:1.5rem;">
+    Cele mai bune Return on Investment — ore de divertisment per RON cheltuit
+</MudText>
+
+@* Podium Top 3 *@
+@if (_top.Count >= 3)
+{
+    <MudGrid Class="mb-6">
+        @foreach (var item in _top.Take(3).Select((g,i)=> new { g, i }))
+        {
+            var lp    = GameService.GetLowestPrice(item.g);
+            var mc    = _medals[item.i];
+            var gameId = item.g.Id;
+            <MudItem xs="12" sm="4">
+                <div style="background:#1A1A2E;border:1px solid @mc.Border;border-radius:16px;overflow:hidden;cursor:pointer;"
+                     @onclick="@(() => Nav.NavigateTo($"/game/{gameId}"))">
+                    <img src="@item.g.HeaderImageUrl" style="width:100%;height:120px;object-fit:cover;opacity:.65;" />
+                    <div style="padding:1rem;">
+                        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">
+                            <div style="width:32px;height:32px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-weight:700;background:@mc.Bg;color:@mc.Color;border:1px solid @mc.Border;">@(item.i+1)</div>
+                            @if (lp?.GameplayValueIndex.HasValue == true)
+                            {
+                                <span style="background:@GameService.GetGviBg(lp.GameplayValueIndex);color:@GameService.GetGviColor(lp.GameplayValueIndex);border-radius:999px;padding:3px 10px;font-size:13px;font-weight:700;">
+                                    @lp.GameplayValueIndex.Value.ToString("F3")
+                                </span>
+                            }
+                        </div>
+                        <MudText Typo="Typo.subtitle2" Style="font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">@item.g.Title</MudText>
+                        <MudText Typo="Typo.caption" Style="color:#64748B;">@item.g.Genre · @item.g.EstimatedGameplayHours h</MudText>
+                        @if (lp != null)
+                        {
+                            <MudText Typo="Typo.body2" Style="color:#A78BFA;font-weight:600;margin-top:4px;">
+                                @lp.CurrentPrice.ToString("N2") RON via @lp.Store?.StoreName
+                            </MudText>
+                        }
+                    </div>
+                </div>
+            </MudItem>
+        }
+    </MudGrid>
+}
+
+@* Full ranking *@
+<MudText Typo="Typo.h6" Style="font-weight:600;margin-bottom:1rem;">Clasament complet — Top 20</MudText>
+
+<MudTable Items="_top" Hover="true" Dense="false" Elevation="0"
+          Style="background:#1A1A2E;border:1px solid #2D2D4E;border-radius:14px;overflow:hidden;"
+          Breakpoint="Breakpoint.Sm">
+    <HeaderContent>
+        <MudTh Style="color:#64748B;font-size:11px;text-transform:uppercase;letter-spacing:.8px;">#</MudTh>
+        <MudTh Style="color:#64748B;font-size:11px;text-transform:uppercase;letter-spacing:.8px;">Joc</MudTh>
+        <MudTh Style="color:#64748B;font-size:11px;text-transform:uppercase;letter-spacing:.8px;">Gen</MudTh>
+        <MudTh Style="color:#64748B;font-size:11px;text-transform:uppercase;letter-spacing:.8px;">Ore</MudTh>
+        <MudTh>
+            <MudTableSortLabel SortBy="new Func<Game,object>(g => GameService.GetLowestPrice(g)?.GameplayValueIndex ?? 0)" InitialDirection="SortDirection.Descending">
+                <span style="color:#64748B;font-size:11px;text-transform:uppercase;letter-spacing:.8px;">GVI</span>
+            </MudTableSortLabel>
+        </MudTh>
+        <MudTh Style="color:#64748B;font-size:11px;text-transform:uppercase;letter-spacing:.8px;">Preț</MudTh>
+        <MudTh Style="color:#64748B;font-size:11px;text-transform:uppercase;letter-spacing:.8px;">Eficiență</MudTh>
+        <MudTh></MudTh>
+    </HeaderContent>
+    <RowTemplate>
+        @{ var lp = GameService.GetLowestPrice(context); var rank = _top.IndexOf(context); var gvi = lp?.GameplayValueIndex; var pct = _maxGvi > 0 && gvi.HasValue ? Math.Min(100, gvi.Value/_maxGvi*100) : 0; }
+        <MudTd DataLabel="#">
+            <div style="width:30px;height:30px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:12px;background:@(rank<3?_medals[rank].Bg:"#1E1E35");color:@(rank<3?_medals[rank].Color:"#64748B");">
+                @(rank+1)
+            </div>
+        </MudTd>
+        <MudTd DataLabel="Joc">
+            <div style="display:flex;align-items:center;gap:10px;">
+                <img src="@context.HeaderImageUrl" style="width:56px;height:32px;object-fit:cover;border-radius:6px;" onerror="this.src='https://placehold.co/56x32/1E1E35/7C3AED'" />
+                <MudText Typo="Typo.body2" Style="font-weight:500;">@context.Title</MudText>
+            </div>
+        </MudTd>
+        <MudTd DataLabel="Gen"><MudChip T="string" Size="Size.Small" Color="Color.Secondary">@context.Genre</MudChip></MudTd>
+        <MudTd DataLabel="Ore">@context.EstimatedGameplayHours h</MudTd>
+        <MudTd DataLabel="GVI">
+            @if (gvi.HasValue)
+            {
+                <span style="background:@GameService.GetGviBg(gvi);color:@GameService.GetGviColor(gvi);border-radius:999px;padding:3px 12px;font-size:13px;font-weight:700;">
+                    @gvi.Value.ToString("F3")
+                </span>
+            }
+        </MudTd>
+        <MudTd DataLabel="Preț">
+            @if (lp != null)
+            {
+                <MudText Typo="Typo.body2" Style="font-weight:600;color:#A78BFA;">@lp.CurrentPrice.ToString("N2") RON</MudText>
+                <MudText Typo="Typo.caption" Style="color:#475569;">via @lp.Store?.StoreName</MudText>
+            }
+        </MudTd>
+        <MudTd DataLabel="Eficiență" Style="min-width:120px;">
+            <MudProgressLinear Value="@pct" Color="@(pct>=80?Color.Success:pct>=50?Color.Info:Color.Warning)"
+                               Rounded="true" Size="Size.Medium" />
+            <MudText Typo="Typo.caption" Style="color:#475569;">@((int)pct)%</MudText>
+        </MudTd>
+        <MudTd>
+            <MudButton Href="@($"/game/{context.Id}")" Size="Size.Small" Variant="Variant.Outlined" Color="Color.Primary">
+                Detalii
+            </MudButton>
+        </MudTd>
+    </RowTemplate>
+</MudTable>
+
+<MudPaper Style="background:rgba(124,58,237,.08);border:1px solid rgba(124,58,237,.2);border-radius:12px;padding:.75rem 1rem;margin-top:1.5rem;" Elevation="0">
+    <MudText Typo="Typo.caption" Style="color:#94A3B8;">
+        Clasamentul se bazează pe <strong style="color:#A78BFA;">GVI = Ore Gameplay ÷ Cel mai mic preț (RON)</strong>.
+        Jocurile Free-to-Play nu sunt incluse (GVI = ∞).
+    </MudText>
+</MudPaper>
+
+@code {
+    [Inject] private NavigationManager Nav { get; set; } = null!;
+    private List<Game> _top = [];
+    private double _maxGvi = 1;
+
+    private readonly (string Bg, string Color, string Border)[] _medals =
+    [
+        ("rgba(251,191,36,.15)", "#FBbf24", "#FBbf2466"),
+        ("rgba(148,163,184,.15)", "#94A3B8", "#94A3B866"),
+        ("rgba(180,83,9,.15)",   "#B45309", "#B4530966"),
+    ];
+
+    protected override async Task OnInitializedAsync()
+    {
+        _top    = await GameSvc.GetTopValueAsync(20);
+        _maxGvi = _top.Select(g => GameService.GetLowestPrice(g)?.GameplayValueIndex ?? 0).DefaultIfEmpty(1).Max();
+    }
+}

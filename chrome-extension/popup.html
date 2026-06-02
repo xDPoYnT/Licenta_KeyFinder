@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KeyFinder Scraper</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      width: 320px;
+      font-family: 'Inter', 'Segoe UI', sans-serif;
+      background: #0F0F1A;
+      color: #E2E8F0;
+      padding: 0;
+    }
+    .header {
+      background: linear-gradient(135deg, #1E1E2E, #2A1A3E);
+      padding: 16px 20px;
+      border-bottom: 1px solid #2D2B3D;
+      display: flex; align-items: center; gap: 10px;
+    }
+    .logo {
+      font-size: 18px; font-weight: 800; letter-spacing: -0.5px;
+    }
+    .logo .key { color: #A78BFA; }
+    .logo .finder { color: #10B981; }
+    .logo .sub { color: #64748B; font-size: 11px; font-weight: 400; display: block; }
+    .body { padding: 16px 20px; }
+    .status-row {
+      display: flex; align-items: center; gap: 8px;
+      background: #1A1A2E; border: 1px solid #2D2B3D;
+      border-radius: 8px; padding: 10px 14px; margin-bottom: 12px;
+    }
+    .dot {
+      width: 10px; height: 10px; border-radius: 50%;
+      flex-shrink: 0;
+    }
+    .dot.running { background: #10B981; box-shadow: 0 0 6px #10B981; animation: pulse 1.5s infinite; }
+    .dot.stopped { background: #64748B; }
+    @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:.4} }
+    .status-text { font-size: 13px; font-weight: 600; }
+    .status-text.running { color: #10B981; }
+    .status-text.stopped { color: #94A3B8; }
+
+    .btn {
+      width: 100%; padding: 10px;
+      border: none; border-radius: 8px;
+      font-size: 14px; font-weight: 600; cursor: pointer;
+      transition: all 0.15s;
+    }
+    .btn-start { background: #10B981; color: #fff; }
+    .btn-start:hover { background: #059669; }
+    .btn-stop  { background: #EF4444; color: #fff; }
+    .btn-stop:hover  { background: #DC2626; }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+    .section { margin-top: 14px; }
+    .section label { display: block; font-size: 11px; color: #64748B; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.5px; }
+    .input-row { display: flex; gap: 6px; }
+    input[type="text"] {
+      flex: 1; background: #1A1A2E; border: 1px solid #2D2B3D;
+      border-radius: 6px; padding: 7px 10px;
+      color: #E2E8F0; font-size: 12px;
+    }
+    input[type="text"]:focus { outline: none; border-color: #A78BFA; }
+    .btn-save {
+      background: #A78BFA; color: #fff;
+      border: none; border-radius: 6px;
+      padding: 7px 12px; font-size: 12px; font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-save:hover { background: #7C3AED; }
+
+    .stats {
+      margin-top: 12px;
+      background: #1A1A2E; border: 1px solid #2D2B3D;
+      border-radius: 8px; padding: 10px 14px;
+    }
+    .stat-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; }
+    .stat-row:last-child { margin-bottom: 0; }
+    .stat-label { font-size: 11px; color: #64748B; }
+    .stat-value { font-size: 12px; font-weight: 600; color: #A78BFA; }
+    .stat-value.green { color: #10B981; }
+    .stat-value.red   { color: #EF4444; }
+
+    .last-msg {
+      margin-top: 8px; padding: 6px 10px;
+      background: #0F1923; border-radius: 6px;
+      font-size: 11px; color: #64748B;
+      word-break: break-all; line-height: 1.4;
+    }
+    .footer {
+      padding: 10px 20px;
+      border-top: 1px solid #2D2B3D;
+      text-align: center;
+      font-size: 10px; color: #374151;
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <div class="logo">
+      <span class="key">Key</span><span class="finder">Finder</span>
+      <span class="sub">Price Scraper</span>
+    </div>
+  </div>
+
+  <div class="body">
+    <div class="status-row">
+      <div class="dot stopped" id="dot"></div>
+      <span class="status-text stopped" id="statusText">Oprit</span>
+    </div>
+
+    <button class="btn btn-start" id="btnToggle">▶ Pornește Scraping</button>
+
+    <div class="section">
+      <label>URL Server (localhost)</label>
+      <div class="input-row">
+        <input type="text" id="apiBase" placeholder="http://localhost:5000">
+        <button class="btn-save" id="btnSave">Salvează</button>
+      </div>
+    </div>
+
+    <div class="stats">
+      <div class="stat-row">
+        <span class="stat-label">Prețuri actualizate</span>
+        <span class="stat-value green" id="statScraped">0</span>
+      </div>
+      <div class="stat-row">
+        <span class="stat-label">Eșuate</span>
+        <span class="stat-value red" id="statFailed">0</span>
+      </div>
+      <div class="stat-row">
+        <span class="stat-label">Interval</span>
+        <span class="stat-value">15 secunde</span>
+      </div>
+    </div>
+
+    <div class="last-msg" id="lastMsg">—</div>
+  </div>
+
+  <div class="footer">KeyFinder · Licență · 2026</div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

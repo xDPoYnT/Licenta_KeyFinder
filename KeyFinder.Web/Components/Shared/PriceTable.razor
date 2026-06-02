@@ -1,0 +1,138 @@
+@using KeyFinder.Web.Models
+@using KeyFinder.Web.Services
+@inject IJSRuntime JS
+
+<MudPaper Style="background:#1A1A2E;border:1px solid #2D2D4E;border-radius:14px;overflow:hidden;" Elevation="0">
+
+    <div style="padding:1rem 1.5rem;border-bottom:1px solid #2D2D4E;display:flex;align-items:center;gap:10px;">
+        <MudIcon Icon="@Icons.Material.Filled.StoreMallDirectory" Style="color:#7C3AED;" />
+        <MudText Typo="Typo.h6" Style="font-weight:600;">Comparație Prețuri între Magazine</MudText>
+    </div>
+
+    <MudTable Items="@SortedPrices" Hover="true" Dense="false" Elevation="0"
+              Style="background:transparent;" Breakpoint="Breakpoint.Sm">
+        <HeaderContent>
+            <MudTh Style="color:#64748B;font-size:11px;text-transform:uppercase;letter-spacing:.8px;">Magazin</MudTh>
+            <MudTh>
+                <MudTableSortLabel SortBy="new Func<PriceRecord,object>(x=>x.CurrentPrice)" InitialDirection="SortDirection.Ascending">
+                    <span style="color:#64748B;font-size:11px;text-transform:uppercase;letter-spacing:.8px;">Preț</span>
+                </MudTableSortLabel>
+            </MudTh>
+            <MudTh>
+                <MudTableSortLabel SortBy="new Func<PriceRecord,object>(x=>x.GameplayValueIndex??0)" InitialDirection="SortDirection.Descending">
+                    <MudTooltip Text="GVI = Ore Gameplay / Preț — valoare mai mare = ROI mai bun">
+                        <span style="color:#64748B;font-size:11px;text-transform:uppercase;letter-spacing:.8px;">GVI ⓘ</span>
+                    </MudTooltip>
+                </MudTableSortLabel>
+            </MudTh>
+            <MudTh Style="color:#64748B;font-size:11px;text-transform:uppercase;letter-spacing:.8px;">Cost / Oră</MudTh>
+            <MudTh Style="color:#64748B;font-size:11px;text-transform:uppercase;letter-spacing:.8px;">Eficiență</MudTh>
+            <MudTh Style="color:#64748B;font-size:11px;text-transform:uppercase;letter-spacing:.8px;">Actualizat</MudTh>
+            <MudTh></MudTh>
+        </HeaderContent>
+        <RowTemplate>
+            <MudTd DataLabel="Magazin">
+                <div style="display:flex;align-items:center;gap:10px;">
+                    <span style="font-size:20px;">@context.Store?.LogoEmoji</span>
+                    <MudText Typo="Typo.body1" Style="font-weight:500;">@context.Store?.StoreName</MudText>
+                    @if (IsLowest(context))
+                    {
+                        <span style="background:rgba(16,185,129,0.12);color:#10B981;border:1px solid rgba(16,185,129,0.3);border-radius:999px;padding:2px 8px;font-size:10px;font-weight:600;">
+                            Cel mai mic
+                        </span>
+                    }
+                </div>
+            </MudTd>
+            <MudTd DataLabel="Preț">
+                @if (context.CurrentPrice == 0)
+                {
+                    <span style="color:#10B981;font-weight:700;">GRATUIT</span>
+                }
+                else
+                {
+                    <span style="font-size:18px;font-weight:700;color:@(IsLowest(context) ? "#10B981" : "#E2E8F0");">
+                        @context.CurrentPrice.ToString("N2")
+                    </span>
+                    <span style="font-size:12px;color:#64748B;margin-left:4px;">RON</span>
+                }
+            </MudTd>
+            <MudTd DataLabel="GVI">
+                @if (context.GameplayValueIndex.HasValue)
+                {
+                    <span style="background:@GameService.GetGviBg(context.GameplayValueIndex);color:@GameService.GetGviColor(context.GameplayValueIndex);border:1px solid @GameService.GetGviColor(context.GameplayValueIndex);border-radius:999px;padding:3px 12px;font-size:13px;font-weight:600;">
+                        @context.GameplayValueIndex.Value.ToString("F3")
+                    </span>
+                }
+                else
+                {
+                    <span style="color:#475569;">—</span>
+                }
+            </MudTd>
+            <MudTd DataLabel="Cost / Oră">
+                @if (context.CostPerHour.HasValue)
+                {
+                    <MudText Typo="Typo.body2">@context.CostPerHour.Value.ToString("N2") RON/oră</MudText>
+                }
+                else
+                {
+                    <span style="color:#475569;">N/A</span>
+                }
+            </MudTd>
+            <MudTd DataLabel="Eficiență" Style="min-width:130px;">
+                <MudTooltip Text="@GetEfficiencyTooltip(context)">
+                    <MudProgressLinear Color="@GetProgressColor(context)"
+                                       Value="@GetEfficiencyPct(context)"
+                                       Rounded="true" Size="Size.Large" />
+                </MudTooltip>
+                <MudText Typo="Typo.caption" Style="color:#475569;">@((int)GetEfficiencyPct(context))% din max</MudText>
+            </MudTd>
+            <MudTd DataLabel="Actualizat">
+                <MudText Typo="Typo.caption" Style="color:#64748B;">@context.LastUpdated.ToString("dd MMM yyyy")</MudText>
+            </MudTd>
+            <MudTd>
+                @if (!string.IsNullOrEmpty(context.AffiliateLink))
+                {
+                    <MudButton Variant="Variant.Outlined" Color="Color.Primary" Size="Size.Small"
+                               OnClick="@(() => JS.InvokeVoidAsync("open", context.AffiliateLink, "_blank"))"
+                               EndIcon="@Icons.Material.Filled.OpenInNew">
+                        Cumpără
+                    </MudButton>
+                }
+            </MudTd>
+        </RowTemplate>
+    </MudTable>
+
+</MudPaper>
+
+@code {
+    [Parameter, EditorRequired] public List<PriceRecord> Prices { get; set; } = [];
+
+    private IOrderedEnumerable<PriceRecord> SortedPrices => Prices.OrderBy(p => p.CurrentPrice);
+
+    private double MaxGvi => Prices
+        .Where(p => p.GameplayValueIndex.HasValue)
+        .Select(p => p.GameplayValueIndex!.Value)
+        .DefaultIfEmpty(1)
+        .Max();
+
+    private bool IsLowest(PriceRecord p) =>
+        Prices.Any() && p.CurrentPrice == Prices.Where(x => x.CurrentPrice > 0).Min(x => x.CurrentPrice);
+
+    private double GetEfficiencyPct(PriceRecord p) =>
+        !p.GameplayValueIndex.HasValue || MaxGvi == 0 ? 0
+        : Math.Min(100, p.GameplayValueIndex.Value / MaxGvi * 100);
+
+    private Color GetProgressColor(PriceRecord p) =>
+        GetEfficiencyPct(p) switch
+        {
+            >= 80 => Color.Success,
+            >= 50 => Color.Info,
+            >= 30 => Color.Warning,
+            _     => Color.Error
+        };
+
+    private string GetEfficiencyTooltip(PriceRecord p) =>
+        p.GameplayValueIndex.HasValue
+            ? $"GVI: {p.GameplayValueIndex.Value:F3} — {(int)GetEfficiencyPct(p)}% din valoarea maximă disponibilă"
+            : "Date GVI indisponibile";
+}

@@ -1,0 +1,117 @@
+@page "/profile"
+@rendermode InteractiveServer
+@attribute [Authorize]
+@inject ISnackbar Snackbar
+
+<PageTitle>Profilul meu — KeyFinder</PageTitle>
+
+<AuthorizeView>
+    <Authorized>
+        <div style="max-width:600px;margin:0 auto;">
+            <MudText Typo="Typo.h4" Style="font-weight:800;margin-bottom:.5rem;">
+                Profilul <span style="color:#A78BFA">meu</span>
+            </MudText>
+            <MudText Typo="Typo.body2" Style="color:#64748B;margin-bottom:2rem;">
+                Gestioneaza informatiile contului tau
+            </MudText>
+
+            <MudPaper Elevation="0" Style="background:#1E1E35;border:1px solid #2D2D4E;border-radius:16px;padding:2rem;margin-bottom:1.5rem;">
+                <div style="display:flex;align-items:center;gap:16px;margin-bottom:1.5rem;">
+                    <div style="width:56px;height:56px;border-radius:50%;background:rgba(124,58,237,.3);border:2px solid #7C3AED;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:800;color:#A78BFA;">
+                        @(context.User.Identity?.Name?.Length > 0 ? context.User.Identity.Name[0].ToString().ToUpper() : "U")
+                    </div>
+                    <div>
+                        <MudText Typo="Typo.h6" Style="font-weight:700;">@context.User.Identity?.Name</MudText>
+                        <AuthorizeView Roles="Admin" Context="roleCtx">
+                            <Authorized Context="roleCtxA">
+                                <span style="font-size:12px;background:rgba(124,58,237,.2);color:#A78BFA;border-radius:6px;padding:2px 8px;font-weight:600;">ADMINISTRATOR</span>
+                            </Authorized>
+                            <NotAuthorized Context="roleCtxN">
+                                <span style="font-size:12px;background:rgba(16,185,129,.12);color:#10B981;border-radius:6px;padding:2px 8px;font-weight:600;">UTILIZATOR</span>
+                            </NotAuthorized>
+                        </AuthorizeView>
+                    </div>
+                </div>
+
+                <MudTextField @bind-Value="_displayName" Label="Nume afisat" Variant="Variant.Outlined"
+                              FullWidth="true" Class="mb-3" />
+                <MudTextField @bind-Value="_email" Label="Email" Variant="Variant.Outlined"
+                              FullWidth="true" Class="mb-4" Disabled="true" />
+
+                <MudButton Variant="Variant.Filled" Color="Color.Primary"
+                           OnClick="SaveProfile" Disabled="_saving"
+                           Style="border-radius:10px;font-weight:600;">
+                    @if (_saving) { <MudProgressCircular Size="Size.Small" Indeterminate="true" Class="mr-2" /> }
+                    Salveaza modificarile
+                </MudButton>
+            </MudPaper>
+
+            <MudPaper Elevation="0" Style="background:#1E1E35;border:1px solid #2D2D4E;border-radius:16px;padding:2rem;">
+                <MudText Typo="Typo.h6" Style="font-weight:600;margin-bottom:1rem;">Schimba Parola</MudText>
+                <MudTextField @bind-Value="_oldPw" Label="Parola curenta" Variant="Variant.Outlined"
+                              InputType="InputType.Password" FullWidth="true" Class="mb-3" />
+                <MudTextField @bind-Value="_newPw" Label="Parola noua" Variant="Variant.Outlined"
+                              InputType="InputType.Password" FullWidth="true" Class="mb-4" />
+                <MudButton Variant="Variant.Outlined" Color="Color.Secondary"
+                           OnClick="ChangePassword" Disabled="_saving"
+                           Style="border-radius:10px;font-weight:600;">
+                    Schimba parola
+                </MudButton>
+            </MudPaper>
+        </div>
+    </Authorized>
+</AuthorizeView>
+
+@code {
+    [Inject] private UserManager<ApplicationUser>   UserMgr   { get; set; } = default!;
+    [Inject] private AuthenticationStateProvider    AuthState { get; set; } = default!;
+
+    private string _displayName = "";
+    private string _email       = "";
+    private string _oldPw       = "";
+    private string _newPw       = "";
+    private bool   _saving      = false;
+
+    protected override async Task OnInitializedAsync()
+    {
+        var auth = await AuthState.GetAuthenticationStateAsync();
+        var user = await UserMgr.GetUserAsync(auth.User);
+        if (user is not null)
+        {
+            _displayName = user.DisplayName;
+            _email       = user.Email ?? "";
+        }
+    }
+
+    private async Task SaveProfile()
+    {
+        _saving = true;
+        var auth = await AuthState.GetAuthenticationStateAsync();
+        var user = await UserMgr.GetUserAsync(auth.User);
+        if (user is not null)
+        {
+            user.DisplayName = _displayName;
+            await UserMgr.UpdateAsync(user);
+            Snackbar.Add("Profil actualizat!", Severity.Success);
+        }
+        _saving = false;
+    }
+
+    private async Task ChangePassword()
+    {
+        if (string.IsNullOrWhiteSpace(_newPw)) return;
+        _saving = true;
+        var auth = await AuthState.GetAuthenticationStateAsync();
+        var user = await UserMgr.GetUserAsync(auth.User);
+        if (user is not null)
+        {
+            var result = await UserMgr.ChangePasswordAsync(user, _oldPw, _newPw);
+            if (result.Succeeded)
+                Snackbar.Add("Parola schimbata cu succes!", Severity.Success);
+            else
+                Snackbar.Add(string.Join(", ", result.Errors.Select(e => e.Description)), Severity.Error);
+        }
+        _oldPw = ""; _newPw = "";
+        _saving = false;
+    }
+}

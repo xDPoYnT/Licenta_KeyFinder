@@ -1,0 +1,70 @@
+@page "/confirm-email"
+@inject ConfirmationCodeService CodeSvc
+
+<PageTitle>Confirmare Email — KeyFinder</PageTitle>
+
+<div style="min-height:100vh;display:flex;align-items:center;justify-content:center;background:#0F0F1A;padding:1rem;">
+    <div style="background:#1E1E35;border:1px solid #2D2D4E;border-radius:20px;padding:2.5rem;width:100%;max-width:460px;">
+
+        <div style="text-align:center;margin-bottom:2rem;">
+            <a href="/" style="text-decoration:none;">
+                <div style="font-size:2.2rem;font-weight:800;letter-spacing:-1px;margin-bottom:6px;">
+                    <span style="color:#A78BFA">Key</span><span style="color:#10B981">Finder</span>
+                </div>
+            </a>
+            <div style="width:64px;height:64px;background:rgba(167,139,250,.12);border:2px solid rgba(167,139,250,.4);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:16px auto;">
+                <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#A78BFA" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/>
+                </svg>
+            </div>
+            <p style="color:#E2E8F0;font-weight:600;font-size:16px;margin:0 0 6px;">Verifică emailul</p>
+            <p style="color:#64748B;margin:0;font-size:14px;">
+                Am trimis un cod de 6 cifre la<br/>
+                <strong style="color:#A78BFA;">@Email</strong>
+            </p>
+        </div>
+
+        @if (!string.IsNullOrEmpty(ErrorMsg))
+        {
+            <div style="background:rgba(239,68,68,.12);border:1px solid rgba(239,68,68,.35);border-radius:10px;padding:12px 16px;color:#FCA5A5;font-size:14px;margin-bottom:18px;">
+                @Uri.UnescapeDataString(ErrorMsg)
+            </div>
+        }
+
+        @if (!HasPending && string.IsNullOrEmpty(ErrorMsg))
+        {
+            <div style="background:rgba(245,158,11,.1);border:1px solid rgba(245,158,11,.3);border-radius:10px;padding:12px 16px;color:#FDE68A;font-size:14px;margin-bottom:18px;">
+                Nicio cerere de confirmare activă. <a href="/register" style="color:#A78BFA;font-weight:600;">Înregistrează-te din nou</a>.
+            </div>
+        }
+
+        <form method="post" action="/auth/confirm" style="display:flex;flex-direction:column;gap:16px;">
+            <input type="hidden" name="email" value="@Email" />
+
+            <div>
+                <label style="font-size:11px;color:#94A3B8;text-transform:uppercase;letter-spacing:.8px;display:block;margin-bottom:7px;font-weight:600;">Cod de confirmare</label>
+                <input name="code" type="text" required maxlength="6" inputmode="numeric" pattern="[0-9]{6}" autocomplete="one-time-code"
+                       style="width:100%;background:#0F0F1A;border:1.5px solid #A78BFA;border-radius:10px;padding:16px 15px;color:#E2E8F0;font-size:1.75rem;font-weight:700;outline:none;box-sizing:border-box;font-family:monospace;text-align:center;letter-spacing:8px;"
+                       placeholder="000000" />
+            </div>
+
+            <button type="submit"
+                    style="width:100%;background:linear-gradient(135deg,#7C3AED,#6D28D9);color:#fff;border:none;border-radius:10px;padding:14px;font-size:15px;font-weight:700;cursor:pointer;letter-spacing:.4px;font-family:inherit;">
+                Confirmă contul
+            </button>
+        </form>
+
+        <div style="border-top:1px solid #2D2D4E;margin:22px 0 0;"></div>
+        <p style="text-align:center;color:#64748B;font-size:13px;margin:18px 0 0;">
+            Nu ai primit emailul? Verifică folderul Spam sau
+            <a href="/register" style="color:#A78BFA;font-weight:600;text-decoration:none;">înregistrează-te din nou</a>.
+        </p>
+    </div>
+</div>
+
+@code {
+    [SupplyParameterFromQuery] public string? Email    { get; set; }
+    [SupplyParameterFromQuery] public string? ErrorMsg { get; set; }
+
+    private bool HasPending => !string.IsNullOrWhiteSpace(Email) && CodeSvc.HasPending(Email);
+}

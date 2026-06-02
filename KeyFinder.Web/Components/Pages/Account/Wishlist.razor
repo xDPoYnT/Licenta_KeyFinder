@@ -1,0 +1,94 @@
+@page "/wishlist"
+@rendermode InteractiveServer
+@attribute [Authorize]
+@using KeyFinder.Web.Models
+@using KeyFinder.Web.Services
+@using KeyFinder.Web.Data
+@using KeyFinder.Web.Components.Shared
+@using Microsoft.EntityFrameworkCore
+@inject GameService  GameSvc
+@inject AdminService AdminSvc
+@inject NavigationManager Nav
+
+<PageTitle>Wishlist — KeyFinder</PageTitle>
+
+<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:2rem;flex-wrap:wrap;gap:12px;">
+    <div>
+        <MudText Typo="Typo.h4" Style="font-weight:800;">
+            Lista mea de <span style="color:#F59E0B">dorinte</span>
+        </MudText>
+        <MudText Typo="Typo.body2" Style="color:#64748B;">Jocuri salvate pentru urmarire</MudText>
+    </div>
+</div>
+
+<AuthorizeView>
+    <Authorized>
+        @if (_loading)
+        {
+            <MudGrid>
+                @for (int k = 0; k < 4; k++)
+                {
+                    <MudItem xs="12" sm="6" md="4" lg="3">
+                        <MudSkeleton SkeletonType="SkeletonType.Rectangle" Height="220px" Style="border-radius:12px;" />
+                    </MudItem>
+                }
+            </MudGrid>
+        }
+        else if (_wishlistGames.Count == 0)
+        {
+            <div style="text-align:center;padding:4rem 1rem;">
+                <MudIcon Icon="@Icons.Material.Filled.FavoriteBorder" Style="font-size:64px;color:#2D2D4E;margin-bottom:16px;" />
+                <MudText Typo="Typo.h6" Style="color:#475569;margin-bottom:8px;">Wishlista ta este goala</MudText>
+                <MudText Typo="Typo.body2" Style="color:#334155;margin-bottom:24px;">Adauga jocuri din catalogul nostru</MudText>
+                <MudButton Href="/games" Variant="Variant.Filled" Color="Color.Primary">Exploreaza jocuri</MudButton>
+            </div>
+        }
+        else
+        {
+            <MudGrid>
+                @foreach (var game in _wishlistGames)
+                {
+                    <MudItem xs="12" sm="6" md="4" lg="3">
+                        <GameCard Game="game" />
+                    </MudItem>
+                }
+            </MudGrid>
+        }
+    </Authorized>
+</AuthorizeView>
+
+@code {
+    [Inject] private AuthenticationStateProvider AuthState { get; set; } = default!;
+    [Inject] private IDbContextFactory<AppDbContext> DbFactory { get; set; } = default!;
+
+    private List<Game> _wishlistGames = [];
+    private bool       _loading = true;
+
+    protected override async Task OnInitializedAsync()
+    {
+        await LoadWishlist();
+        _loading = false;
+    }
+
+    private async Task LoadWishlist()
+    {
+        var auth   = await AuthState.GetAuthenticationStateAsync();
+        var userId = auth.User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value;
+        if (userId is null) return;
+
+        await using var db = await DbFactory.CreateDbContextAsync();
+        var wishlistIds = await db.WishlistItems
+            .Where(w => w.UserId == userId)
+            .Select(w => w.GameId)
+            .ToListAsync();
+
+        if (wishlistIds.Count == 0)
+        {
+            _wishlistGames = [];
+            return;
+        }
+
+        var all = await GameSvc.GetAllAsync();
+        _wishlistGames = all.Where(g => wishlistIds.Contains(g.Id)).ToList();
+    }
+}

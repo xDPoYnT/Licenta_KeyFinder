@@ -1,0 +1,70 @@
+@page "/register"
+
+<PageTitle>Inregistrare — KeyFinder</PageTitle>
+
+<div style="min-height:100vh;display:flex;align-items:center;justify-content:center;background:#0F0F1A;padding:1rem;">
+    <div style="background:#1E1E35;border:1px solid #2D2D4E;border-radius:20px;padding:2.5rem;width:100%;max-width:460px;">
+
+        <div style="text-align:center;margin-bottom:2rem;">
+            <a href="/" style="text-decoration:none;">
+                <div style="font-size:2.2rem;font-weight:800;letter-spacing:-1px;margin-bottom:6px;">
+                    <span style="color:#A78BFA">Key</span><span style="color:#10B981">Finder</span>
+                </div>
+            </a>
+            <p style="color:#64748B;margin:0;font-size:14px;">Creeaza un cont nou</p>
+        </div>
+
+        @if (!string.IsNullOrEmpty(Error))
+        {
+            <div style="background:rgba(239,68,68,.12);border:1px solid rgba(239,68,68,.35);border-radius:10px;padding:12px 16px;color:#FCA5A5;font-size:14px;margin-bottom:18px;">
+                @(Error == "mismatch" ? "Parolele nu coincid. Incearca din nou." : Uri.UnescapeDataString(Error))
+            </div>
+        }
+
+        <form method="post" action="/auth/register" style="display:flex;flex-direction:column;gap:16px;">
+
+            <div>
+                <label style="font-size:11px;color:#94A3B8;text-transform:uppercase;letter-spacing:.8px;display:block;margin-bottom:7px;font-weight:600;">Nume afisat</label>
+                <input name="displayName" type="text" required
+                       style="width:100%;background:#0F0F1A;border:1.5px solid #2D2D4E;border-radius:10px;padding:13px 15px;color:#E2E8F0;font-size:14px;outline:none;box-sizing:border-box;font-family:inherit;"
+                       placeholder="Numele tau" />
+            </div>
+
+            <div>
+                <label style="font-size:11px;color:#94A3B8;text-transform:uppercase;letter-spacing:.8px;display:block;margin-bottom:7px;font-weight:600;">Email</label>
+                <input name="email" type="email" required autocomplete="email"
+                       style="width:100%;background:#0F0F1A;border:1.5px solid #2D2D4E;border-radius:10px;padding:13px 15px;color:#E2E8F0;font-size:14px;outline:none;box-sizing:border-box;font-family:inherit;"
+                       placeholder="email@exemplu.ro" />
+            </div>
+
+            <div>
+                <label style="font-size:11px;color:#94A3B8;text-transform:uppercase;letter-spacing:.8px;display:block;margin-bottom:7px;font-weight:600;">Parola (min. 6 caractere)</label>
+                <input name="password" type="password" required autocomplete="new-password" minlength="6"
+                       style="width:100%;background:#0F0F1A;border:1.5px solid #2D2D4E;border-radius:10px;padding:13px 15px;color:#E2E8F0;font-size:14px;outline:none;box-sizing:border-box;font-family:inherit;"
+                       placeholder="••••••" />
+            </div>
+
+            <div>
+                <label style="font-size:11px;color:#94A3B8;text-transform:uppercase;letter-spacing:.8px;display:block;margin-bottom:7px;font-weight:600;">Confirma parola</label>
+                <input name="confirm" type="password" required
+                       style="width:100%;background:#0F0F1A;border:1.5px solid #2D2D4E;border-radius:10px;padding:13px 15px;color:#E2E8F0;font-size:14px;outline:none;box-sizing:border-box;font-family:inherit;"
+                       placeholder="••••••" />
+            </div>
+
+            <button type="submit"
+                    style="width:100%;background:linear-gradient(135deg,#10B981,#059669);color:#fff;border:none;border-radius:10px;padding:14px;font-size:15px;font-weight:700;cursor:pointer;letter-spacing:.4px;margin-top:2px;font-family:inherit;">
+                Creeaza cont
+            </button>
+        </form>
+
+        <div style="border-top:1px solid #2D2D4E;margin:22px 0 0;"></div>
+        <p style="text-align:center;color:#64748B;font-size:14px;margin:18px 0 0;">
+            Ai deja cont?
+            <a href="/login" style="color:#A78BFA;font-weight:600;text-decoration:none;">Autentifica-te</a>
+        </p>
+    </div>
+</div>
+
+@code {
+    [SupplyParameterFromQuery] public string? Error { get; set; }
+}

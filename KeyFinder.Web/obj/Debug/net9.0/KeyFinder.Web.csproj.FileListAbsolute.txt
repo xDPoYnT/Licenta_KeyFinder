@@ -1,0 +1,632 @@
+/home/user/app/KeyFinder.Web/bin/Debug/net9.0/appsettings.Development.json
+/home/user/app/KeyFinder.Web/bin/Debug/net9.0/appsettings.json
+/home/user/app/KeyFinder.Web/bin/Debug/net9.0/KeyFinder.Web.staticwebassets.runtime.json
+/home/user/app/KeyFinder.Web/bin/Debug/net9.0/KeyFinder.Web.staticwebassets.endpoints.json
+/home/user/app/KeyFinder.Web/bin/Debug/net9.0/KeyFinder.Web
+/home/user/app/KeyFinder.Web/bin/Debug/net9.0/KeyFinder.Web.deps.json
+/home/user/app/KeyFinder.Web/bin/Debug/net9.0/KeyFinder.Web.runtimeconfig.json
+/home/user/app/KeyFinder.Web/bin/Debug/net9.0/KeyFinder.Web.dll
+/home/user/app/KeyFinder.Web/bin/Debug/net9.0/KeyFinder.Web.pdb
+/home/user/app/KeyFinder.Web/bin/Debug/net9.0/HtmlAgilityPack.dll
+/home/user/app/KeyFinder.Web/bin/Debug/net9.0/Humanizer.dll
+/home/user/app/KeyFinder.Web/bin/Debug/net9.0/Microsoft.AspNetCore.Cryptography.Internal.dll
+/home/user/app/KeyFinder.Web/bin/Debug/net9.0/Microsoft.AspNetCore.Cryptography.KeyDerivation.dll
+/home/user/app/KeyFinder.Web/bin/Debug/net9.0/Microsoft.AspNetCore.Identity.EntityFrameworkCore.dll
+/home/user/app/KeyFinder.Web/bin/Debug/net9.0/Microsoft.Bcl.AsyncInterfaces.dll
+/home/user/app/KeyFinder.Web/bin/Debug/net9.0/Microsoft.Build.Locator.dll
+/home/user/app/KeyFinder.Web/bin/Debug/net9.0/Microsoft.CodeAnalysis.dll
+/home/user/app/KeyFinder.Web/bin/Debug/net9.0/Microsoft.CodeAnalysis.CSharp.dll
+/home/user/app/KeyFinder.Web/bin/Debug/net9.0/Microsoft.CodeAnalysis.CSharp.Workspaces.dll
+/home/user/app/KeyFinder.Web/bin/Debug/net9.0/Microsoft.CodeAnalysis.Workspaces.dll
+/home/user/app/KeyFinder.Web/bin/Debug/net9.0/Microsoft.CodeAnalysis.Workspaces.MSBuild.BuildHost.dll
+/home/user/app/KeyFinder.Web/bin/Debug/net9.0/Microsoft.CodeAnalysis.Workspaces.MSBuild.dll
+/home/user/app/KeyFinder.Web/bin/Debug/net9.0/Microsoft.Data.Sqlite.dll
+/home/user/app/KeyFinder.Web/bin/Debug/net9.0/Microsoft.EntityFrameworkCore.dll
+/home/user/app/KeyFinder.Web/bin/Debug/net9.0/Microsoft.EntityFrameworkCore.Abstractions.dll
+/home/user/app/KeyFinder.Web/bin/Debug/net9.0/Microsoft.EntityFrameworkCore.Design.dll
+/home/user/app/KeyFinder.Web/bin/Debug/net9.0/Microsoft.EntityFrameworkCore.Relational.dll
+/home/user/app/KeyFinder.Web/bin/Debug/net9.0/Microsoft.EntityFrameworkCore.Sqlite.dll
+/home/user/app/KeyFinder.Web/bin/Debug/net9.0/Microsoft.Extensions.Caching.Abstractions.dll
+/home/user/app/KeyFinder.Web/bin/Debug/net9.0/Microsoft.Extensions.Caching.Memory.dll
+/home/user/app/KeyFinder.Web/bin/Debug/net9.0/Microsoft.Extensions.Configuration.Abstractions.dll
+/home/user/app/KeyFinder.Web/bin/Debug/net9.0/Microsoft.Extensions.DependencyInjection.dll
+/home/user/app/KeyFinder.Web/bin/Debug/net9.0/Microsoft.Extensions.DependencyInjection.Abstractions.dll
+/home/user/app/KeyFinder.Web/bin/Debug/net9.0/Microsoft.Extensions.DependencyModel.dll
+/home/user/app/KeyFinder.Web/bin/Debug/net9.0/Microsoft.Extensions.Identity.Core.dll
+/home/user/app/KeyFinder.Web/bin/Debug/net9.0/Microsoft.Extensions.Identity.Stores.dll
+/home/user/app/KeyFinder.Web/bin/Debug/net9.0/Microsoft.Extensions.Logging.dll
+/home/user/app/KeyFinder.Web/bin/Debug/net9.0/Microsoft.Extensions.Logging.Abstractions.dll
+/home/user/app/KeyFinder.Web/bin/Debug/net9.0/Microsoft.Extensions.Options.dll
+/home/user/app/KeyFinder.Web/bin/Debug/net9.0/Microsoft.Extensions.Primitives.dll
+/home/user/app/KeyFinder.Web/bin/Debug/net9.0/Mono.TextTemplating.dll
+/home/user/app/KeyFinder.Web/bin/Debug/net9.0/MudBlazor.dll
+/home/user/app/KeyFinder.Web/bin/Debug/net9.0/SQLitePCLRaw.batteries_v2.dll
+/home/user/app/KeyFinder.Web/bin/Debug/net9.0/SQLitePCLRaw.core.dll
+/home/user/app/KeyFinder.Web/bin/Debug/net9.0/SQLitePCLRaw.provider.e_sqlite3.dll
+/home/user/app/KeyFinder.Web/bin/Debug/net9.0/System.CodeDom.dll
+/home/user/app/KeyFinder.Web/bin/Debug/net9.0/System.Composition.AttributedModel.dll
+/home/user/app/KeyFinder.Web/bin/Debug/net9.0/System.Composition.Convention.dll
+/home/user/app/KeyFinder.Web/bin/Debug/net9.0/System.Composition.Hosting.dll
+/home/user/app/KeyFinder.Web/bin/Debug/net9.0/System.Composition.Runtime.dll
+/home/user/app/KeyFinder.Web/bin/Debug/net9.0/System.Composition.TypedParts.dll
+/home/user/app/KeyFinder.Web/bin/Debug/net9.0/cs/Microsoft.CodeAnalysis.resources.dll
+/home/user/app/KeyFinder.Web/bin/Debug/net9.0/de/Microsoft.CodeAnalysis.resources.dll
+/home/user/app/KeyFinder.Web/bin/Debug/net9.0/es/Microsoft.CodeAnalysis.resources.dll
+/home/user/app/KeyFinder.Web/bin/Debug/net9.0/fr/Microsoft.CodeAnalysis.resources.dll
+/home/user/app/KeyFinder.Web/bin/Debug/net9.0/it/Microsoft.CodeAnalysis.resources.dll
+/home/user/app/KeyFinder.Web/bin/Debug/net9.0/ja/Microsoft.CodeAnalysis.resources.dll
+/home/user/app/KeyFinder.Web/bin/Debug/net9.0/ko/Microsoft.CodeAnalysis.resources.dll
+/home/user/app/KeyFinder.Web/bin/Debug/net9.0/pl/Microsoft.CodeAnalysis.resources.dll
+/home/user/app/KeyFinder.Web/bin/Debug/net9.0/pt-BR/Microsoft.CodeAnalysis.resources.dll
+/home/user/app/KeyFinder.Web/bin/Debug/net9.0/ru/Microsoft.CodeAnalysis.resources.dll
+/home/user/app/KeyFinder.Web/bin/Debug/net9.0/tr/Microsoft.CodeAnalysis.resources.dll
+/home/user/app/KeyFinder.Web/bin/Debug/net9.0/zh-Hans/Microsoft.CodeAnalysis.resources.dll
+/home/user/app/KeyFinder.Web/bin/Debug/net9.0/zh-Hant/Microsoft.CodeAnalysis.resources.dll
+/home/user/app/KeyFinder.Web/bin/Debug/net9.0/cs/Microsoft.CodeAnalysis.CSharp.resources.dll
+/home/user/app/KeyFinder.Web/bin/Debug/net9.0/de/Microsoft.CodeAnalysis.CSharp.resources.dll
+/home/user/app/KeyFinder.Web/bin/Debug/net9.0/es/Microsoft.CodeAnalysis.CSharp.resources.dll
+/home/user/app/KeyFinder.Web/bin/Debug/net9.0/fr/Microsoft.CodeAnalysis.CSharp.resources.dll
+/home/user/app/KeyFinder.Web/bin/Debug/net9.0/it/Microsoft.CodeAnalysis.CSharp.resources.dll
+/home/user/app/KeyFinder.Web/bin/Debug/net9.0/ja/Microsoft.CodeAnalysis.CSharp.resources.dll
+/home/user/app/KeyFinder.Web/bin/Debug/net9.0/ko/Microsoft.CodeAnalysis.CSharp.resources.dll
+/home/user/app/KeyFinder.Web/bin/Debug/net9.0/pl/Microsoft.CodeAnalysis.CSharp.resources.dll
+/home/user/app/KeyFinder.Web/bin/Debug/net9.0/pt-BR/Microsoft.CodeAnalysis.CSharp.resources.dll
+/home/user/app/KeyFinder.Web/bin/Debug/net9.0/ru/Microsoft.CodeAnalysis.CSharp.resources.dll
+/home/user/app/KeyFinder.Web/bin/Debug/net9.0/tr/Microsoft.CodeAnalysis.CSharp.resources.dll
+/home/user/app/KeyFinder.Web/bin/Debug/net9.0/zh-Hans/Microsoft.CodeAnalysis.CSharp.resources.dll
+/home/user/app/KeyFinder.Web/bin/Debug/net9.0/zh-Hant/Microsoft.CodeAnalysis.CSharp.resources.dll
+/home/user/app/KeyFinder.Web/bin/Debug/net9.0/cs/Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+/home/user/app/KeyFinder.Web/bin/Debug/net9.0/de/Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+/home/user/app/KeyFinder.Web/bin/Debug/net9.0/es/Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+/home/user/app/KeyFinder.Web/bin/Debug/net9.0/fr/Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+/home/user/app/KeyFinder.Web/bin/Debug/net9.0/it/Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+/home/user/app/KeyFinder.Web/bin/Debug/net9.0/ja/Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+/home/user/app/KeyFinder.Web/bin/Debug/net9.0/ko/Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+/home/user/app/KeyFinder.Web/bin/Debug/net9.0/pl/Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+/home/user/app/KeyFinder.Web/bin/Debug/net9.0/pt-BR/Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+/home/user/app/KeyFinder.Web/bin/Debug/net9.0/ru/Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+/home/user/app/KeyFinder.Web/bin/Debug/net9.0/tr/Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+/home/user/app/KeyFinder.Web/bin/Debug/net9.0/zh-Hans/Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+/home/user/app/KeyFinder.Web/bin/Debug/net9.0/zh-Hant/Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+/home/user/app/KeyFinder.Web/bin/Debug/net9.0/cs/Microsoft.CodeAnalysis.Workspaces.resources.dll
+/home/user/app/KeyFinder.Web/bin/Debug/net9.0/de/Microsoft.CodeAnalysis.Workspaces.resources.dll
+/home/user/app/KeyFinder.Web/bin/Debug/net9.0/es/Microsoft.CodeAnalysis.Workspaces.resources.dll
+/home/user/app/KeyFinder.Web/bin/Debug/net9.0/fr/Microsoft.CodeAnalysis.Workspaces.resources.dll
+/home/user/app/KeyFinder.Web/bin/Debug/net9.0/it/Microsoft.CodeAnalysis.Workspaces.resources.dll
+/home/user/app/KeyFinder.Web/bin/Debug/net9.0/ja/Microsoft.CodeAnalysis.Workspaces.resources.dll
+/home/user/app/KeyFinder.Web/bin/Debug/net9.0/ko/Microsoft.CodeAnalysis.Workspaces.resources.dll
+/home/user/app/KeyFinder.Web/bin/Debug/net9.0/pl/Microsoft.CodeAnalysis.Workspaces.resources.dll
+/home/user/app/KeyFinder.Web/bin/Debug/net9.0/pt-BR/Microsoft.CodeAnalysis.Workspaces.resources.dll
+/home/user/app/KeyFinder.Web/bin/Debug/net9.0/ru/Microsoft.CodeAnalysis.Workspaces.resources.dll
+/home/user/app/KeyFinder.Web/bin/Debug/net9.0/tr/Microsoft.CodeAnalysis.Workspaces.resources.dll
+/home/user/app/KeyFinder.Web/bin/Debug/net9.0/zh-Hans/Microsoft.CodeAnalysis.Workspaces.resources.dll
+/home/user/app/KeyFinder.Web/bin/Debug/net9.0/zh-Hant/Microsoft.CodeAnalysis.Workspaces.resources.dll
+/home/user/app/KeyFinder.Web/bin/Debug/net9.0/cs/Microsoft.CodeAnalysis.Workspaces.MSBuild.BuildHost.resources.dll
+/home/user/app/KeyFinder.Web/bin/Debug/net9.0/de/Microsoft.CodeAnalysis.Workspaces.MSBuild.BuildHost.resources.dll
+/home/user/app/KeyFinder.Web/bin/Debug/net9.0/es/Microsoft.CodeAnalysis.Workspaces.MSBuild.BuildHost.resources.dll
+/home/user/app/KeyFinder.Web/bin/Debug/net9.0/fr/Microsoft.CodeAnalysis.Workspaces.MSBuild.BuildHost.resources.dll
+/home/user/app/KeyFinder.Web/bin/Debug/net9.0/it/Microsoft.CodeAnalysis.Workspaces.MSBuild.BuildHost.resources.dll
+/home/user/app/KeyFinder.Web/bin/Debug/net9.0/ja/Microsoft.CodeAnalysis.Workspaces.MSBuild.BuildHost.resources.dll
+/home/user/app/KeyFinder.Web/bin/Debug/net9.0/ko/Microsoft.CodeAnalysis.Workspaces.MSBuild.BuildHost.resources.dll
+/home/user/app/KeyFinder.Web/bin/Debug/net9.0/pl/Microsoft.CodeAnalysis.Workspaces.MSBuild.BuildHost.resources.dll
+/home/user/app/KeyFinder.Web/bin/Debug/net9.0/pt-BR/Microsoft.CodeAnalysis.Workspaces.MSBuild.BuildHost.resources.dll
+/home/user/app/KeyFinder.Web/bin/Debug/net9.0/ru/Microsoft.CodeAnalysis.Workspaces.MSBuild.BuildHost.resources.dll
+/home/user/app/KeyFinder.Web/bin/Debug/net9.0/tr/Microsoft.CodeAnalysis.Workspaces.MSBuild.BuildHost.resources.dll
+/home/user/app/KeyFinder.Web/bin/Debug/net9.0/zh-Hans/Microsoft.CodeAnalysis.Workspaces.MSBuild.BuildHost.resources.dll
+/home/user/app/KeyFinder.Web/bin/Debug/net9.0/zh-Hant/Microsoft.CodeAnalysis.Workspaces.MSBuild.BuildHost.resources.dll
+/home/user/app/KeyFinder.Web/bin/Debug/net9.0/runtimes/browser-wasm/nativeassets/net9.0/e_sqlite3.a
+/home/user/app/KeyFinder.Web/bin/Debug/net9.0/runtimes/linux-arm/native/libe_sqlite3.so
+/home/user/app/KeyFinder.Web/bin/Debug/net9.0/runtimes/linux-arm64/native/libe_sqlite3.so
+/home/user/app/KeyFinder.Web/bin/Debug/net9.0/runtimes/linux-armel/native/libe_sqlite3.so
+/home/user/app/KeyFinder.Web/bin/Debug/net9.0/runtimes/linux-mips64/native/libe_sqlite3.so
+/home/user/app/KeyFinder.Web/bin/Debug/net9.0/runtimes/linux-musl-arm/native/libe_sqlite3.so
+/home/user/app/KeyFinder.Web/bin/Debug/net9.0/runtimes/linux-musl-arm64/native/libe_sqlite3.so
+/home/user/app/KeyFinder.Web/bin/Debug/net9.0/runtimes/linux-musl-s390x/native/libe_sqlite3.so
+/home/user/app/KeyFinder.Web/bin/Debug/net9.0/runtimes/linux-musl-x64/native/libe_sqlite3.so
+/home/user/app/KeyFinder.Web/bin/Debug/net9.0/runtimes/linux-ppc64le/native/libe_sqlite3.so
+/home/user/app/KeyFinder.Web/bin/Debug/net9.0/runtimes/linux-s390x/native/libe_sqlite3.so
+/home/user/app/KeyFinder.Web/bin/Debug/net9.0/runtimes/linux-x64/native/libe_sqlite3.so
+/home/user/app/KeyFinder.Web/bin/Debug/net9.0/runtimes/linux-x86/native/libe_sqlite3.so
+/home/user/app/KeyFinder.Web/bin/Debug/net9.0/runtimes/maccatalyst-arm64/native/libe_sqlite3.dylib
+/home/user/app/KeyFinder.Web/bin/Debug/net9.0/runtimes/maccatalyst-x64/native/libe_sqlite3.dylib
+/home/user/app/KeyFinder.Web/bin/Debug/net9.0/runtimes/osx-arm64/native/libe_sqlite3.dylib
+/home/user/app/KeyFinder.Web/bin/Debug/net9.0/runtimes/osx-x64/native/libe_sqlite3.dylib
+/home/user/app/KeyFinder.Web/bin/Debug/net9.0/runtimes/win-arm/native/e_sqlite3.dll
+/home/user/app/KeyFinder.Web/bin/Debug/net9.0/runtimes/win-arm64/native/e_sqlite3.dll
+/home/user/app/KeyFinder.Web/bin/Debug/net9.0/runtimes/win-x64/native/e_sqlite3.dll
+/home/user/app/KeyFinder.Web/bin/Debug/net9.0/runtimes/win-x86/native/e_sqlite3.dll
+/home/user/app/KeyFinder.Web/obj/Debug/net9.0/KeyFinder.Web.csproj.AssemblyReference.cache
+/home/user/app/KeyFinder.Web/obj/Debug/net9.0/rpswa.dswa.cache.json
+/home/user/app/KeyFinder.Web/obj/Debug/net9.0/KeyFinder.Web.GeneratedMSBuildEditorConfig.editorconfig
+/home/user/app/KeyFinder.Web/obj/Debug/net9.0/KeyFinder.Web.AssemblyInfoInputs.cache
+/home/user/app/KeyFinder.Web/obj/Debug/net9.0/KeyFinder.Web.AssemblyInfo.cs
+/home/user/app/KeyFinder.Web/obj/Debug/net9.0/KeyFinder.Web.csproj.CoreCompileInputs.cache
+/home/user/app/KeyFinder.Web/obj/Debug/net9.0/KeyFinder.Web.MvcApplicationPartsAssemblyInfo.cache
+/home/user/app/KeyFinder.Web/obj/Debug/net9.0/rjimswa.dswa.cache.json
+/home/user/app/KeyFinder.Web/obj/Debug/net9.0/rjsmrazor.dswa.cache.json
+/home/user/app/KeyFinder.Web/obj/Debug/net9.0/rjsmcshtml.dswa.cache.json
+/home/user/app/KeyFinder.Web/obj/Debug/net9.0/scopedcss/Components/Layout/MainLayout.razor.rz.scp.css
+/home/user/app/KeyFinder.Web/obj/Debug/net9.0/scopedcss/Components/Layout/NavMenu.razor.rz.scp.css
+/home/user/app/KeyFinder.Web/obj/Debug/net9.0/scopedcss/bundle/KeyFinder.Web.styles.css
+/home/user/app/KeyFinder.Web/obj/Debug/net9.0/scopedcss/projectbundle/KeyFinder.Web.bundle.scp.css
+/home/user/app/KeyFinder.Web/obj/Debug/net9.0/compressed/tzxjg6is5z-mhumzvqd1g.gz
+/home/user/app/KeyFinder.Web/obj/Debug/net9.0/compressed/0wz98yz2xy-rnojub5shy.gz
+/home/user/app/KeyFinder.Web/obj/Debug/net9.0/compressed/a5qpz3fhc5-7vn3mredsf.gz
+/home/user/app/KeyFinder.Web/obj/Debug/net9.0/compressed/xna1qfy72n-bqjiyaj88i.gz
+/home/user/app/KeyFinder.Web/obj/Debug/net9.0/compressed/nbjm9gkcjb-c2jlpeoesf.gz
+/home/user/app/KeyFinder.Web/obj/Debug/net9.0/compressed/o7vepkqvht-erw9l3u2r3.gz
+/home/user/app/KeyFinder.Web/obj/Debug/net9.0/compressed/4bc5n046lz-aexeepp0ev.gz
+/home/user/app/KeyFinder.Web/obj/Debug/net9.0/compressed/43f01obyz8-d7shbmvgxk.gz
+/home/user/app/KeyFinder.Web/obj/Debug/net9.0/compressed/6yvlnrda6b-ausgxo2sd3.gz
+/home/user/app/KeyFinder.Web/obj/Debug/net9.0/compressed/uxevgmov9m-k8d9w2qqmf.gz
+/home/user/app/KeyFinder.Web/obj/Debug/net9.0/compressed/tl70o9c57x-cosvhxvwiu.gz
+/home/user/app/KeyFinder.Web/obj/Debug/net9.0/compressed/2iv69ell6d-ub07r2b239.gz
+/home/user/app/KeyFinder.Web/obj/Debug/net9.0/compressed/h5skh9nrm5-fvhpjtyr6v.gz
+/home/user/app/KeyFinder.Web/obj/Debug/net9.0/compressed/01gt4olypw-b7pk76d08c.gz
+/home/user/app/KeyFinder.Web/obj/Debug/net9.0/compressed/g8sefjblvh-fsbi9cje9m.gz
+/home/user/app/KeyFinder.Web/obj/Debug/net9.0/compressed/ydaynjjaof-rzd6atqjts.gz
+/home/user/app/KeyFinder.Web/obj/Debug/net9.0/compressed/rc11rxjmdt-ee0r1s7dh0.gz
+/home/user/app/KeyFinder.Web/obj/Debug/net9.0/compressed/3rcilqs6at-dxx9fxp4il.gz
+/home/user/app/KeyFinder.Web/obj/Debug/net9.0/compressed/gqmede1hyi-jd9uben2k1.gz
+/home/user/app/KeyFinder.Web/obj/Debug/net9.0/compressed/zzfzu2qfw7-khv3u5hwcm.gz
+/home/user/app/KeyFinder.Web/obj/Debug/net9.0/compressed/9tb8hok1s9-r4e9w2rdcm.gz
+/home/user/app/KeyFinder.Web/obj/Debug/net9.0/compressed/o9xv8r7wbm-lcd1t2u6c8.gz
+/home/user/app/KeyFinder.Web/obj/Debug/net9.0/compressed/ynjynikjkz-c2oey78nd0.gz
+/home/user/app/KeyFinder.Web/obj/Debug/net9.0/compressed/0qrb6y99qh-tdbxkamptv.gz
+/home/user/app/KeyFinder.Web/obj/Debug/net9.0/compressed/ty7y87ulrs-j5mq2jizvt.gz
+/home/user/app/KeyFinder.Web/obj/Debug/net9.0/compressed/w662pcc5ap-06098lyss8.gz
+/home/user/app/KeyFinder.Web/obj/Debug/net9.0/compressed/naxeh3vzfp-nvvlpmu67g.gz
+/home/user/app/KeyFinder.Web/obj/Debug/net9.0/compressed/ioe2lbz3d2-s35ty4nyc5.gz
+/home/user/app/KeyFinder.Web/obj/Debug/net9.0/compressed/cepiyhd5jv-pj5nd1wqec.gz
+/home/user/app/KeyFinder.Web/obj/Debug/net9.0/compressed/bds89vvg0f-46ein0sx1k.gz
+/home/user/app/KeyFinder.Web/obj/Debug/net9.0/compressed/whhs7iwmd7-v0zj4ognzu.gz
+/home/user/app/KeyFinder.Web/obj/Debug/net9.0/compressed/w2bnf5l80f-37tfw0ft22.gz
+/home/user/app/KeyFinder.Web/obj/Debug/net9.0/compressed/e7e3p80b3e-hrwsygsryq.gz
+/home/user/app/KeyFinder.Web/obj/Debug/net9.0/compressed/ei4mkatk21-pk9g2wxc8p.gz
+/home/user/app/KeyFinder.Web/obj/Debug/net9.0/compressed/3p5tu5e9ia-ft3s53vfgj.gz
+/home/user/app/KeyFinder.Web/obj/Debug/net9.0/compressed/vmievyjsj1-6cfz1n2cew.gz
+/home/user/app/KeyFinder.Web/obj/Debug/net9.0/compressed/l0wzmp6e56-6pdc2jztkx.gz
+/home/user/app/KeyFinder.Web/obj/Debug/net9.0/compressed/2fyv0fhzqd-493y06b0oq.gz
+/home/user/app/KeyFinder.Web/obj/Debug/net9.0/compressed/8t5ddws6ps-iovd86k7lj.gz
+/home/user/app/KeyFinder.Web/obj/Debug/net9.0/compressed/6tgib88zf5-vr1egmr9el.gz
+/home/user/app/KeyFinder.Web/obj/Debug/net9.0/compressed/2ycnkgtx8e-kbrnm935zg.gz
+/home/user/app/KeyFinder.Web/obj/Debug/net9.0/compressed/t1riqtrbz0-jj8uyg4cgr.gz
+/home/user/app/KeyFinder.Web/obj/Debug/net9.0/compressed/b0qnqprmd4-y7v9cxd14o.gz
+/home/user/app/KeyFinder.Web/obj/Debug/net9.0/compressed/61ll420sfd-notf2xhcfb.gz
+/home/user/app/KeyFinder.Web/obj/Debug/net9.0/compressed/1m73tp2lpx-h1s4sie4z3.gz
+/home/user/app/KeyFinder.Web/obj/Debug/net9.0/compressed/fxp0c7gt0d-63fj8s7r0e.gz
+/home/user/app/KeyFinder.Web/obj/Debug/net9.0/compressed/yo7nqeuotv-0j3bgjxly4.gz
+/home/user/app/KeyFinder.Web/obj/Debug/net9.0/compressed/9eb3z6g8me-kxy7bb1a6e.gz
+/home/user/app/KeyFinder.Web/obj/Debug/net9.0/compressed/vvlipuga9n-kxy7bb1a6e.gz
+/home/user/app/KeyFinder.Web/obj/Debug/net9.0/staticwebassets.build.json
+/home/user/app/KeyFinder.Web/obj/Debug/net9.0/staticwebassets.build.json.cache
+/home/user/app/KeyFinder.Web/obj/Debug/net9.0/staticwebassets.development.json
+/home/user/app/KeyFinder.Web/obj/Debug/net9.0/staticwebassets.build.endpoints.json
+/home/user/app/KeyFinder.Web/obj/Debug/net9.0/KeyFinde.72694F3B.Up2Date
+/home/user/app/KeyFinder.Web/obj/Debug/net9.0/KeyFinder.Web.dll
+/home/user/app/KeyFinder.Web/obj/Debug/net9.0/refint/KeyFinder.Web.dll
+/home/user/app/KeyFinder.Web/obj/Debug/net9.0/KeyFinder.Web.pdb
+/home/user/app/KeyFinder.Web/obj/Debug/net9.0/KeyFinder.Web.genruntimeconfig.cache
+/home/user/app/KeyFinder.Web/obj/Debug/net9.0/ref/KeyFinder.Web.dll
+C:\Users\Andrei\Desktop\site-keyfinder-licenta-main\KeyFinder.Web\bin\Debug\net9.0\appsettings.Development.json
+C:\Users\Andrei\Desktop\site-keyfinder-licenta-main\KeyFinder.Web\bin\Debug\net9.0\appsettings.json
+C:\Users\Andrei\Desktop\site-keyfinder-licenta-main\KeyFinder.Web\bin\Debug\net9.0\KeyFinder.Web.staticwebassets.runtime.json
+C:\Users\Andrei\Desktop\site-keyfinder-licenta-main\KeyFinder.Web\bin\Debug\net9.0\KeyFinder.Web.staticwebassets.endpoints.json
+C:\Users\Andrei\Desktop\site-keyfinder-licenta-main\KeyFinder.Web\bin\Debug\net9.0\KeyFinder.Web.exe
+C:\Users\Andrei\Desktop\site-keyfinder-licenta-main\KeyFinder.Web\bin\Debug\net9.0\KeyFinder.Web.deps.json
+C:\Users\Andrei\Desktop\site-keyfinder-licenta-main\KeyFinder.Web\bin\Debug\net9.0\KeyFinder.Web.runtimeconfig.json
+C:\Users\Andrei\Desktop\site-keyfinder-licenta-main\KeyFinder.Web\bin\Debug\net9.0\KeyFinder.Web.dll
+C:\Users\Andrei\Desktop\site-keyfinder-licenta-main\KeyFinder.Web\bin\Debug\net9.0\KeyFinder.Web.pdb
+C:\Users\Andrei\Desktop\site-keyfinder-licenta-main\KeyFinder.Web\bin\Debug\net9.0\HtmlAgilityPack.dll
+C:\Users\Andrei\Desktop\site-keyfinder-licenta-main\KeyFinder.Web\bin\Debug\net9.0\Humanizer.dll
+C:\Users\Andrei\Desktop\site-keyfinder-licenta-main\KeyFinder.Web\bin\Debug\net9.0\Microsoft.AspNetCore.Cryptography.Internal.dll
+C:\Users\Andrei\Desktop\site-keyfinder-licenta-main\KeyFinder.Web\bin\Debug\net9.0\Microsoft.AspNetCore.Cryptography.KeyDerivation.dll
+C:\Users\Andrei\Desktop\site-keyfinder-licenta-main\KeyFinder.Web\bin\Debug\net9.0\Microsoft.AspNetCore.Identity.EntityFrameworkCore.dll
+C:\Users\Andrei\Desktop\site-keyfinder-licenta-main\KeyFinder.Web\bin\Debug\net9.0\Microsoft.Bcl.AsyncInterfaces.dll
+C:\Users\Andrei\Desktop\site-keyfinder-licenta-main\KeyFinder.Web\bin\Debug\net9.0\Microsoft.Build.Locator.dll
+C:\Users\Andrei\Desktop\site-keyfinder-licenta-main\KeyFinder.Web\bin\Debug\net9.0\Microsoft.CodeAnalysis.dll
+C:\Users\Andrei\Desktop\site-keyfinder-licenta-main\KeyFinder.Web\bin\Debug\net9.0\Microsoft.CodeAnalysis.CSharp.dll
+C:\Users\Andrei\Desktop\site-keyfinder-licenta-main\KeyFinder.Web\bin\Debug\net9.0\Microsoft.CodeAnalysis.CSharp.Workspaces.dll
+C:\Users\Andrei\Desktop\site-keyfinder-licenta-main\KeyFinder.Web\bin\Debug\net9.0\Microsoft.CodeAnalysis.Workspaces.dll
+C:\Users\Andrei\Desktop\site-keyfinder-licenta-main\KeyFinder.Web\bin\Debug\net9.0\Microsoft.CodeAnalysis.Workspaces.MSBuild.BuildHost.dll
+C:\Users\Andrei\Desktop\site-keyfinder-licenta-main\KeyFinder.Web\bin\Debug\net9.0\Microsoft.CodeAnalysis.Workspaces.MSBuild.dll
+C:\Users\Andrei\Desktop\site-keyfinder-licenta-main\KeyFinder.Web\bin\Debug\net9.0\Microsoft.Data.Sqlite.dll
+C:\Users\Andrei\Desktop\site-keyfinder-licenta-main\KeyFinder.Web\bin\Debug\net9.0\Microsoft.EntityFrameworkCore.dll
+C:\Users\Andrei\Desktop\site-keyfinder-licenta-main\KeyFinder.Web\bin\Debug\net9.0\Microsoft.EntityFrameworkCore.Abstractions.dll
+C:\Users\Andrei\Desktop\site-keyfinder-licenta-main\KeyFinder.Web\bin\Debug\net9.0\Microsoft.EntityFrameworkCore.Design.dll
+C:\Users\Andrei\Desktop\site-keyfinder-licenta-main\KeyFinder.Web\bin\Debug\net9.0\Microsoft.EntityFrameworkCore.Relational.dll
+C:\Users\Andrei\Desktop\site-keyfinder-licenta-main\KeyFinder.Web\bin\Debug\net9.0\Microsoft.EntityFrameworkCore.Sqlite.dll
+C:\Users\Andrei\Desktop\site-keyfinder-licenta-main\KeyFinder.Web\bin\Debug\net9.0\Microsoft.Extensions.Caching.Abstractions.dll
+C:\Users\Andrei\Desktop\site-keyfinder-licenta-main\KeyFinder.Web\bin\Debug\net9.0\Microsoft.Extensions.Caching.Memory.dll
+C:\Users\Andrei\Desktop\site-keyfinder-licenta-main\KeyFinder.Web\bin\Debug\net9.0\Microsoft.Extensions.Configuration.Abstractions.dll
+C:\Users\Andrei\Desktop\site-keyfinder-licenta-main\KeyFinder.Web\bin\Debug\net9.0\Microsoft.Extensions.DependencyInjection.dll
+C:\Users\Andrei\Desktop\site-keyfinder-licenta-main\KeyFinder.Web\bin\Debug\net9.0\Microsoft.Extensions.DependencyInjection.Abstractions.dll
+C:\Users\Andrei\Desktop\site-keyfinder-licenta-main\KeyFinder.Web\bin\Debug\net9.0\Microsoft.Extensions.DependencyModel.dll
+C:\Users\Andrei\Desktop\site-keyfinder-licenta-main\KeyFinder.Web\bin\Debug\net9.0\Microsoft.Extensions.Identity.Core.dll
+C:\Users\Andrei\Desktop\site-keyfinder-licenta-main\KeyFinder.Web\bin\Debug\net9.0\Microsoft.Extensions.Identity.Stores.dll
+C:\Users\Andrei\Desktop\site-keyfinder-licenta-main\KeyFinder.Web\bin\Debug\net9.0\Microsoft.Extensions.Logging.dll
+C:\Users\Andrei\Desktop\site-keyfinder-licenta-main\KeyFinder.Web\bin\Debug\net9.0\Microsoft.Extensions.Logging.Abstractions.dll
+C:\Users\Andrei\Desktop\site-keyfinder-licenta-main\KeyFinder.Web\bin\Debug\net9.0\Microsoft.Extensions.Options.dll
+C:\Users\Andrei\Desktop\site-keyfinder-licenta-main\KeyFinder.Web\bin\Debug\net9.0\Microsoft.Extensions.Primitives.dll
+C:\Users\Andrei\Desktop\site-keyfinder-licenta-main\KeyFinder.Web\bin\Debug\net9.0\Mono.TextTemplating.dll
+C:\Users\Andrei\Desktop\site-keyfinder-licenta-main\KeyFinder.Web\bin\Debug\net9.0\MudBlazor.dll
+C:\Users\Andrei\Desktop\site-keyfinder-licenta-main\KeyFinder.Web\bin\Debug\net9.0\SQLitePCLRaw.batteries_v2.dll
+C:\Users\Andrei\Desktop\site-keyfinder-licenta-main\KeyFinder.Web\bin\Debug\net9.0\SQLitePCLRaw.core.dll
+C:\Users\Andrei\Desktop\site-keyfinder-licenta-main\KeyFinder.Web\bin\Debug\net9.0\SQLitePCLRaw.provider.e_sqlite3.dll
+C:\Users\Andrei\Desktop\site-keyfinder-licenta-main\KeyFinder.Web\bin\Debug\net9.0\System.CodeDom.dll
+C:\Users\Andrei\Desktop\site-keyfinder-licenta-main\KeyFinder.Web\bin\Debug\net9.0\System.Composition.AttributedModel.dll
+C:\Users\Andrei\Desktop\site-keyfinder-licenta-main\KeyFinder.Web\bin\Debug\net9.0\System.Composition.Convention.dll
+C:\Users\Andrei\Desktop\site-keyfinder-licenta-main\KeyFinder.Web\bin\Debug\net9.0\System.Composition.Hosting.dll
+C:\Users\Andrei\Desktop\site-keyfinder-licenta-main\KeyFinder.Web\bin\Debug\net9.0\System.Composition.Runtime.dll
+C:\Users\Andrei\Desktop\site-keyfinder-licenta-main\KeyFinder.Web\bin\Debug\net9.0\System.Composition.TypedParts.dll
+C:\Users\Andrei\Desktop\site-keyfinder-licenta-main\KeyFinder.Web\bin\Debug\net9.0\cs\Microsoft.CodeAnalysis.resources.dll
+C:\Users\Andrei\Desktop\site-keyfinder-licenta-main\KeyFinder.Web\bin\Debug\net9.0\de\Microsoft.CodeAnalysis.resources.dll
+C:\Users\Andrei\Desktop\site-keyfinder-licenta-main\KeyFinder.Web\bin\Debug\net9.0\es\Microsoft.CodeAnalysis.resources.dll
+C:\Users\Andrei\Desktop\site-keyfinder-licenta-main\KeyFinder.Web\bin\Debug\net9.0\fr\Microsoft.CodeAnalysis.resources.dll
+C:\Users\Andrei\Desktop\site-keyfinder-licenta-main\KeyFinder.Web\bin\Debug\net9.0\it\Microsoft.CodeAnalysis.resources.dll
+C:\Users\Andrei\Desktop\site-keyfinder-licenta-main\KeyFinder.Web\bin\Debug\net9.0\ja\Microsoft.CodeAnalysis.resources.dll
+C:\Users\Andrei\Desktop\site-keyfinder-licenta-main\KeyFinder.Web\bin\Debug\net9.0\ko\Microsoft.CodeAnalysis.resources.dll
+C:\Users\Andrei\Desktop\site-keyfinder-licenta-main\KeyFinder.Web\bin\Debug\net9.0\pl\Microsoft.CodeAnalysis.resources.dll
+C:\Users\Andrei\Desktop\site-keyfinder-licenta-main\KeyFinder.Web\bin\Debug\net9.0\pt-BR\Microsoft.CodeAnalysis.resources.dll
+C:\Users\Andrei\Desktop\site-keyfinder-licenta-main\KeyFinder.Web\bin\Debug\net9.0\ru\Microsoft.CodeAnalysis.resources.dll
+C:\Users\Andrei\Desktop\site-keyfinder-licenta-main\KeyFinder.Web\bin\Debug\net9.0\tr\Microsoft.CodeAnalysis.resources.dll
+C:\Users\Andrei\Desktop\site-keyfinder-licenta-main\KeyFinder.Web\bin\Debug\net9.0\zh-Hans\Microsoft.CodeAnalysis.resources.dll
+C:\Users\Andrei\Desktop\site-keyfinder-licenta-main\KeyFinder.Web\bin\Debug\net9.0\zh-Hant\Microsoft.CodeAnalysis.resources.dll
+C:\Users\Andrei\Desktop\site-keyfinder-licenta-main\KeyFinder.Web\bin\Debug\net9.0\cs\Microsoft.CodeAnalysis.CSharp.resources.dll
+C:\Users\Andrei\Desktop\site-keyfinder-licenta-main\KeyFinder.Web\bin\Debug\net9.0\de\Microsoft.CodeAnalysis.CSharp.resources.dll
+C:\Users\Andrei\Desktop\site-keyfinder-licenta-main\KeyFinder.Web\bin\Debug\net9.0\es\Microsoft.CodeAnalysis.CSharp.resources.dll
+C:\Users\Andrei\Desktop\site-keyfinder-licenta-main\KeyFinder.Web\bin\Debug\net9.0\fr\Microsoft.CodeAnalysis.CSharp.resources.dll
+C:\Users\Andrei\Desktop\site-keyfinder-licenta-main\KeyFinder.Web\bin\Debug\net9.0\it\Microsoft.CodeAnalysis.CSharp.resources.dll
+C:\Users\Andrei\Desktop\site-keyfinder-licenta-main\KeyFinder.Web\bin\Debug\net9.0\ja\Microsoft.CodeAnalysis.CSharp.resources.dll
+C:\Users\Andrei\Desktop\site-keyfinder-licenta-main\KeyFinder.Web\bin\Debug\net9.0\ko\Microsoft.CodeAnalysis.CSharp.resources.dll
+C:\Users\Andrei\Desktop\site-keyfinder-licenta-main\KeyFinder.Web\bin\Debug\net9.0\pl\Microsoft.CodeAnalysis.CSharp.resources.dll
+C:\Users\Andrei\Desktop\site-keyfinder-licenta-main\KeyFinder.Web\bin\Debug\net9.0\pt-BR\Microsoft.CodeAnalysis.CSharp.resources.dll
+C:\Users\Andrei\Desktop\site-keyfinder-licenta-main\KeyFinder.Web\bin\Debug\net9.0\ru\Microsoft.CodeAnalysis.CSharp.resources.dll
+C:\Users\Andrei\Desktop\site-keyfinder-licenta-main\KeyFinder.Web\bin\Debug\net9.0\tr\Microsoft.CodeAnalysis.CSharp.resources.dll
+C:\Users\Andrei\Desktop\site-keyfinder-licenta-main\KeyFinder.Web\bin\Debug\net9.0\zh-Hans\Microsoft.CodeAnalysis.CSharp.resources.dll
+C:\Users\Andrei\Desktop\site-keyfinder-licenta-main\KeyFinder.Web\bin\Debug\net9.0\zh-Hant\Microsoft.CodeAnalysis.CSharp.resources.dll
+C:\Users\Andrei\Desktop\site-keyfinder-licenta-main\KeyFinder.Web\bin\Debug\net9.0\cs\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+C:\Users\Andrei\Desktop\site-keyfinder-licenta-main\KeyFinder.Web\bin\Debug\net9.0\de\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+C:\Users\Andrei\Desktop\site-keyfinder-licenta-main\KeyFinder.Web\bin\Debug\net9.0\es\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+C:\Users\Andrei\Desktop\site-keyfinder-licenta-main\KeyFinder.Web\bin\Debug\net9.0\fr\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+C:\Users\Andrei\Desktop\site-keyfinder-licenta-main\KeyFinder.Web\bin\Debug\net9.0\it\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+C:\Users\Andrei\Desktop\site-keyfinder-licenta-main\KeyFinder.Web\bin\Debug\net9.0\ja\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+C:\Users\Andrei\Desktop\site-keyfinder-licenta-main\KeyFinder.Web\bin\Debug\net9.0\ko\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+C:\Users\Andrei\Desktop\site-keyfinder-licenta-main\KeyFinder.Web\bin\Debug\net9.0\pl\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+C:\Users\Andrei\Desktop\site-keyfinder-licenta-main\KeyFinder.Web\bin\Debug\net9.0\pt-BR\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+C:\Users\Andrei\Desktop\site-keyfinder-licenta-main\KeyFinder.Web\bin\Debug\net9.0\ru\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+C:\Users\Andrei\Desktop\site-keyfinder-licenta-main\KeyFinder.Web\bin\Debug\net9.0\tr\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+C:\Users\Andrei\Desktop\site-keyfinder-licenta-main\KeyFinder.Web\bin\Debug\net9.0\zh-Hans\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+C:\Users\Andrei\Desktop\site-keyfinder-licenta-main\KeyFinder.Web\bin\Debug\net9.0\zh-Hant\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+C:\Users\Andrei\Desktop\site-keyfinder-licenta-main\KeyFinder.Web\bin\Debug\net9.0\cs\Microsoft.CodeAnalysis.Workspaces.resources.dll
+C:\Users\Andrei\Desktop\site-keyfinder-licenta-main\KeyFinder.Web\bin\Debug\net9.0\de\Microsoft.CodeAnalysis.Workspaces.resources.dll
+C:\Users\Andrei\Desktop\site-keyfinder-licenta-main\KeyFinder.Web\bin\Debug\net9.0\es\Microsoft.CodeAnalysis.Workspaces.resources.dll
+C:\Users\Andrei\Desktop\site-keyfinder-licenta-main\KeyFinder.Web\bin\Debug\net9.0\fr\Microsoft.CodeAnalysis.Workspaces.resources.dll
+C:\Users\Andrei\Desktop\site-keyfinder-licenta-main\KeyFinder.Web\bin\Debug\net9.0\it\Microsoft.CodeAnalysis.Workspaces.resources.dll
+C:\Users\Andrei\Desktop\site-keyfinder-licenta-main\KeyFinder.Web\bin\Debug\net9.0\ja\Microsoft.CodeAnalysis.Workspaces.resources.dll
+C:\Users\Andrei\Desktop\site-keyfinder-licenta-main\KeyFinder.Web\bin\Debug\net9.0\ko\Microsoft.CodeAnalysis.Workspaces.resources.dll
+C:\Users\Andrei\Desktop\site-keyfinder-licenta-main\KeyFinder.Web\bin\Debug\net9.0\pl\Microsoft.CodeAnalysis.Workspaces.resources.dll
+C:\Users\Andrei\Desktop\site-keyfinder-licenta-main\KeyFinder.Web\bin\Debug\net9.0\pt-BR\Microsoft.CodeAnalysis.Workspaces.resources.dll
+C:\Users\Andrei\Desktop\site-keyfinder-licenta-main\KeyFinder.Web\bin\Debug\net9.0\ru\Microsoft.CodeAnalysis.Workspaces.resources.dll
+C:\Users\Andrei\Desktop\site-keyfinder-licenta-main\KeyFinder.Web\bin\Debug\net9.0\tr\Microsoft.CodeAnalysis.Workspaces.resources.dll
+C:\Users\Andrei\Desktop\site-keyfinder-licenta-main\KeyFinder.Web\bin\Debug\net9.0\zh-Hans\Microsoft.CodeAnalysis.Workspaces.resources.dll
+C:\Users\Andrei\Desktop\site-keyfinder-licenta-main\KeyFinder.Web\bin\Debug\net9.0\zh-Hant\Microsoft.CodeAnalysis.Workspaces.resources.dll
+C:\Users\Andrei\Desktop\site-keyfinder-licenta-main\KeyFinder.Web\bin\Debug\net9.0\cs\Microsoft.CodeAnalysis.Workspaces.MSBuild.BuildHost.resources.dll
+C:\Users\Andrei\Desktop\site-keyfinder-licenta-main\KeyFinder.Web\bin\Debug\net9.0\de\Microsoft.CodeAnalysis.Workspaces.MSBuild.BuildHost.resources.dll
+C:\Users\Andrei\Desktop\site-keyfinder-licenta-main\KeyFinder.Web\bin\Debug\net9.0\es\Microsoft.CodeAnalysis.Workspaces.MSBuild.BuildHost.resources.dll
+C:\Users\Andrei\Desktop\site-keyfinder-licenta-main\KeyFinder.Web\bin\Debug\net9.0\fr\Microsoft.CodeAnalysis.Workspaces.MSBuild.BuildHost.resources.dll
+C:\Users\Andrei\Desktop\site-keyfinder-licenta-main\KeyFinder.Web\bin\Debug\net9.0\it\Microsoft.CodeAnalysis.Workspaces.MSBuild.BuildHost.resources.dll
+C:\Users\Andrei\Desktop\site-keyfinder-licenta-main\KeyFinder.Web\bin\Debug\net9.0\ja\Microsoft.CodeAnalysis.Workspaces.MSBuild.BuildHost.resources.dll
+C:\Users\Andrei\Desktop\site-keyfinder-licenta-main\KeyFinder.Web\bin\Debug\net9.0\ko\Microsoft.CodeAnalysis.Workspaces.MSBuild.BuildHost.resources.dll
+C:\Users\Andrei\Desktop\site-keyfinder-licenta-main\KeyFinder.Web\bin\Debug\net9.0\pl\Microsoft.CodeAnalysis.Workspaces.MSBuild.BuildHost.resources.dll
+C:\Users\Andrei\Desktop\site-keyfinder-licenta-main\KeyFinder.Web\bin\Debug\net9.0\pt-BR\Microsoft.CodeAnalysis.Workspaces.MSBuild.BuildHost.resources.dll
+C:\Users\Andrei\Desktop\site-keyfinder-licenta-main\KeyFinder.Web\bin\Debug\net9.0\ru\Microsoft.CodeAnalysis.Workspaces.MSBuild.BuildHost.resources.dll
+C:\Users\Andrei\Desktop\site-keyfinder-licenta-main\KeyFinder.Web\bin\Debug\net9.0\tr\Microsoft.CodeAnalysis.Workspaces.MSBuild.BuildHost.resources.dll
+C:\Users\Andrei\Desktop\site-keyfinder-licenta-main\KeyFinder.Web\bin\Debug\net9.0\zh-Hans\Microsoft.CodeAnalysis.Workspaces.MSBuild.BuildHost.resources.dll
+C:\Users\Andrei\Desktop\site-keyfinder-licenta-main\KeyFinder.Web\bin\Debug\net9.0\zh-Hant\Microsoft.CodeAnalysis.Workspaces.MSBuild.BuildHost.resources.dll
+C:\Users\Andrei\Desktop\site-keyfinder-licenta-main\KeyFinder.Web\bin\Debug\net9.0\runtimes\browser-wasm\nativeassets\net9.0\e_sqlite3.a
+C:\Users\Andrei\Desktop\site-keyfinder-licenta-main\KeyFinder.Web\bin\Debug\net9.0\runtimes\linux-arm\native\libe_sqlite3.so
+C:\Users\Andrei\Desktop\site-keyfinder-licenta-main\KeyFinder.Web\bin\Debug\net9.0\runtimes\linux-arm64\native\libe_sqlite3.so
+C:\Users\Andrei\Desktop\site-keyfinder-licenta-main\KeyFinder.Web\bin\Debug\net9.0\runtimes\linux-armel\native\libe_sqlite3.so
+C:\Users\Andrei\Desktop\site-keyfinder-licenta-main\KeyFinder.Web\bin\Debug\net9.0\runtimes\linux-mips64\native\libe_sqlite3.so
+C:\Users\Andrei\Desktop\site-keyfinder-licenta-main\KeyFinder.Web\bin\Debug\net9.0\runtimes\linux-musl-arm\native\libe_sqlite3.so
+C:\Users\Andrei\Desktop\site-keyfinder-licenta-main\KeyFinder.Web\bin\Debug\net9.0\runtimes\linux-musl-arm64\native\libe_sqlite3.so
+C:\Users\Andrei\Desktop\site-keyfinder-licenta-main\KeyFinder.Web\bin\Debug\net9.0\runtimes\linux-musl-s390x\native\libe_sqlite3.so
+C:\Users\Andrei\Desktop\site-keyfinder-licenta-main\KeyFinder.Web\bin\Debug\net9.0\runtimes\linux-musl-x64\native\libe_sqlite3.so
+C:\Users\Andrei\Desktop\site-keyfinder-licenta-main\KeyFinder.Web\bin\Debug\net9.0\runtimes\linux-ppc64le\native\libe_sqlite3.so
+C:\Users\Andrei\Desktop\site-keyfinder-licenta-main\KeyFinder.Web\bin\Debug\net9.0\runtimes\linux-s390x\native\libe_sqlite3.so
+C:\Users\Andrei\Desktop\site-keyfinder-licenta-main\KeyFinder.Web\bin\Debug\net9.0\runtimes\linux-x64\native\libe_sqlite3.so
+C:\Users\Andrei\Desktop\site-keyfinder-licenta-main\KeyFinder.Web\bin\Debug\net9.0\runtimes\linux-x86\native\libe_sqlite3.so
+C:\Users\Andrei\Desktop\site-keyfinder-licenta-main\KeyFinder.Web\bin\Debug\net9.0\runtimes\maccatalyst-arm64\native\libe_sqlite3.dylib
+C:\Users\Andrei\Desktop\site-keyfinder-licenta-main\KeyFinder.Web\bin\Debug\net9.0\runtimes\maccatalyst-x64\native\libe_sqlite3.dylib
+C:\Users\Andrei\Desktop\site-keyfinder-licenta-main\KeyFinder.Web\bin\Debug\net9.0\runtimes\osx-arm64\native\libe_sqlite3.dylib
+C:\Users\Andrei\Desktop\site-keyfinder-licenta-main\KeyFinder.Web\bin\Debug\net9.0\runtimes\osx-x64\native\libe_sqlite3.dylib
+C:\Users\Andrei\Desktop\site-keyfinder-licenta-main\KeyFinder.Web\bin\Debug\net9.0\runtimes\win-arm\native\e_sqlite3.dll
+C:\Users\Andrei\Desktop\site-keyfinder-licenta-main\KeyFinder.Web\bin\Debug\net9.0\runtimes\win-arm64\native\e_sqlite3.dll
+C:\Users\Andrei\Desktop\site-keyfinder-licenta-main\KeyFinder.Web\bin\Debug\net9.0\runtimes\win-x64\native\e_sqlite3.dll
+C:\Users\Andrei\Desktop\site-keyfinder-licenta-main\KeyFinder.Web\bin\Debug\net9.0\runtimes\win-x86\native\e_sqlite3.dll
+C:\Users\Andrei\Desktop\site-keyfinder-licenta-main\KeyFinder.Web\obj\Debug\net9.0\KeyFinder.Web.csproj.AssemblyReference.cache
+C:\Users\Andrei\Desktop\site-keyfinder-licenta-main\KeyFinder.Web\obj\Debug\net9.0\rpswa.dswa.cache.json
+C:\Users\Andrei\Desktop\site-keyfinder-licenta-main\KeyFinder.Web\obj\Debug\net9.0\KeyFinder.Web.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\Andrei\Desktop\site-keyfinder-licenta-main\KeyFinder.Web\obj\Debug\net9.0\KeyFinder.Web.AssemblyInfoInputs.cache
+C:\Users\Andrei\Desktop\site-keyfinder-licenta-main\KeyFinder.Web\obj\Debug\net9.0\KeyFinder.Web.AssemblyInfo.cs
+C:\Users\Andrei\Desktop\site-keyfinder-licenta-main\KeyFinder.Web\obj\Debug\net9.0\KeyFinder.Web.csproj.CoreCompileInputs.cache
+C:\Users\Andrei\Desktop\site-keyfinder-licenta-main\KeyFinder.Web\obj\Debug\net9.0\KeyFinder.Web.MvcApplicationPartsAssemblyInfo.cache
+C:\Users\Andrei\Desktop\site-keyfinder-licenta-main\KeyFinder.Web\obj\Debug\net9.0\rjimswa.dswa.cache.json
+C:\Users\Andrei\Desktop\site-keyfinder-licenta-main\KeyFinder.Web\obj\Debug\net9.0\rjsmrazor.dswa.cache.json
+C:\Users\Andrei\Desktop\site-keyfinder-licenta-main\KeyFinder.Web\obj\Debug\net9.0\rjsmcshtml.dswa.cache.json
+C:\Users\Andrei\Desktop\site-keyfinder-licenta-main\KeyFinder.Web\obj\Debug\net9.0\scopedcss\Components\Layout\MainLayout.razor.rz.scp.css
+C:\Users\Andrei\Desktop\site-keyfinder-licenta-main\KeyFinder.Web\obj\Debug\net9.0\scopedcss\Components\Layout\NavMenu.razor.rz.scp.css
+C:\Users\Andrei\Desktop\site-keyfinder-licenta-main\KeyFinder.Web\obj\Debug\net9.0\scopedcss\bundle\KeyFinder.Web.styles.css
+C:\Users\Andrei\Desktop\site-keyfinder-licenta-main\KeyFinder.Web\obj\Debug\net9.0\scopedcss\projectbundle\KeyFinder.Web.bundle.scp.css
+C:\Users\Andrei\Desktop\site-keyfinder-licenta-main\KeyFinder.Web\obj\Debug\net9.0\compressed\tzxjg6is5z-{0}-mhumzvqd1g-mhumzvqd1g.gz
+C:\Users\Andrei\Desktop\site-keyfinder-licenta-main\KeyFinder.Web\obj\Debug\net9.0\compressed\0wz98yz2xy-{0}-rnojub5shy-rnojub5shy.gz
+C:\Users\Andrei\Desktop\site-keyfinder-licenta-main\KeyFinder.Web\obj\Debug\net9.0\compressed\csmhc77btt-{0}-7vn3mredsf-7vn3mredsf.gz
+C:\Users\Andrei\Desktop\site-keyfinder-licenta-main\KeyFinder.Web\obj\Debug\net9.0\compressed\mnyxx8cqx1-{0}-bqjiyaj88i-bqjiyaj88i.gz
+C:\Users\Andrei\Desktop\site-keyfinder-licenta-main\KeyFinder.Web\obj\Debug\net9.0\compressed\sy8njyt76t-{0}-c2jlpeoesf-c2jlpeoesf.gz
+C:\Users\Andrei\Desktop\site-keyfinder-licenta-main\KeyFinder.Web\obj\Debug\net9.0\compressed\5fg6x59y8f-{0}-erw9l3u2r3-erw9l3u2r3.gz
+C:\Users\Andrei\Desktop\site-keyfinder-licenta-main\KeyFinder.Web\obj\Debug\net9.0\compressed\n3r9n2fx1y-{0}-aexeepp0ev-aexeepp0ev.gz
+C:\Users\Andrei\Desktop\site-keyfinder-licenta-main\KeyFinder.Web\obj\Debug\net9.0\compressed\t6qin1z7ep-{0}-d7shbmvgxk-d7shbmvgxk.gz
+C:\Users\Andrei\Desktop\site-keyfinder-licenta-main\KeyFinder.Web\obj\Debug\net9.0\compressed\c2gpgac704-{0}-ausgxo2sd3-ausgxo2sd3.gz
+C:\Users\Andrei\Desktop\site-keyfinder-licenta-main\KeyFinder.Web\obj\Debug\net9.0\compressed\zpzavucl5z-{0}-k8d9w2qqmf-k8d9w2qqmf.gz
+C:\Users\Andrei\Desktop\site-keyfinder-licenta-main\KeyFinder.Web\obj\Debug\net9.0\compressed\wgmf32ejw1-{0}-cosvhxvwiu-cosvhxvwiu.gz
+C:\Users\Andrei\Desktop\site-keyfinder-licenta-main\KeyFinder.Web\obj\Debug\net9.0\compressed\wo29r0aj0v-{0}-ub07r2b239-ub07r2b239.gz
+C:\Users\Andrei\Desktop\site-keyfinder-licenta-main\KeyFinder.Web\obj\Debug\net9.0\compressed\y0f1rg5igu-{0}-fvhpjtyr6v-fvhpjtyr6v.gz
+C:\Users\Andrei\Desktop\site-keyfinder-licenta-main\KeyFinder.Web\obj\Debug\net9.0\compressed\cw7akrtfy5-{0}-b7pk76d08c-b7pk76d08c.gz
+C:\Users\Andrei\Desktop\site-keyfinder-licenta-main\KeyFinder.Web\obj\Debug\net9.0\compressed\1admcsyt72-{0}-fsbi9cje9m-fsbi9cje9m.gz
+C:\Users\Andrei\Desktop\site-keyfinder-licenta-main\KeyFinder.Web\obj\Debug\net9.0\compressed\sndvibjmrc-{0}-rzd6atqjts-rzd6atqjts.gz
+C:\Users\Andrei\Desktop\site-keyfinder-licenta-main\KeyFinder.Web\obj\Debug\net9.0\compressed\qayi9s2nxi-{0}-ee0r1s7dh0-ee0r1s7dh0.gz
+C:\Users\Andrei\Desktop\site-keyfinder-licenta-main\KeyFinder.Web\obj\Debug\net9.0\compressed\0fcuiazyic-{0}-dxx9fxp4il-dxx9fxp4il.gz
+C:\Users\Andrei\Desktop\site-keyfinder-licenta-main\KeyFinder.Web\obj\Debug\net9.0\compressed\jzvbticd2z-{0}-jd9uben2k1-jd9uben2k1.gz
+C:\Users\Andrei\Desktop\site-keyfinder-licenta-main\KeyFinder.Web\obj\Debug\net9.0\compressed\1ccczl364k-{0}-khv3u5hwcm-khv3u5hwcm.gz
+C:\Users\Andrei\Desktop\site-keyfinder-licenta-main\KeyFinder.Web\obj\Debug\net9.0\compressed\7mmrkfu9ls-{0}-r4e9w2rdcm-r4e9w2rdcm.gz
+C:\Users\Andrei\Desktop\site-keyfinder-licenta-main\KeyFinder.Web\obj\Debug\net9.0\compressed\695mlv7qd4-{0}-lcd1t2u6c8-lcd1t2u6c8.gz
+C:\Users\Andrei\Desktop\site-keyfinder-licenta-main\KeyFinder.Web\obj\Debug\net9.0\compressed\pxxfa6qqir-{0}-c2oey78nd0-c2oey78nd0.gz
+C:\Users\Andrei\Desktop\site-keyfinder-licenta-main\KeyFinder.Web\obj\Debug\net9.0\compressed\982tjzxb29-{0}-tdbxkamptv-tdbxkamptv.gz
+C:\Users\Andrei\Desktop\site-keyfinder-licenta-main\KeyFinder.Web\obj\Debug\net9.0\compressed\ufdtozyrpj-{0}-j5mq2jizvt-j5mq2jizvt.gz
+C:\Users\Andrei\Desktop\site-keyfinder-licenta-main\KeyFinder.Web\obj\Debug\net9.0\compressed\w9w2rc165d-{0}-06098lyss8-06098lyss8.gz
+C:\Users\Andrei\Desktop\site-keyfinder-licenta-main\KeyFinder.Web\obj\Debug\net9.0\compressed\po92nftwnz-{0}-nvvlpmu67g-nvvlpmu67g.gz
+C:\Users\Andrei\Desktop\site-keyfinder-licenta-main\KeyFinder.Web\obj\Debug\net9.0\compressed\uioeizoi1r-{0}-s35ty4nyc5-s35ty4nyc5.gz
+C:\Users\Andrei\Desktop\site-keyfinder-licenta-main\KeyFinder.Web\obj\Debug\net9.0\compressed\02174f5ws4-{0}-pj5nd1wqec-pj5nd1wqec.gz
+C:\Users\Andrei\Desktop\site-keyfinder-licenta-main\KeyFinder.Web\obj\Debug\net9.0\compressed\bbct20hamv-{0}-46ein0sx1k-46ein0sx1k.gz
+C:\Users\Andrei\Desktop\site-keyfinder-licenta-main\KeyFinder.Web\obj\Debug\net9.0\compressed\210gpqf0uq-{0}-v0zj4ognzu-v0zj4ognzu.gz
+C:\Users\Andrei\Desktop\site-keyfinder-licenta-main\KeyFinder.Web\obj\Debug\net9.0\compressed\bbuvjlh8si-{0}-37tfw0ft22-37tfw0ft22.gz
+C:\Users\Andrei\Desktop\site-keyfinder-licenta-main\KeyFinder.Web\obj\Debug\net9.0\compressed\8resygso9a-{0}-hrwsygsryq-hrwsygsryq.gz
+C:\Users\Andrei\Desktop\site-keyfinder-licenta-main\KeyFinder.Web\obj\Debug\net9.0\compressed\xksqn4jbs8-{0}-pk9g2wxc8p-pk9g2wxc8p.gz
+C:\Users\Andrei\Desktop\site-keyfinder-licenta-main\KeyFinder.Web\obj\Debug\net9.0\compressed\ef88f492ax-{0}-ft3s53vfgj-ft3s53vfgj.gz
+C:\Users\Andrei\Desktop\site-keyfinder-licenta-main\KeyFinder.Web\obj\Debug\net9.0\compressed\rbymcrcb7f-{0}-6cfz1n2cew-6cfz1n2cew.gz
+C:\Users\Andrei\Desktop\site-keyfinder-licenta-main\KeyFinder.Web\obj\Debug\net9.0\compressed\i2iwfoiq9d-{0}-6pdc2jztkx-6pdc2jztkx.gz
+C:\Users\Andrei\Desktop\site-keyfinder-licenta-main\KeyFinder.Web\obj\Debug\net9.0\compressed\3vvpptns00-{0}-493y06b0oq-493y06b0oq.gz
+C:\Users\Andrei\Desktop\site-keyfinder-licenta-main\KeyFinder.Web\obj\Debug\net9.0\compressed\q6an2d6uk7-{0}-iovd86k7lj-iovd86k7lj.gz
+C:\Users\Andrei\Desktop\site-keyfinder-licenta-main\KeyFinder.Web\obj\Debug\net9.0\compressed\fqr72p23mu-{0}-vr1egmr9el-vr1egmr9el.gz
+C:\Users\Andrei\Desktop\site-keyfinder-licenta-main\KeyFinder.Web\obj\Debug\net9.0\compressed\4fadtdkuwd-{0}-kbrnm935zg-kbrnm935zg.gz
+C:\Users\Andrei\Desktop\site-keyfinder-licenta-main\KeyFinder.Web\obj\Debug\net9.0\compressed\dvdq0zb7pk-{0}-jj8uyg4cgr-jj8uyg4cgr.gz
+C:\Users\Andrei\Desktop\site-keyfinder-licenta-main\KeyFinder.Web\obj\Debug\net9.0\compressed\ake8rq6w92-{0}-y7v9cxd14o-y7v9cxd14o.gz
+C:\Users\Andrei\Desktop\site-keyfinder-licenta-main\KeyFinder.Web\obj\Debug\net9.0\compressed\6hxjx61580-{0}-notf2xhcfb-notf2xhcfb.gz
+C:\Users\Andrei\Desktop\site-keyfinder-licenta-main\KeyFinder.Web\obj\Debug\net9.0\compressed\hlv2cc2m7m-{0}-h1s4sie4z3-h1s4sie4z3.gz
+C:\Users\Andrei\Desktop\site-keyfinder-licenta-main\KeyFinder.Web\obj\Debug\net9.0\compressed\76vgq2i2kh-{0}-63fj8s7r0e-63fj8s7r0e.gz
+C:\Users\Andrei\Desktop\site-keyfinder-licenta-main\KeyFinder.Web\obj\Debug\net9.0\compressed\zjnum2zyqr-{0}-0j3bgjxly4-0j3bgjxly4.gz
+C:\Users\Andrei\Desktop\site-keyfinder-licenta-main\KeyFinder.Web\obj\Debug\net9.0\compressed\m3v8d11zis-{0}-rvldtmyvf8-rvldtmyvf8.gz
+C:\Users\Andrei\Desktop\site-keyfinder-licenta-main\KeyFinder.Web\obj\Debug\net9.0\compressed\xql893vpg6-{0}-rvldtmyvf8-rvldtmyvf8.gz
+C:\Users\Andrei\Desktop\site-keyfinder-licenta-main\KeyFinder.Web\obj\Debug\net9.0\staticwebassets.build.json
+C:\Users\Andrei\Desktop\site-keyfinder-licenta-main\KeyFinder.Web\obj\Debug\net9.0\staticwebassets.build.json.cache
+C:\Users\Andrei\Desktop\site-keyfinder-licenta-main\KeyFinder.Web\obj\Debug\net9.0\staticwebassets.development.json
+C:\Users\Andrei\Desktop\site-keyfinder-licenta-main\KeyFinder.Web\obj\Debug\net9.0\staticwebassets.build.endpoints.json
+C:\Users\Andrei\Desktop\site-keyfinder-licenta-main\KeyFinder.Web\obj\Debug\net9.0\swae.build.ex.cache
+C:\Users\Andrei\Desktop\site-keyfinder-licenta-main\KeyFinder.Web\obj\Debug\net9.0\KeyFinde.72694F3B.Up2Date
+C:\Users\Andrei\Desktop\site-keyfinder-licenta-main\KeyFinder.Web\obj\Debug\net9.0\KeyFinder.Web.dll
+C:\Users\Andrei\Desktop\site-keyfinder-licenta-main\KeyFinder.Web\obj\Debug\net9.0\refint\KeyFinder.Web.dll
+C:\Users\Andrei\Desktop\site-keyfinder-licenta-main\KeyFinder.Web\obj\Debug\net9.0\KeyFinder.Web.pdb
+C:\Users\Andrei\Desktop\site-keyfinder-licenta-main\KeyFinder.Web\obj\Debug\net9.0\KeyFinder.Web.genruntimeconfig.cache
+C:\Users\Andrei\Desktop\site-keyfinder-licenta-main\KeyFinder.Web\obj\Debug\net9.0\ref\KeyFinder.Web.dll
+C:\Users\Andrei\Desktop\licenta keyfinder\KeyFinder.Web\bin\Debug\net9.0\appsettings.Development.json
+C:\Users\Andrei\Desktop\licenta keyfinder\KeyFinder.Web\bin\Debug\net9.0\appsettings.json
+C:\Users\Andrei\Desktop\licenta keyfinder\KeyFinder.Web\bin\Debug\net9.0\KeyFinder.Web.staticwebassets.endpoints.json
+C:\Users\Andrei\Desktop\licenta keyfinder\KeyFinder.Web\bin\Debug\net9.0\KeyFinder.Web.staticwebassets.runtime.json
+C:\Users\Andrei\Desktop\licenta keyfinder\KeyFinder.Web\bin\Debug\net9.0\KeyFinder.Web.exe
+C:\Users\Andrei\Desktop\licenta keyfinder\KeyFinder.Web\bin\Debug\net9.0\KeyFinder.Web.deps.json
+C:\Users\Andrei\Desktop\licenta keyfinder\KeyFinder.Web\bin\Debug\net9.0\KeyFinder.Web.runtimeconfig.json
+C:\Users\Andrei\Desktop\licenta keyfinder\KeyFinder.Web\bin\Debug\net9.0\KeyFinder.Web.dll
+C:\Users\Andrei\Desktop\licenta keyfinder\KeyFinder.Web\bin\Debug\net9.0\KeyFinder.Web.pdb
+C:\Users\Andrei\Desktop\licenta keyfinder\KeyFinder.Web\bin\Debug\net9.0\HtmlAgilityPack.dll
+C:\Users\Andrei\Desktop\licenta keyfinder\KeyFinder.Web\bin\Debug\net9.0\Humanizer.dll
+C:\Users\Andrei\Desktop\licenta keyfinder\KeyFinder.Web\bin\Debug\net9.0\Microsoft.AspNetCore.Cryptography.Internal.dll
+C:\Users\Andrei\Desktop\licenta keyfinder\KeyFinder.Web\bin\Debug\net9.0\Microsoft.AspNetCore.Cryptography.KeyDerivation.dll
+C:\Users\Andrei\Desktop\licenta keyfinder\KeyFinder.Web\bin\Debug\net9.0\Microsoft.AspNetCore.Identity.EntityFrameworkCore.dll
+C:\Users\Andrei\Desktop\licenta keyfinder\KeyFinder.Web\bin\Debug\net9.0\Microsoft.Bcl.AsyncInterfaces.dll
+C:\Users\Andrei\Desktop\licenta keyfinder\KeyFinder.Web\bin\Debug\net9.0\Microsoft.Build.Locator.dll
+C:\Users\Andrei\Desktop\licenta keyfinder\KeyFinder.Web\bin\Debug\net9.0\Microsoft.CodeAnalysis.dll
+C:\Users\Andrei\Desktop\licenta keyfinder\KeyFinder.Web\bin\Debug\net9.0\Microsoft.CodeAnalysis.CSharp.dll
+C:\Users\Andrei\Desktop\licenta keyfinder\KeyFinder.Web\bin\Debug\net9.0\Microsoft.CodeAnalysis.CSharp.Workspaces.dll
+C:\Users\Andrei\Desktop\licenta keyfinder\KeyFinder.Web\bin\Debug\net9.0\Microsoft.CodeAnalysis.Workspaces.dll
+C:\Users\Andrei\Desktop\licenta keyfinder\KeyFinder.Web\bin\Debug\net9.0\Microsoft.CodeAnalysis.Workspaces.MSBuild.BuildHost.dll
+C:\Users\Andrei\Desktop\licenta keyfinder\KeyFinder.Web\bin\Debug\net9.0\Microsoft.CodeAnalysis.Workspaces.MSBuild.dll
+C:\Users\Andrei\Desktop\licenta keyfinder\KeyFinder.Web\bin\Debug\net9.0\Microsoft.Data.Sqlite.dll
+C:\Users\Andrei\Desktop\licenta keyfinder\KeyFinder.Web\bin\Debug\net9.0\Microsoft.EntityFrameworkCore.dll
+C:\Users\Andrei\Desktop\licenta keyfinder\KeyFinder.Web\bin\Debug\net9.0\Microsoft.EntityFrameworkCore.Abstractions.dll
+C:\Users\Andrei\Desktop\licenta keyfinder\KeyFinder.Web\bin\Debug\net9.0\Microsoft.EntityFrameworkCore.Design.dll
+C:\Users\Andrei\Desktop\licenta keyfinder\KeyFinder.Web\bin\Debug\net9.0\Microsoft.EntityFrameworkCore.Relational.dll
+C:\Users\Andrei\Desktop\licenta keyfinder\KeyFinder.Web\bin\Debug\net9.0\Microsoft.EntityFrameworkCore.Sqlite.dll
+C:\Users\Andrei\Desktop\licenta keyfinder\KeyFinder.Web\bin\Debug\net9.0\Microsoft.Extensions.Caching.Abstractions.dll
+C:\Users\Andrei\Desktop\licenta keyfinder\KeyFinder.Web\bin\Debug\net9.0\Microsoft.Extensions.Caching.Memory.dll
+C:\Users\Andrei\Desktop\licenta keyfinder\KeyFinder.Web\bin\Debug\net9.0\Microsoft.Extensions.Configuration.Abstractions.dll
+C:\Users\Andrei\Desktop\licenta keyfinder\KeyFinder.Web\bin\Debug\net9.0\Microsoft.Extensions.DependencyInjection.dll
+C:\Users\Andrei\Desktop\licenta keyfinder\KeyFinder.Web\bin\Debug\net9.0\Microsoft.Extensions.DependencyInjection.Abstractions.dll
+C:\Users\Andrei\Desktop\licenta keyfinder\KeyFinder.Web\bin\Debug\net9.0\Microsoft.Extensions.DependencyModel.dll
+C:\Users\Andrei\Desktop\licenta keyfinder\KeyFinder.Web\bin\Debug\net9.0\Microsoft.Extensions.Identity.Core.dll
+C:\Users\Andrei\Desktop\licenta keyfinder\KeyFinder.Web\bin\Debug\net9.0\Microsoft.Extensions.Identity.Stores.dll
+C:\Users\Andrei\Desktop\licenta keyfinder\KeyFinder.Web\bin\Debug\net9.0\Microsoft.Extensions.Logging.dll
+C:\Users\Andrei\Desktop\licenta keyfinder\KeyFinder.Web\bin\Debug\net9.0\Microsoft.Extensions.Logging.Abstractions.dll
+C:\Users\Andrei\Desktop\licenta keyfinder\KeyFinder.Web\bin\Debug\net9.0\Microsoft.Extensions.Options.dll
+C:\Users\Andrei\Desktop\licenta keyfinder\KeyFinder.Web\bin\Debug\net9.0\Microsoft.Extensions.Primitives.dll
+C:\Users\Andrei\Desktop\licenta keyfinder\KeyFinder.Web\bin\Debug\net9.0\Mono.TextTemplating.dll
+C:\Users\Andrei\Desktop\licenta keyfinder\KeyFinder.Web\bin\Debug\net9.0\MudBlazor.dll
+C:\Users\Andrei\Desktop\licenta keyfinder\KeyFinder.Web\bin\Debug\net9.0\SQLitePCLRaw.batteries_v2.dll
+C:\Users\Andrei\Desktop\licenta keyfinder\KeyFinder.Web\bin\Debug\net9.0\SQLitePCLRaw.core.dll
+C:\Users\Andrei\Desktop\licenta keyfinder\KeyFinder.Web\bin\Debug\net9.0\SQLitePCLRaw.provider.e_sqlite3.dll
+C:\Users\Andrei\Desktop\licenta keyfinder\KeyFinder.Web\bin\Debug\net9.0\System.CodeDom.dll
+C:\Users\Andrei\Desktop\licenta keyfinder\KeyFinder.Web\bin\Debug\net9.0\System.Composition.AttributedModel.dll
+C:\Users\Andrei\Desktop\licenta keyfinder\KeyFinder.Web\bin\Debug\net9.0\System.Composition.Convention.dll
+C:\Users\Andrei\Desktop\licenta keyfinder\KeyFinder.Web\bin\Debug\net9.0\System.Composition.Hosting.dll
+C:\Users\Andrei\Desktop\licenta keyfinder\KeyFinder.Web\bin\Debug\net9.0\System.Composition.Runtime.dll
+C:\Users\Andrei\Desktop\licenta keyfinder\KeyFinder.Web\bin\Debug\net9.0\System.Composition.TypedParts.dll
+C:\Users\Andrei\Desktop\licenta keyfinder\KeyFinder.Web\bin\Debug\net9.0\cs\Microsoft.CodeAnalysis.resources.dll
+C:\Users\Andrei\Desktop\licenta keyfinder\KeyFinder.Web\bin\Debug\net9.0\de\Microsoft.CodeAnalysis.resources.dll
+C:\Users\Andrei\Desktop\licenta keyfinder\KeyFinder.Web\bin\Debug\net9.0\es\Microsoft.CodeAnalysis.resources.dll
+C:\Users\Andrei\Desktop\licenta keyfinder\KeyFinder.Web\bin\Debug\net9.0\fr\Microsoft.CodeAnalysis.resources.dll
+C:\Users\Andrei\Desktop\licenta keyfinder\KeyFinder.Web\bin\Debug\net9.0\it\Microsoft.CodeAnalysis.resources.dll
+C:\Users\Andrei\Desktop\licenta keyfinder\KeyFinder.Web\bin\Debug\net9.0\ja\Microsoft.CodeAnalysis.resources.dll
+C:\Users\Andrei\Desktop\licenta keyfinder\KeyFinder.Web\bin\Debug\net9.0\ko\Microsoft.CodeAnalysis.resources.dll
+C:\Users\Andrei\Desktop\licenta keyfinder\KeyFinder.Web\bin\Debug\net9.0\pl\Microsoft.CodeAnalysis.resources.dll
+C:\Users\Andrei\Desktop\licenta keyfinder\KeyFinder.Web\bin\Debug\net9.0\pt-BR\Microsoft.CodeAnalysis.resources.dll
+C:\Users\Andrei\Desktop\licenta keyfinder\KeyFinder.Web\bin\Debug\net9.0\ru\Microsoft.CodeAnalysis.resources.dll
+C:\Users\Andrei\Desktop\licenta keyfinder\KeyFinder.Web\bin\Debug\net9.0\tr\Microsoft.CodeAnalysis.resources.dll
+C:\Users\Andrei\Desktop\licenta keyfinder\KeyFinder.Web\bin\Debug\net9.0\zh-Hans\Microsoft.CodeAnalysis.resources.dll
+C:\Users\Andrei\Desktop\licenta keyfinder\KeyFinder.Web\bin\Debug\net9.0\zh-Hant\Microsoft.CodeAnalysis.resources.dll
+C:\Users\Andrei\Desktop\licenta keyfinder\KeyFinder.Web\bin\Debug\net9.0\cs\Microsoft.CodeAnalysis.CSharp.resources.dll
+C:\Users\Andrei\Desktop\licenta keyfinder\KeyFinder.Web\bin\Debug\net9.0\de\Microsoft.CodeAnalysis.CSharp.resources.dll
+C:\Users\Andrei\Desktop\licenta keyfinder\KeyFinder.Web\bin\Debug\net9.0\es\Microsoft.CodeAnalysis.CSharp.resources.dll
+C:\Users\Andrei\Desktop\licenta keyfinder\KeyFinder.Web\bin\Debug\net9.0\fr\Microsoft.CodeAnalysis.CSharp.resources.dll
+C:\Users\Andrei\Desktop\licenta keyfinder\KeyFinder.Web\bin\Debug\net9.0\it\Microsoft.CodeAnalysis.CSharp.resources.dll
+C:\Users\Andrei\Desktop\licenta keyfinder\KeyFinder.Web\bin\Debug\net9.0\ja\Microsoft.CodeAnalysis.CSharp.resources.dll
+C:\Users\Andrei\Desktop\licenta keyfinder\KeyFinder.Web\bin\Debug\net9.0\ko\Microsoft.CodeAnalysis.CSharp.resources.dll
+C:\Users\Andrei\Desktop\licenta keyfinder\KeyFinder.Web\bin\Debug\net9.0\pl\Microsoft.CodeAnalysis.CSharp.resources.dll
+C:\Users\Andrei\Desktop\licenta keyfinder\KeyFinder.Web\bin\Debug\net9.0\pt-BR\Microsoft.CodeAnalysis.CSharp.resources.dll
+C:\Users\Andrei\Desktop\licenta keyfinder\KeyFinder.Web\bin\Debug\net9.0\ru\Microsoft.CodeAnalysis.CSharp.resources.dll
+C:\Users\Andrei\Desktop\licenta keyfinder\KeyFinder.Web\bin\Debug\net9.0\tr\Microsoft.CodeAnalysis.CSharp.resources.dll
+C:\Users\Andrei\Desktop\licenta keyfinder\KeyFinder.Web\bin\Debug\net9.0\zh-Hans\Microsoft.CodeAnalysis.CSharp.resources.dll
+C:\Users\Andrei\Desktop\licenta keyfinder\KeyFinder.Web\bin\Debug\net9.0\zh-Hant\Microsoft.CodeAnalysis.CSharp.resources.dll
+C:\Users\Andrei\Desktop\licenta keyfinder\KeyFinder.Web\bin\Debug\net9.0\cs\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+C:\Users\Andrei\Desktop\licenta keyfinder\KeyFinder.Web\bin\Debug\net9.0\de\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+C:\Users\Andrei\Desktop\licenta keyfinder\KeyFinder.Web\bin\Debug\net9.0\es\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+C:\Users\Andrei\Desktop\licenta keyfinder\KeyFinder.Web\bin\Debug\net9.0\fr\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+C:\Users\Andrei\Desktop\licenta keyfinder\KeyFinder.Web\bin\Debug\net9.0\it\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+C:\Users\Andrei\Desktop\licenta keyfinder\KeyFinder.Web\bin\Debug\net9.0\ja\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+C:\Users\Andrei\Desktop\licenta keyfinder\KeyFinder.Web\bin\Debug\net9.0\ko\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+C:\Users\Andrei\Desktop\licenta keyfinder\KeyFinder.Web\bin\Debug\net9.0\pl\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+C:\Users\Andrei\Desktop\licenta keyfinder\KeyFinder.Web\bin\Debug\net9.0\pt-BR\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+C:\Users\Andrei\Desktop\licenta keyfinder\KeyFinder.Web\bin\Debug\net9.0\ru\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+C:\Users\Andrei\Desktop\licenta keyfinder\KeyFinder.Web\bin\Debug\net9.0\tr\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+C:\Users\Andrei\Desktop\licenta keyfinder\KeyFinder.Web\bin\Debug\net9.0\zh-Hans\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+C:\Users\Andrei\Desktop\licenta keyfinder\KeyFinder.Web\bin\Debug\net9.0\zh-Hant\Microsoft.CodeAnalysis.CSharp.Workspaces.resources.dll
+C:\Users\Andrei\Desktop\licenta keyfinder\KeyFinder.Web\bin\Debug\net9.0\cs\Microsoft.CodeAnalysis.Workspaces.resources.dll
+C:\Users\Andrei\Desktop\licenta keyfinder\KeyFinder.Web\bin\Debug\net9.0\de\Microsoft.CodeAnalysis.Workspaces.resources.dll
+C:\Users\Andrei\Desktop\licenta keyfinder\KeyFinder.Web\bin\Debug\net9.0\es\Microsoft.CodeAnalysis.Workspaces.resources.dll
+C:\Users\Andrei\Desktop\licenta keyfinder\KeyFinder.Web\bin\Debug\net9.0\fr\Microsoft.CodeAnalysis.Workspaces.resources.dll
+C:\Users\Andrei\Desktop\licenta keyfinder\KeyFinder.Web\bin\Debug\net9.0\it\Microsoft.CodeAnalysis.Workspaces.resources.dll
+C:\Users\Andrei\Desktop\licenta keyfinder\KeyFinder.Web\bin\Debug\net9.0\ja\Microsoft.CodeAnalysis.Workspaces.resources.dll
+C:\Users\Andrei\Desktop\licenta keyfinder\KeyFinder.Web\bin\Debug\net9.0\ko\Microsoft.CodeAnalysis.Workspaces.resources.dll
+C:\Users\Andrei\Desktop\licenta keyfinder\KeyFinder.Web\bin\Debug\net9.0\pl\Microsoft.CodeAnalysis.Workspaces.resources.dll
+C:\Users\Andrei\Desktop\licenta keyfinder\KeyFinder.Web\bin\Debug\net9.0\pt-BR\Microsoft.CodeAnalysis.Workspaces.resources.dll
+C:\Users\Andrei\Desktop\licenta keyfinder\KeyFinder.Web\bin\Debug\net9.0\ru\Microsoft.CodeAnalysis.Workspaces.resources.dll
+C:\Users\Andrei\Desktop\licenta keyfinder\KeyFinder.Web\bin\Debug\net9.0\tr\Microsoft.CodeAnalysis.Workspaces.resources.dll
+C:\Users\Andrei\Desktop\licenta keyfinder\KeyFinder.Web\bin\Debug\net9.0\zh-Hans\Microsoft.CodeAnalysis.Workspaces.resources.dll
+C:\Users\Andrei\Desktop\licenta keyfinder\KeyFinder.Web\bin\Debug\net9.0\zh-Hant\Microsoft.CodeAnalysis.Workspaces.resources.dll
+C:\Users\Andrei\Desktop\licenta keyfinder\KeyFinder.Web\bin\Debug\net9.0\cs\Microsoft.CodeAnalysis.Workspaces.MSBuild.BuildHost.resources.dll
+C:\Users\Andrei\Desktop\licenta keyfinder\KeyFinder.Web\bin\Debug\net9.0\de\Microsoft.CodeAnalysis.Workspaces.MSBuild.BuildHost.resources.dll
+C:\Users\Andrei\Desktop\licenta keyfinder\KeyFinder.Web\bin\Debug\net9.0\es\Microsoft.CodeAnalysis.Workspaces.MSBuild.BuildHost.resources.dll
+C:\Users\Andrei\Desktop\licenta keyfinder\KeyFinder.Web\bin\Debug\net9.0\fr\Microsoft.CodeAnalysis.Workspaces.MSBuild.BuildHost.resources.dll
+C:\Users\Andrei\Desktop\licenta keyfinder\KeyFinder.Web\bin\Debug\net9.0\it\Microsoft.CodeAnalysis.Workspaces.MSBuild.BuildHost.resources.dll
+C:\Users\Andrei\Desktop\licenta keyfinder\KeyFinder.Web\bin\Debug\net9.0\ja\Microsoft.CodeAnalysis.Workspaces.MSBuild.BuildHost.resources.dll
+C:\Users\Andrei\Desktop\licenta keyfinder\KeyFinder.Web\bin\Debug\net9.0\ko\Microsoft.CodeAnalysis.Workspaces.MSBuild.BuildHost.resources.dll
+C:\Users\Andrei\Desktop\licenta keyfinder\KeyFinder.Web\bin\Debug\net9.0\pl\Microsoft.CodeAnalysis.Workspaces.MSBuild.BuildHost.resources.dll
+C:\Users\Andrei\Desktop\licenta keyfinder\KeyFinder.Web\bin\Debug\net9.0\pt-BR\Microsoft.CodeAnalysis.Workspaces.MSBuild.BuildHost.resources.dll
+C:\Users\Andrei\Desktop\licenta keyfinder\KeyFinder.Web\bin\Debug\net9.0\ru\Microsoft.CodeAnalysis.Workspaces.MSBuild.BuildHost.resources.dll
+C:\Users\Andrei\Desktop\licenta keyfinder\KeyFinder.Web\bin\Debug\net9.0\tr\Microsoft.CodeAnalysis.Workspaces.MSBuild.BuildHost.resources.dll
+C:\Users\Andrei\Desktop\licenta keyfinder\KeyFinder.Web\bin\Debug\net9.0\zh-Hans\Microsoft.CodeAnalysis.Workspaces.MSBuild.BuildHost.resources.dll
+C:\Users\Andrei\Desktop\licenta keyfinder\KeyFinder.Web\bin\Debug\net9.0\zh-Hant\Microsoft.CodeAnalysis.Workspaces.MSBuild.BuildHost.resources.dll
+C:\Users\Andrei\Desktop\licenta keyfinder\KeyFinder.Web\bin\Debug\net9.0\runtimes\browser-wasm\nativeassets\net9.0\e_sqlite3.a
+C:\Users\Andrei\Desktop\licenta keyfinder\KeyFinder.Web\bin\Debug\net9.0\runtimes\linux-arm\native\libe_sqlite3.so
+C:\Users\Andrei\Desktop\licenta keyfinder\KeyFinder.Web\bin\Debug\net9.0\runtimes\linux-arm64\native\libe_sqlite3.so
+C:\Users\Andrei\Desktop\licenta keyfinder\KeyFinder.Web\bin\Debug\net9.0\runtimes\linux-armel\native\libe_sqlite3.so
+C:\Users\Andrei\Desktop\licenta keyfinder\KeyFinder.Web\bin\Debug\net9.0\runtimes\linux-mips64\native\libe_sqlite3.so
+C:\Users\Andrei\Desktop\licenta keyfinder\KeyFinder.Web\bin\Debug\net9.0\runtimes\linux-musl-arm\native\libe_sqlite3.so
+C:\Users\Andrei\Desktop\licenta keyfinder\KeyFinder.Web\bin\Debug\net9.0\runtimes\linux-musl-arm64\native\libe_sqlite3.so
+C:\Users\Andrei\Desktop\licenta keyfinder\KeyFinder.Web\bin\Debug\net9.0\runtimes\linux-musl-s390x\native\libe_sqlite3.so
+C:\Users\Andrei\Desktop\licenta keyfinder\KeyFinder.Web\bin\Debug\net9.0\runtimes\linux-musl-x64\native\libe_sqlite3.so
+C:\Users\Andrei\Desktop\licenta keyfinder\KeyFinder.Web\bin\Debug\net9.0\runtimes\linux-ppc64le\native\libe_sqlite3.so
+C:\Users\Andrei\Desktop\licenta keyfinder\KeyFinder.Web\bin\Debug\net9.0\runtimes\linux-s390x\native\libe_sqlite3.so
+C:\Users\Andrei\Desktop\licenta keyfinder\KeyFinder.Web\bin\Debug\net9.0\runtimes\linux-x64\native\libe_sqlite3.so
+C:\Users\Andrei\Desktop\licenta keyfinder\KeyFinder.Web\bin\Debug\net9.0\runtimes\linux-x86\native\libe_sqlite3.so
+C:\Users\Andrei\Desktop\licenta keyfinder\KeyFinder.Web\bin\Debug\net9.0\runtimes\maccatalyst-arm64\native\libe_sqlite3.dylib
+C:\Users\Andrei\Desktop\licenta keyfinder\KeyFinder.Web\bin\Debug\net9.0\runtimes\maccatalyst-x64\native\libe_sqlite3.dylib
+C:\Users\Andrei\Desktop\licenta keyfinder\KeyFinder.Web\bin\Debug\net9.0\runtimes\osx-arm64\native\libe_sqlite3.dylib
+C:\Users\Andrei\Desktop\licenta keyfinder\KeyFinder.Web\bin\Debug\net9.0\runtimes\osx-x64\native\libe_sqlite3.dylib
+C:\Users\Andrei\Desktop\licenta keyfinder\KeyFinder.Web\bin\Debug\net9.0\runtimes\win-arm\native\e_sqlite3.dll
+C:\Users\Andrei\Desktop\licenta keyfinder\KeyFinder.Web\bin\Debug\net9.0\runtimes\win-arm64\native\e_sqlite3.dll
+C:\Users\Andrei\Desktop\licenta keyfinder\KeyFinder.Web\bin\Debug\net9.0\runtimes\win-x64\native\e_sqlite3.dll
+C:\Users\Andrei\Desktop\licenta keyfinder\KeyFinder.Web\bin\Debug\net9.0\runtimes\win-x86\native\e_sqlite3.dll
+C:\Users\Andrei\Desktop\licenta keyfinder\KeyFinder.Web\obj\Debug\net9.0\KeyFinder.Web.csproj.AssemblyReference.cache
+C:\Users\Andrei\Desktop\licenta keyfinder\KeyFinder.Web\obj\Debug\net9.0\rpswa.dswa.cache.json
+C:\Users\Andrei\Desktop\licenta keyfinder\KeyFinder.Web\obj\Debug\net9.0\KeyFinder.Web.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\Andrei\Desktop\licenta keyfinder\KeyFinder.Web\obj\Debug\net9.0\KeyFinder.Web.AssemblyInfoInputs.cache
+C:\Users\Andrei\Desktop\licenta keyfinder\KeyFinder.Web\obj\Debug\net9.0\KeyFinder.Web.AssemblyInfo.cs
+C:\Users\Andrei\Desktop\licenta keyfinder\KeyFinder.Web\obj\Debug\net9.0\KeyFinder.Web.csproj.CoreCompileInputs.cache
+C:\Users\Andrei\Desktop\licenta keyfinder\KeyFinder.Web\obj\Debug\net9.0\KeyFinder.Web.MvcApplicationPartsAssemblyInfo.cache
+C:\Users\Andrei\Desktop\licenta keyfinder\KeyFinder.Web\obj\Debug\net9.0\rjimswa.dswa.cache.json
+C:\Users\Andrei\Desktop\licenta keyfinder\KeyFinder.Web\obj\Debug\net9.0\rjsmrazor.dswa.cache.json
+C:\Users\Andrei\Desktop\licenta keyfinder\KeyFinder.Web\obj\Debug\net9.0\rjsmcshtml.dswa.cache.json
+C:\Users\Andrei\Desktop\licenta keyfinder\KeyFinder.Web\obj\Debug\net9.0\scopedcss\Components\Layout\MainLayout.razor.rz.scp.css
+C:\Users\Andrei\Desktop\licenta keyfinder\KeyFinder.Web\obj\Debug\net9.0\scopedcss\Components\Layout\NavMenu.razor.rz.scp.css
+C:\Users\Andrei\Desktop\licenta keyfinder\KeyFinder.Web\obj\Debug\net9.0\scopedcss\bundle\KeyFinder.Web.styles.css
+C:\Users\Andrei\Desktop\licenta keyfinder\KeyFinder.Web\obj\Debug\net9.0\scopedcss\projectbundle\KeyFinder.Web.bundle.scp.css
+C:\Users\Andrei\Desktop\licenta keyfinder\KeyFinder.Web\obj\Debug\net9.0\compressed\tzxjg6is5z-{0}-mhumzvqd1g-mhumzvqd1g.gz
+C:\Users\Andrei\Desktop\licenta keyfinder\KeyFinder.Web\obj\Debug\net9.0\compressed\0wz98yz2xy-{0}-rnojub5shy-rnojub5shy.gz
+C:\Users\Andrei\Desktop\licenta keyfinder\KeyFinder.Web\obj\Debug\net9.0\compressed\csmhc77btt-{0}-7vn3mredsf-7vn3mredsf.gz
+C:\Users\Andrei\Desktop\licenta keyfinder\KeyFinder.Web\obj\Debug\net9.0\compressed\mnyxx8cqx1-{0}-bqjiyaj88i-bqjiyaj88i.gz
+C:\Users\Andrei\Desktop\licenta keyfinder\KeyFinder.Web\obj\Debug\net9.0\compressed\sy8njyt76t-{0}-c2jlpeoesf-c2jlpeoesf.gz
+C:\Users\Andrei\Desktop\licenta keyfinder\KeyFinder.Web\obj\Debug\net9.0\compressed\5fg6x59y8f-{0}-erw9l3u2r3-erw9l3u2r3.gz
+C:\Users\Andrei\Desktop\licenta keyfinder\KeyFinder.Web\obj\Debug\net9.0\compressed\n3r9n2fx1y-{0}-aexeepp0ev-aexeepp0ev.gz
+C:\Users\Andrei\Desktop\licenta keyfinder\KeyFinder.Web\obj\Debug\net9.0\compressed\t6qin1z7ep-{0}-d7shbmvgxk-d7shbmvgxk.gz
+C:\Users\Andrei\Desktop\licenta keyfinder\KeyFinder.Web\obj\Debug\net9.0\compressed\c2gpgac704-{0}-ausgxo2sd3-ausgxo2sd3.gz
+C:\Users\Andrei\Desktop\licenta keyfinder\KeyFinder.Web\obj\Debug\net9.0\compressed\zpzavucl5z-{0}-k8d9w2qqmf-k8d9w2qqmf.gz
+C:\Users\Andrei\Desktop\licenta keyfinder\KeyFinder.Web\obj\Debug\net9.0\compressed\wgmf32ejw1-{0}-cosvhxvwiu-cosvhxvwiu.gz
+C:\Users\Andrei\Desktop\licenta keyfinder\KeyFinder.Web\obj\Debug\net9.0\compressed\wo29r0aj0v-{0}-ub07r2b239-ub07r2b239.gz
+C:\Users\Andrei\Desktop\licenta keyfinder\KeyFinder.Web\obj\Debug\net9.0\compressed\y0f1rg5igu-{0}-fvhpjtyr6v-fvhpjtyr6v.gz
+C:\Users\Andrei\Desktop\licenta keyfinder\KeyFinder.Web\obj\Debug\net9.0\compressed\cw7akrtfy5-{0}-b7pk76d08c-b7pk76d08c.gz
+C:\Users\Andrei\Desktop\licenta keyfinder\KeyFinder.Web\obj\Debug\net9.0\compressed\1admcsyt72-{0}-fsbi9cje9m-fsbi9cje9m.gz
+C:\Users\Andrei\Desktop\licenta keyfinder\KeyFinder.Web\obj\Debug\net9.0\compressed\sndvibjmrc-{0}-rzd6atqjts-rzd6atqjts.gz
+C:\Users\Andrei\Desktop\licenta keyfinder\KeyFinder.Web\obj\Debug\net9.0\compressed\qayi9s2nxi-{0}-ee0r1s7dh0-ee0r1s7dh0.gz
+C:\Users\Andrei\Desktop\licenta keyfinder\KeyFinder.Web\obj\Debug\net9.0\compressed\0fcuiazyic-{0}-dxx9fxp4il-dxx9fxp4il.gz
+C:\Users\Andrei\Desktop\licenta keyfinder\KeyFinder.Web\obj\Debug\net9.0\compressed\jzvbticd2z-{0}-jd9uben2k1-jd9uben2k1.gz
+C:\Users\Andrei\Desktop\licenta keyfinder\KeyFinder.Web\obj\Debug\net9.0\compressed\1ccczl364k-{0}-khv3u5hwcm-khv3u5hwcm.gz
+C:\Users\Andrei\Desktop\licenta keyfinder\KeyFinder.Web\obj\Debug\net9.0\compressed\7mmrkfu9ls-{0}-r4e9w2rdcm-r4e9w2rdcm.gz
+C:\Users\Andrei\Desktop\licenta keyfinder\KeyFinder.Web\obj\Debug\net9.0\compressed\695mlv7qd4-{0}-lcd1t2u6c8-lcd1t2u6c8.gz
+C:\Users\Andrei\Desktop\licenta keyfinder\KeyFinder.Web\obj\Debug\net9.0\compressed\pxxfa6qqir-{0}-c2oey78nd0-c2oey78nd0.gz
+C:\Users\Andrei\Desktop\licenta keyfinder\KeyFinder.Web\obj\Debug\net9.0\compressed\982tjzxb29-{0}-tdbxkamptv-tdbxkamptv.gz
+C:\Users\Andrei\Desktop\licenta keyfinder\KeyFinder.Web\obj\Debug\net9.0\compressed\ufdtozyrpj-{0}-j5mq2jizvt-j5mq2jizvt.gz
+C:\Users\Andrei\Desktop\licenta keyfinder\KeyFinder.Web\obj\Debug\net9.0\compressed\w9w2rc165d-{0}-06098lyss8-06098lyss8.gz
+C:\Users\Andrei\Desktop\licenta keyfinder\KeyFinder.Web\obj\Debug\net9.0\compressed\po92nftwnz-{0}-nvvlpmu67g-nvvlpmu67g.gz
+C:\Users\Andrei\Desktop\licenta keyfinder\KeyFinder.Web\obj\Debug\net9.0\compressed\uioeizoi1r-{0}-s35ty4nyc5-s35ty4nyc5.gz
+C:\Users\Andrei\Desktop\licenta keyfinder\KeyFinder.Web\obj\Debug\net9.0\compressed\02174f5ws4-{0}-pj5nd1wqec-pj5nd1wqec.gz
+C:\Users\Andrei\Desktop\licenta keyfinder\KeyFinder.Web\obj\Debug\net9.0\compressed\bbct20hamv-{0}-46ein0sx1k-46ein0sx1k.gz
+C:\Users\Andrei\Desktop\licenta keyfinder\KeyFinder.Web\obj\Debug\net9.0\compressed\210gpqf0uq-{0}-v0zj4ognzu-v0zj4ognzu.gz
+C:\Users\Andrei\Desktop\licenta keyfinder\KeyFinder.Web\obj\Debug\net9.0\compressed\bbuvjlh8si-{0}-37tfw0ft22-37tfw0ft22.gz
+C:\Users\Andrei\Desktop\licenta keyfinder\KeyFinder.Web\obj\Debug\net9.0\compressed\8resygso9a-{0}-hrwsygsryq-hrwsygsryq.gz
+C:\Users\Andrei\Desktop\licenta keyfinder\KeyFinder.Web\obj\Debug\net9.0\compressed\xksqn4jbs8-{0}-pk9g2wxc8p-pk9g2wxc8p.gz
+C:\Users\Andrei\Desktop\licenta keyfinder\KeyFinder.Web\obj\Debug\net9.0\compressed\ef88f492ax-{0}-ft3s53vfgj-ft3s53vfgj.gz
+C:\Users\Andrei\Desktop\licenta keyfinder\KeyFinder.Web\obj\Debug\net9.0\compressed\rbymcrcb7f-{0}-6cfz1n2cew-6cfz1n2cew.gz
+C:\Users\Andrei\Desktop\licenta keyfinder\KeyFinder.Web\obj\Debug\net9.0\compressed\i2iwfoiq9d-{0}-6pdc2jztkx-6pdc2jztkx.gz
+C:\Users\Andrei\Desktop\licenta keyfinder\KeyFinder.Web\obj\Debug\net9.0\compressed\3vvpptns00-{0}-493y06b0oq-493y06b0oq.gz
+C:\Users\Andrei\Desktop\licenta keyfinder\KeyFinder.Web\obj\Debug\net9.0\compressed\q6an2d6uk7-{0}-iovd86k7lj-iovd86k7lj.gz
+C:\Users\Andrei\Desktop\licenta keyfinder\KeyFinder.Web\obj\Debug\net9.0\compressed\fqr72p23mu-{0}-vr1egmr9el-vr1egmr9el.gz
+C:\Users\Andrei\Desktop\licenta keyfinder\KeyFinder.Web\obj\Debug\net9.0\compressed\4fadtdkuwd-{0}-kbrnm935zg-kbrnm935zg.gz
+C:\Users\Andrei\Desktop\licenta keyfinder\KeyFinder.Web\obj\Debug\net9.0\compressed\dvdq0zb7pk-{0}-jj8uyg4cgr-jj8uyg4cgr.gz
+C:\Users\Andrei\Desktop\licenta keyfinder\KeyFinder.Web\obj\Debug\net9.0\compressed\ake8rq6w92-{0}-y7v9cxd14o-y7v9cxd14o.gz
+C:\Users\Andrei\Desktop\licenta keyfinder\KeyFinder.Web\obj\Debug\net9.0\compressed\6hxjx61580-{0}-notf2xhcfb-notf2xhcfb.gz
+C:\Users\Andrei\Desktop\licenta keyfinder\KeyFinder.Web\obj\Debug\net9.0\compressed\hlv2cc2m7m-{0}-h1s4sie4z3-h1s4sie4z3.gz
+C:\Users\Andrei\Desktop\licenta keyfinder\KeyFinder.Web\obj\Debug\net9.0\compressed\76vgq2i2kh-{0}-63fj8s7r0e-63fj8s7r0e.gz
+C:\Users\Andrei\Desktop\licenta keyfinder\KeyFinder.Web\obj\Debug\net9.0\compressed\zjnum2zyqr-{0}-0j3bgjxly4-0j3bgjxly4.gz
+C:\Users\Andrei\Desktop\licenta keyfinder\KeyFinder.Web\obj\Debug\net9.0\compressed\m3v8d11zis-{0}-rvldtmyvf8-rvldtmyvf8.gz
+C:\Users\Andrei\Desktop\licenta keyfinder\KeyFinder.Web\obj\Debug\net9.0\compressed\xql893vpg6-{0}-rvldtmyvf8-rvldtmyvf8.gz
+C:\Users\Andrei\Desktop\licenta keyfinder\KeyFinder.Web\obj\Debug\net9.0\staticwebassets.build.json
+C:\Users\Andrei\Desktop\licenta keyfinder\KeyFinder.Web\obj\Debug\net9.0\staticwebassets.build.json.cache
+C:\Users\Andrei\Desktop\licenta keyfinder\KeyFinder.Web\obj\Debug\net9.0\staticwebassets.development.json
+C:\Users\Andrei\Desktop\licenta keyfinder\KeyFinder.Web\obj\Debug\net9.0\staticwebassets.build.endpoints.json
+C:\Users\Andrei\Desktop\licenta keyfinder\KeyFinder.Web\obj\Debug\net9.0\swae.build.ex.cache
+C:\Users\Andrei\Desktop\licenta keyfinder\KeyFinder.Web\obj\Debug\net9.0\KeyFinde.72694F3B.Up2Date
+C:\Users\Andrei\Desktop\licenta keyfinder\KeyFinder.Web\obj\Debug\net9.0\KeyFinder.Web.dll
+C:\Users\Andrei\Desktop\licenta keyfinder\KeyFinder.Web\obj\Debug\net9.0\refint\KeyFinder.Web.dll
+C:\Users\Andrei\Desktop\licenta keyfinder\KeyFinder.Web\obj\Debug\net9.0\KeyFinder.Web.pdb
+C:\Users\Andrei\Desktop\licenta keyfinder\KeyFinder.Web\obj\Debug\net9.0\KeyFinder.Web.genruntimeconfig.cache
+C:\Users\Andrei\Desktop\licenta keyfinder\KeyFinder.Web\obj\Debug\net9.0\ref\KeyFinder.Web.dll
