@@ -12,7 +12,8 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
     <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet" />
     <link href="_content/MudBlazor/MudBlazor.min.css" rel="stylesheet" />
-    <link rel="stylesheet" href="app.css" />
+    <link rel="stylesheet" href="app.css?v=2" />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
     <ImportMap />
     <HeadOutlet @rendermode="@(new InteractiveServerRenderMode(prerender: false))" />
 </head>
@@ -21,6 +22,81 @@
     <Routes @rendermode="@(new InteractiveServerRenderMode(prerender: false))" />
     <script src="_framework/blazor.web.js"></script>
     <script src="_content/MudBlazor/MudBlazor.min.js"></script>
+<script>
+    window.KeyFinderCharts = {};
+
+    window.KeyFinderCharts.renderPriceChart = function (canvasId, data) {
+        const canvas = document.getElementById(canvasId);
+        if (!canvas) return;
+
+        // Destroy existing chart if any
+        if (window.KeyFinderCharts[canvasId]) {
+            window.KeyFinderCharts[canvasId].destroy();
+        }
+
+        const ctx = canvas.getContext('2d');
+        const chart = new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: data.labels,
+                datasets: data.datasets
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                interaction: {
+                    intersect: false,
+                    mode: 'index'
+                },
+                plugins: {
+                    legend: {
+                        labels: {
+                            color: '#94A3B8',
+                            font: { family: 'Inter, sans-serif', size: 12 }
+                        }
+                    },
+                    tooltip: {
+                        backgroundColor: '#1E1E35',
+                        titleColor: '#E2E8F0',
+                        bodyColor: '#94A3B8',
+                        borderColor: '#2D2D4E',
+                        borderWidth: 1,
+                        padding: 10,
+                        callbacks: {
+                            label: function(ctx) {
+                                return ctx.dataset.label + ': ' + ctx.parsed.y.toFixed(2) + ' RON';
+                            }
+                        }
+                    }
+                },
+                scales: {
+                    x: {
+                        ticks: {
+                            color: '#64748B',
+                            font: { family: 'Inter, sans-serif', size: 11 },
+                            maxRotation: 45
+                        },
+                        grid: {
+                            color: 'rgba(45,45,78,0.3)'
+                        }
+                    },
+                    y: {
+                        ticks: {
+                            color: '#64748B',
+                            font: { family: 'Inter, sans-serif', size: 11 },
+                            callback: function(val) { return val.toFixed(0) + ' RON'; }
+                        },
+                        grid: {
+                            color: 'rgba(45,45,78,0.3)'
+                        }
+                    }
+                }
+            }
+        });
+
+        window.KeyFinderCharts[canvasId] = chart;
+    };
+</script>
 </body>
 
 </html>

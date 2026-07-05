@@ -1,4 +1,5 @@
 @page "/admin/users"
+@using KeyFinder.Web.Models
 @rendermode InteractiveServer
 @attribute [Authorize(Roles = "Admin")]
 @inject AdminService AdminSvc
@@ -39,13 +40,23 @@ else
                 <MudTh>Email</MudTh>
                 <MudTh>Rol</MudTh>
                 <MudTh>Inregistrat</MudTh>
+                <MudTh>Activitate</MudTh>
                 <MudTh>Actiuni</MudTh>
             </HeaderContent>
             <RowTemplate>
                 <MudTd>
                     <div style="display:flex;align-items:center;gap:10px;">
-                        <div style="width:34px;height:34px;border-radius:50%;background:@(context.IsAdmin ? "rgba(124,58,237,.3)" : "rgba(30,30,53,1)");border:1px solid @(context.IsAdmin ? "#7C3AED" : "#2D2D4E");display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;color:@(context.IsAdmin ? "#A78BFA" : "#64748B");">
-                            @(context.User.DisplayName?.Length > 0 ? context.User.DisplayName[0].ToString().ToUpper() : "?")
+                        <div style="width:34px;height:34px;border-radius:50%;overflow:hidden;border:1px solid @(context.IsAdmin ? "#7C3AED" : "#2D2D4E");flex-shrink:0;">
+                            @if (!string.IsNullOrEmpty(context.User.AvatarUrl))
+                            {
+                                <img src="@context.User.AvatarUrl" alt="" style="width:100%;height:100%;object-fit:cover;" />
+                            }
+                            else
+                            {
+                                <div style="width:100%;height:100%;background:@(context.IsAdmin ? "rgba(124,58,237,.3)" : "rgba(30,30,53,1)");display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;color:@(context.IsAdmin ? "#A78BFA" : "#64748B");">
+                                    @(context.User.DisplayName?.Length > 0 ? context.User.DisplayName[0].ToString().ToUpper() : "?")
+                                </div>
+                            }
                         </div>
                         <div>
                             <div style="font-size:14px;font-weight:600;color:#E2E8F0;">@(context.User.DisplayName ?? "—")</div>
@@ -70,7 +81,16 @@ else
                 </MudTd>
                 <MudTd><span style="font-size:12px;color:#475569;">@context.User.CreatedAt.ToString("dd.MM.yyyy")</span></MudTd>
                 <MudTd>
+                    <span style="font-size:12px;color:#64748B;">@context.RecentActivities.Count activități</span>
+                </MudTd>
+                <MudTd>
                     <div style="display:flex;gap:6px;">
+                        <MudTooltip Text="Vezi activitatea utilizatorului">
+                            <MudIconButton Icon="@Icons.Material.Filled.History"
+                                           Color="Color.Default" Size="Size.Small"
+                                           Style="color:#94A3B8;"
+                                           OnClick="@(() => ShowUserActivities(context))" />
+                        </MudTooltip>
                         @if (!context.IsAdmin)
                         {
                             <MudTooltip Text="Seteaza ca Admin">
@@ -104,12 +124,89 @@ else
     <MudText Typo="Typo.caption" Style="color:#475569;margin-top:8px;">
         @Filtered.Count() utilizatori afisati din @_users.Count total
     </MudText>
+
+    @* ── Activity detail panel (cu paginare) ───────────────────────────────── *@
+    @if (_activityUserId is not null)
+    {
+        <MudPaper Elevation="0" Style="background:#1A1A2E;border:1px solid #3D2D5E;border-radius:16px;padding:1.5rem;margin-top:1.5rem;">
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1rem;">
+                <div style="display:flex;align-items:center;gap:8px;">
+                    <MudIcon Icon="@Icons.Material.Filled.History" Style="color:#A78BFA;" />
+                    <MudText Typo="Typo.h6" Style="font-weight:600;">
+                        Activitate: <span style="color:#A78BFA;">@_activityUserName</span>
+                    </MudText>
+                </div>
+                <MudIconButton Icon="@Icons.Material.Filled.Close" Size="Size.Small"
+                               Style="color:#64748B;" OnClick="@(() => _activityUserId = null)" />
+            </div>
+
+            @if (_activityLoading)
+            {
+                <div style="display:flex;align-items:center;justify-content:center;padding:2rem;">
+                    <MudProgressCircular Indeterminate="true" Color="Color.Primary" />
+                </div>
+            }
+            else if (_activities.Count == 0)
+            {
+                <MudText Typo="Typo.body2" Style="color:#64748B;">Nicio activitate inregistrata.</MudText>
+            }
+            else
+            {
+                <div style="display:flex;flex-direction:column;gap:6px;">
+                    @foreach (var act in _activities)
+                    {
+                        <div style="display:flex;align-items:center;gap:10px;background:rgba(30,30,53,.6);border-radius:8px;padding:8px 12px;border:1px solid #2D2D4E;">
+                            <span style="font-size:16px;">@GetActivityIcon(act.Type)</span>
+                            <div style="flex:1;min-width:0;">
+                                <div style="font-size:13px;color:#E2E8F0;">
+                                    @GetActivityLabel(act.Type)@if (act.Game is not null){<span style="color:#A78BFA;"> @act.Game.Title</span>}@if (act.Store is not null){<span style="color:#94A3B8;"> via @act.Store.StoreName</span>}
+                                </div>
+                                @if (!string.IsNullOrEmpty(act.Notes))
+                                {
+                                    <div style="font-size:11px;color:#64748B;">@act.Notes</div>
+                                }
+                            </div>
+                            <span style="font-size:11px;color:#475569;white-space:nowrap;">@act.CreatedAt.ToLocalTime().ToString("dd.MM.yy HH:mm")</span>
+                        </div>
+                    }
+                </div>
+
+                @* Paginare *@
+                <div style="display:flex;align-items:center;justify-content:center;gap:12px;margin-top:1rem;">
+                    <MudButton OnClick="PrevActivityPage" Disabled="_activityPage <= 1"
+                               Variant="Variant.Outlined" Size="Size.Small"
+                               StartIcon="@Icons.Material.Filled.ChevronLeft">
+                        Anterioară
+                    </MudButton>
+                    <MudText Typo="Typo.body2" Style="color:#94A3B8;">
+                        Pagina @_activityPage din @_activityTotalPages
+                        (<span style="color:#A78BFA;">@_activityTotalCount</span> total)
+                    </MudText>
+                    <MudButton OnClick="NextActivityPage" Disabled="@(_activityPage >= _activityTotalPages)"
+                               Variant="Variant.Outlined" Size="Size.Small"
+                               EndIcon="@Icons.Material.Filled.ChevronRight">
+                        Următoarea
+                    </MudButton>
+                </div>
+            }
+        </MudPaper>
+    }
 }
 
 @code {
     private List<UserInfo>? _users;
     private UserInfo?       _selected;
     private string          _search = "";
+
+    // Pagination state for activity detail
+    private string?         _activityUserId;
+    private string          _activityUserName = "";
+    private List<UserActivity> _activities    = [];
+    private bool            _activityLoading  = false;
+    private int             _activityPage     = 1;
+    private int             _activityTotalPages = 1;
+    private int             _activityTotalCount = 0;
+    private const int       ACTIVITY_PAGE_SIZE = 50;
 
     private IEnumerable<UserInfo> Filtered => _users?.Where(u =>
         string.IsNullOrEmpty(_search) ||
@@ -131,6 +228,69 @@ else
     {
         await AdminSvc.DeleteUserAsync(userId);
         _users = await AdminSvc.GetAllUsersAsync();
+        _activityUserId = null;
         Snackbar.Add("Utilizator sters.", Severity.Warning);
     }
+
+    private async Task ShowUserActivities(UserInfo user)
+    {
+        _activityUserId   = user.User.Id;
+        _activityUserName = user.User.DisplayName ?? user.User.Email ?? "";
+        _activityPage     = 1;
+        await LoadActivityPageAsync();
+    }
+
+    private async Task LoadActivityPageAsync()
+    {
+        if (_activityUserId is null) return;
+        _activityLoading = true;
+        StateHasChanged();
+
+        var (activities, totalCount) = await AdminSvc.GetUserActivitiesPagedAsync(
+            _activityUserId, _activityPage, ACTIVITY_PAGE_SIZE);
+
+        _activities         = activities;
+        _activityTotalCount = totalCount;
+        _activityTotalPages = Math.Max(1, (int)Math.Ceiling((double)totalCount / ACTIVITY_PAGE_SIZE));
+        _activityLoading    = false;
+        StateHasChanged();
+    }
+
+    private async Task NextActivityPage()
+    {
+        if (_activityPage < _activityTotalPages)
+        {
+            _activityPage++;
+            await LoadActivityPageAsync();
+        }
+    }
+
+    private async Task PrevActivityPage()
+    {
+        if (_activityPage > 1)
+        {
+            _activityPage--;
+            await LoadActivityPageAsync();
+        }
+    }
+
+    private static string GetActivityIcon(ActivityType type) => type switch
+    {
+        ActivityType.GameView          => "👁️",
+        ActivityType.WishlistAdd       => "❤️",
+        ActivityType.WishlistRemove    => "💔",
+        ActivityType.AffiliateLinkClick => "🛒",
+        ActivityType.PriceAlert        => "🔔",
+        _                              => "📌"
+    };
+
+    private static string GetActivityLabel(ActivityType type) => type switch
+    {
+        ActivityType.GameView          => "A vizualizat jocul",
+        ActivityType.WishlistAdd       => "A adăugat la wishlist",
+        ActivityType.WishlistRemove    => "A eliminat din wishlist",
+        ActivityType.AffiliateLinkClick => "A dat click pe link magazin",
+        ActivityType.PriceAlert        => "Alertă preț",
+        _                              => "Acțiune necunoscută"
+    };
 }

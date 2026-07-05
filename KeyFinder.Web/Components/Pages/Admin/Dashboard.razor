@@ -44,14 +44,32 @@ else
     <MudGrid>
         <MudItem xs="12" md="7">
             <MudPaper Elevation="0" Style="background:#1E1E35;border:1px solid #2D2D4E;border-radius:16px;padding:1.5rem;">
-                <MudText Typo="Typo.h6" Style="font-weight:600;margin-bottom:1rem;">Activitate Recenta</MudText>
-                @if (_stats.RecentActivity.Count == 0)
+                <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1rem;flex-wrap:wrap;gap:8px;">
+                    <MudText Typo="Typo.h6" Style="font-weight:600;">Activitate Recenta</MudText>
+                    <div style="display:flex;align-items:center;gap:8px;min-width:200px;">
+                        <MudSelect T="string" @bind-Value="_selectedUserId" @bind-Value:after="LoadActivities" Label="Filtrează utilizator"
+                                   Variant="Variant.Outlined" Dense="true" FullWidth="true"
+                                   Style="min-width:180px;" AnchorOrigin="Origin.BottomCenter">
+                            <MudSelectItem Value="@("")">Toți utilizatorii</MudSelectItem>
+                            @foreach (var u in _allUsers)
+                            {
+                                <MudSelectItem Value="@u.User.Id">@(u.User.DisplayName ?? u.User.Email ?? u.User.UserName)</MudSelectItem>
+                            }
+                        </MudSelect>
+                        @if (!string.IsNullOrEmpty(_selectedUserId))
+                        {
+                            <MudIconButton Icon="@Icons.Material.Filled.Close" Size="Size.Small"
+                                           Style="color:#64748B;" OnClick="ClearUserFilter" />
+                        }
+                    </div>
+                </div>
+                @if (_filteredActivity.Count == 0)
                 {
                     <MudText Typo="Typo.body2" Style="color:#475569;">Nicio activitate inregistrata inca.</MudText>
                 }
                 else
                 {
-                    <MudTable Items="_stats.RecentActivity" Dense="true" Hover="true"
+                    <MudTable Items="_filteredActivity" Dense="true" Hover="true"
                               Style="background:transparent;" Elevation="0">
                         <HeaderContent>
                             <MudTh>Utilizator</MudTh>
@@ -277,14 +295,36 @@ else
 }
 
 @code {
-    private DashboardStats? _stats;
-    private bool            _loading  = false;
-    private bool            _scraping = false;
+    private DashboardStats?           _stats;
+    private bool                      _loading  = false;
+    private bool                      _scraping = false;
+    private List<UserActivity>        _filteredActivity = [];
+    private List<UserInfo>            _allUsers = [];
+    private string?                   _selectedUserId = "";
 
     private record StatCard(string Label, string Value, string Icon, string Color, string Bg);
     private List<StatCard> _statCards = [];
 
     protected override async Task OnInitializedAsync() => await LoadAsync();
+
+    private async Task LoadActivities()
+    {
+        _filteredActivity = await AdminSvc.GetUserActivitiesAsync(
+            string.IsNullOrEmpty(_selectedUserId) ? null : _selectedUserId, 50);
+    }
+
+    private async Task ClearUserFilter()
+    {
+        _selectedUserId = "";
+        await LoadActivities();
+    }
+
+    protected override async Task OnAfterRenderAsync(bool first) { if (first) await LoadUsers(); }
+
+    private async Task LoadUsers()
+    {
+        _allUsers = await AdminSvc.GetAllUsersAsync();
+    }
 
     private async Task Refresh()
     {
@@ -341,6 +381,7 @@ else
     private async Task LoadAsync()
     {
         _stats = await AdminSvc.GetDashboardStatsAsync();
+        await LoadActivities();
         _statCards =
         [
             new("Utilizatori", _stats.TotalUsers.ToString(),    Icons.Material.Filled.People,          "#A78BFA", "rgba(124,58,237,.12)"),

@@ -26,6 +26,7 @@ builder.Services.AddRazorComponents()
     .AddInteractiveServerComponents();
 
 builder.Services.AddMudServices();
+builder.Services.AddHttpClient();
 builder.Services.AddControllers();
 
 // CORS pentru extensia Chrome (chrome-extension:// și localhost)
@@ -96,11 +97,95 @@ using (var scope = app.Services.CreateScope())
 
     db.Database.EnsureCreated();
 
-    foreach (var role in new[] { "Admin", "User" })
+    // Adaugare coloana AvatarUrl (sigur, doar daca nu exista deja)
+    try { db.Database.ExecuteSqlRaw("ALTER TABLE AspNetUsers ADD COLUMN AvatarUrl TEXT NULL"); }
+    catch { /* coloana exista deja — ignore */ }
+
+    // Creare tabel PriceHistory daca nu exista (EnsureCreated nu adauga tabele noi)
+    db.Database.ExecuteSqlRaw("""
+        CREATE TABLE IF NOT EXISTS PriceHistories (
+            Id INTEGER PRIMARY KEY AUTOINCREMENT,
+            GameId INTEGER NOT NULL,
+            StoreId INTEGER NOT NULL,
+            Price decimal(18,2) NOT NULL,
+            Currency TEXT NOT NULL DEFAULT 'RON',
+            RecordedAt TEXT NOT NULL,
+            FOREIGN KEY(GameId) REFERENCES Games(Id) ON DELETE CASCADE,
+            FOREIGN KEY(StoreId) REFERENCES Stores(Id) ON DELETE CASCADE
+        )
+    """);
+    db.Database.ExecuteSqlRaw("""
+        CREATE INDEX IF NOT EXISTS IX_PriceHistories_GameId_StoreId_RecordedAt
+        ON PriceHistories(GameId, StoreId, RecordedAt)
+    """);
+
+    // Creare tabel GenreCategories daca nu exista
+    db.Database.ExecuteSqlRaw("""
+        CREATE TABLE IF NOT EXISTS GenreCategories (
+            Id INTEGER PRIMARY KEY AUTOINCREMENT,
+            Name TEXT NOT NULL
+        )
+    """);
+
+    // Creare tabel PlatformCategories daca nu exista
+    db.Database.ExecuteSqlRaw("""
+        CREATE TABLE IF NOT EXISTS PlatformCategories (
+            Id INTEGER PRIMARY KEY AUTOINCREMENT,
+            Name TEXT NOT NULL
+        )
+    """);
+
+    // Seed genre categories
+    if (!db.GenreCategories.Any())
     {
-        if (!await roleMgr.RoleExistsAsync(role))
-            await roleMgr.CreateAsync(new IdentityRole(role));
+        var defaultGenres = new[] { "Action", "Adventure", "Horror", "Platformer", "Puzzle",
+                                    "RPG", "Racing", "Sandbox", "Shooter", "Simulation",
+                                    "Strategy", "Survival" };
+        foreach (var genre in defaultGenres)
+            db.GenreCategories.Add(new GenreCategory { Name = genre });
+        db.SaveChanges();
     }
+
+    // Seed platform categories
+    if (!db.PlatformCategories.Any())
+    {
+        var defaultPlatforms = new[]
+        {
+            "PC", "Steam Deck",
+            "PlayStation 5", "PlayStation 5 Pro",
+            "PlayStation 4", "PlayStation 4 Pro", "PlayStation 3",
+            "Xbox Series X", "Xbox Series S",
+            "Xbox One", "Xbox One X", "Xbox One S",
+            "Nintendo Switch 2", "Nintendo Switch",
+            "Nintendo 3DS / 2DS", "PlayStation Vita",
+            "ASUS ROG Ally", "Lenovo Legion Go", "MSI Claw"
+        };
+        foreach (var platform in defaultPlatforms)
+            db.PlatformCategories.Add(new PlatformCategory { Name = platform });
+        db.SaveChanges();
+    }
+
+    // Seed default stores
+    if (!db.Stores.Any())
+    {
+        var defaultStores = new (string Name, string Url, string Emoji)[]
+        {
+            ("Steam",          "https://store.steampowered.com",              "🟦"),
+            ("Eneba",          "https://www.eneba.com",                       "🟢"),
+            ("Kinguin",        "https://www.kinguin.net",                     "🟠"),
+            ("G2A",            "https://www.g2a.com",                         "🔴"),
+            ("CDKeys",         "https://www.cdkeys.com",                      "💚"),
+            ("Instant-Gaming", "https://www.instant-gaming.com",              "⚡"),
+            ("Gamivo",         "https://www.gamivo.com",                      "🔵"),
+            ("HRK Game",       "https://www.hrkgame.com",                     "🟤"),
+        };
+        foreach (var (name, url, emoji) in defaultStores)
+            db.Stores.Add(new Store { StoreName = name, BaseUrl = url, LogoEmoji = emoji, IsActive = true });
+        db.SaveChanges();
+    }
+
+    foreach (var role in new[] { "Admin", "User" })
+            await roleMgr.CreateAsync(new IdentityRole(role));
 
     const string adminEmail = "admin@keyfinder.ro";
     if (await userMgr.FindByEmailAsync(adminEmail) is null)

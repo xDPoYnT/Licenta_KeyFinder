@@ -15,7 +15,14 @@
 
 <PageTitle>@(_game?.Title ?? "Joc") — KeyFinder</PageTitle>
 
-@if (_loading)
+@if (_error)
+{
+    <MudAlert Severity="Severity.Error" Class="mb-4">
+        <MudText>A apărut o eroare la încărcarea jocului. Încearcă din nou.</MudText>
+    </MudAlert>
+    <MudButton OnClick="@(() => Nav.NavigateTo("/"))" Color="Color.Primary" Class="mt-4">← Acasă</MudButton>
+}
+else if (_loading)
 {
     <MudSkeleton SkeletonType="SkeletonType.Rectangle" Height="280px" Class="mb-4" Style="border-radius:16px;" />
     <MudSkeleton Width="60%" Height="40px" />
@@ -60,7 +67,7 @@ else
         <div style="position:absolute;inset:0;background:linear-gradient(to right,rgba(11,11,24,.97) 0%,rgba(11,11,24,.72) 55%,rgba(11,11,24,.15) 100%);"></div>
         <div style="position:relative;padding:2.5rem;display:flex;flex-direction:column;justify-content:flex-end;min-height:280px;">
             <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
-                <MudChip T="string" Size="Size.Small" Style="background:rgba(124,58,237,.8);color:#E2E8F0;">@_game.Genre</MudChip>
+                <MudChip T="string" Size="Size.Small" Style="background:rgba(124,58,237,.8);color:#E2E8F0;">@GameService.NormalizeGenre(_game.Genre)</MudChip>
                 @if (_game.MetacriticScore.HasValue)
                 {
                     <MudChip T="string" Size="Size.Small" Style="background:rgba(245,158,11,.2);color:#F59E0B;border:1px solid rgba(245,158,11,.3);">★ @_game.MetacriticScore Metacritic</MudChip>
@@ -70,7 +77,7 @@ else
                 {
                     <MudChip T="string" Size="Size.Small" Style="background:rgba(16,185,129,.2);color:#10B981;border:1px solid rgba(16,185,129,.3);">🎁 FREE TO PLAY</MudChip>
                 }
-                @foreach (var plat in (_game.Platforms ?? "PC").Split('/').Select(p => p.Trim()))
+                @foreach (var plat in (_game.Platforms ?? "PC").Split(" | ", StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries))
                 {
                     <MudChip T="string" Size="Size.Small" Style="@($"background:{PlatBg(plat)};color:{PlatColor(plat)};border:1px solid {PlatColor(plat)}33;")">
                         @PlatIcon(plat) @plat
@@ -204,7 +211,7 @@ else
         }
         else
         {
-            <PriceTable Prices="_sortedPrices" />
+            <PriceTable Prices="_sortedPrices" OnBuyClick="OnBuyClick" />
         }
 
         @* Economic Analysis *@
@@ -250,6 +257,62 @@ else
         }
     }
 
+    @* ── Buy Recommendation ──────────────────────────────────────────────── *@
+    @if (_recommendation is not null)
+    {
+        <MudPaper Style="background:linear-gradient(135deg,#1A1A2E,#1E1635);border:1px solid #3D2D5E;border-radius:16px;padding:1.75rem;margin-top:1.5rem;" Elevation="0">
+            <div style="display:flex;align-items:flex-start;gap:16px;flex-wrap:wrap;">
+                <div style="flex-shrink:0;width:64px;height:64px;border-radius:16px;display:flex;align-items:center;justify-content:center;
+                            background:@_recommendation.ActionColor;box-shadow:0 4px 16px @_recommendation.ActionColor 40;">
+                    <MudIcon Icon="@_recommendation.ActionIcon" Style="color:#fff;font-size:28px;" />
+                </div>
+                <div style="flex:1;min-width:200px;">
+                    <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px;">
+                        <MudText Typo="Typo.h6" Style="font-weight:700;display:flex;align-items:center;gap:8px;">
+                            Recomandare: <span style="color:@_recommendation.ActionColor;">@_recommendation.ActionLabel</span>
+                        </MudText>
+                        <span style="background:@_recommendation.ActionColor 22;color:@_recommendation.ActionColor;border:1px solid @_recommendation.ActionColor 44;border-radius:999px;padding:2px 14px;font-size:12px;font-weight:700;">
+                            @_recommendation.ActionLabel
+                        </span>
+                    </div>
+                    <MudText Typo="Typo.body2" Style="color:#94A3B8;">@_recommendation.Message</MudText>
+                    @if (_recommendation.MinPrice.HasValue)
+                    {
+                        <div style="display:flex;gap:16px;margin-top:10px;flex-wrap:wrap;">
+                            <div><span style="color:#64748B;font-size:11px;">Minim istoric:</span> <span style="color:#10B981;font-weight:600;font-size:13px;">@_recommendation.MinPrice.Value.ToString("N2") RON</span></div>
+                            <div><span style="color:#64748B;font-size:11px;">Maxim istoric:</span> <span style="color:#EF4444;font-weight:600;font-size:13px;">@_recommendation.MaxPrice.Value.ToString("N2") RON</span></div>
+                            <div><span style="color:#64748B;font-size:11px;">Medie istorică:</span> <span style="color:#F59E0B;font-weight:600;font-size:13px;">@_recommendation.AvgPrice?.ToString("N2") RON</span></div>
+                        </div>
+                    }
+                </div>
+            </div>
+        </MudPaper>
+    }
+
+    @* ── Price History Chart ──────────────────────────────────────────────── *@
+    @if (!_game.IsFreeToPlay && _priceHistory.Count > 0 && !_priceHistoryLoading)
+    {
+        <MudPaper Style="background:#1E1E35;border:1px solid #2D2D4E;border-radius:16px;padding:1.5rem;margin-top:1.5rem;" Elevation="0">
+            <MudText Typo="Typo.h6" Style="font-weight:600;margin-bottom:1rem;display:flex;align-items:center;gap:8px;">
+                <MudIcon Icon="@Icons.Material.Filled.TrendingUp" Style="color:#A78BFA;" />
+                Istoric Prețuri (ultimele 90 zile)
+            </MudText>
+            <div style="position:relative;width:100%;height:320px;">
+                <canvas id="@_chartId"></canvas>
+            </div>
+        </MudPaper>
+    }
+    else if (_priceHistoryLoading)
+    {
+        <MudPaper Style="background:#1E1E35;border:1px solid #2D2D4E;border-radius:16px;padding:1.5rem;margin-top:1.5rem;" Elevation="0">
+            <MudText Typo="Typo.h6" Style="font-weight:600;margin-bottom:1rem;display:flex;align-items:center;gap:8px;">
+                <MudIcon Icon="@Icons.Material.Filled.TrendingUp" Style="color:#A78BFA;" />
+                Istoric Prețuri
+            </MudText>
+            <MudProgressCircular Indeterminate="true" Color="Color.Primary" />
+        </MudPaper>
+    }
+
     <MudButton Href="/games" Variant="Variant.Text" Color="Color.Primary"
                StartIcon="@Icons.Material.Filled.ArrowBack" Class="mt-6">
         Înapoi la toate jocurile
@@ -269,6 +332,13 @@ else
 
     private bool    _inWishlist = false;
     private string? _userId     = null;
+    private bool    _error      = false;
+
+    private BuyRecommendation? _recommendation    = null;
+    private List<PriceHistory> _priceHistory      = [];
+    private bool               _priceHistoryLoading = true;
+    private string             _chartId            = "";
+    private bool               _shouldRenderChart  = false;
 
     private (string Label, string Value, string Sub, string Color)[] _stats = [];
 
@@ -284,6 +354,15 @@ else
     record FtpLink(string StoreName, string Emoji, string Url);
 
     private int _loadedId = -1;
+
+    private async Task OnBuyClick(PriceRecord record)
+    {
+        if (_userId is not null && _game is not null)
+        {
+            try { await AdminSvc.LogActivityAsync(_userId, ActivityType.AffiliateLinkClick, _game.Id, record.StoreId, record.CurrentPrice, record.Store?.StoreName ?? ""); }
+            catch { /* best-effort */ }
+        }
+    }
 
     private static string PlatBg(string p) => p switch
     {
@@ -321,55 +400,175 @@ else
         _game     = null;
         StateHasChanged();
 
-        _game = await GameSvc.GetByIdAsync(Id);
+        try
+        {
+            _game = await GameSvc.GetByIdAsync(Id);
+        }
+        catch (Exception ex)
+        {
+            Console.Error.WriteLine($"[GameDetail] Eroare GetByIdAsync({Id}): {ex.Message}");
+            _error   = true;
+            _loading = false;
+        }
         _loading = false;
 
         if (_game is not null)
         {
-            _lowestPrice  = GameService.GetLowestPrice(_game);
-            _sortedPrices = GameService.GetSortedPrices(_game);
-            _editions     = await GameSvc.GetEditionsForTitleAsync(_game.Title);
-
-            // Linkuri FTP
-            _ftpLinks = [];
-            if (_game.IsFreeToPlay && FtpLinkMap.TryGetValue(_game.Title, out var links))
-                _ftpLinks = links;
-
-            _crumbs =
-            [
-                new("Acasă",  "/"),
-                new("Jocuri", "/games"),
-                new(_game.Title, null, true)
-            ];
-
-            if (!_game.IsFreeToPlay && _lowestPrice is not null)
+            try
             {
-                _stats =
+                _lowestPrice  = GameService.GetLowestPrice(_game);
+                _sortedPrices = GameService.GetSortedPrices(_game);
+                _editions     = await GameSvc.GetEditionsForTitleAsync(_game.Title);
+
+                // Linkuri FTP
+                _ftpLinks = [];
+                if (_game.IsFreeToPlay && FtpLinkMap.TryGetValue(_game.Title, out var links))
+                    _ftpLinks = links;
+
+                _crumbs =
                 [
-                    ("Cel mai mic preț",  $"{_lowestPrice.CurrentPrice:N2} RON",                       $"via {_lowestPrice.Store?.StoreName}", "#A78BFA"),
-                    ("GVI (ore/RON)",     _lowestPrice.GameplayValueIndex?.ToString("F3") ?? "—",        "Indice Valoare Gameplay",             GameService.GetGviColor(_lowestPrice.GameplayValueIndex)),
-                    ("Cost per oră",      $"{_lowestPrice.CostPerHour?.ToString("N2") ?? "—"} RON",     "Divertisment per leu",                "#F59E0B"),
-                    ("Ore gameplay",      $"{_game.EstimatedGameplayHours} h",                           "Sursa: HowLongToBeat",                "#3B82F6"),
+                    new("Acasă",  "/"),
+                    new("Jocuri", "/games"),
+                    new(_game.Title, null, true)
                 ];
-            }
-            else
-            {
-                _stats = [];
-            }
 
-            // Wishlist state
-            var auth = await AuthState.GetAuthenticationStateAsync();
-            _userId = auth.User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value;
-            if (_userId is not null)
-            {
-                await using var db = await DbFactory.CreateDbContextAsync();
-                _inWishlist = await db.WishlistItems.AnyAsync(w => w.UserId == _userId && w.GameId == Id);
+                if (!_game.IsFreeToPlay && _lowestPrice is not null)
+                {
+                    _stats =
+                    [
+                        ("Cel mai mic preț",  $"{_lowestPrice.CurrentPrice:N2} RON",                       $"via {_lowestPrice.Store?.StoreName}", "#A78BFA"),
+                        ("GVI (ore/RON)",     _lowestPrice.GameplayValueIndex?.ToString("F3") ?? "—",        "Indice Valoare Gameplay",             GameService.GetGviColor(_lowestPrice.GameplayValueIndex)),
+                        ("Cost per oră",      $"{_lowestPrice.CostPerHour?.ToString("N2") ?? "—"} RON",     "Divertisment per leu",                "#F59E0B"),
+                        ("Ore gameplay",      $"{_game.EstimatedGameplayHours} h",                           "Sursa: HowLongToBeat",                "#3B82F6"),
+                    ];
+                }
+                else
+                {
+                    _stats = [];
+                }
+
+                // Wishlist state
+                var auth = await AuthState.GetAuthenticationStateAsync();
+                _userId = auth.User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value;
+                if (_userId is not null)
+                {
+                    await using var db = await DbFactory.CreateDbContextAsync();
+                    _inWishlist = await db.WishlistItems.AnyAsync(w => w.UserId == _userId && w.GameId == Id);
+                }
+                else
+                {
+                    _inWishlist = false;
+                }
+
+                // Log game view (best-effort — nu sparge pagina)
+                if (_userId is not null)
+                {
+                    try { await AdminSvc.LogActivityAsync(_userId, ActivityType.GameView, Id); }
+                    catch { /* activitatea e best-effort */ }
+                }
+
+                // Buy Recommendation + Price History (doar pentru jocuri platite)
+                if (!_game.IsFreeToPlay)
+                {
+                    _priceHistoryLoading = true;
+                    _recommendation = await GameSvc.GetBuyRecommendationAsync(Id);
+                    _priceHistory   = await GameSvc.GetPriceHistoryAsync(Id, 90);
+                    _priceHistoryLoading = false;
+                }
+
+                // Pregatim datele pentru grafic
+                _chartId = "priceChart_" + Id;
+                if (!_game.IsFreeToPlay && _priceHistory.Count > 0)
+                    _shouldRenderChart = true;
             }
-            else
+            catch (Exception ex)
             {
-                _inWishlist = false;
+                Console.Error.WriteLine($"[GameDetail] Eroare încărcare date joc {Id}: {ex.Message}");
+                _error   = true;
+                _loading = false;
             }
         }
+    }
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (_shouldRenderChart)
+        {
+            _shouldRenderChart = false;
+            await RenderChartAsync();
+        }
+    }
+
+    private async Task RenderChartAsync()
+    {
+        if (_priceHistory.Count == 0) return;
+
+        // Grupam pe magazine si sortam cronologic
+        var byStore = _priceHistory
+            .GroupBy(h => h.Store?.StoreName ?? "Necunoscut")
+            .ToList();
+
+        // Colectam toate datele unice pentru axa X
+        var allDates = _priceHistory
+            .Select(h => h.RecordedAt.Date)
+            .Distinct()
+            .OrderBy(d => d)
+            .ToList();
+
+        var labels = allDates.Select(d => d.ToString("dd.MM.yy")).ToList();
+
+        var storeColors = new Dictionary<string, string>
+        {
+            ["Steam"]          = "#1B2838",
+            ["Eneba"]          = "#10B981",
+            ["Kinguin"]        = "#F59E0B",
+            ["G2A"]            = "#EF4444",
+            ["CDKeys"]         = "#22C55E",
+            ["Instant-Gaming"] = "#3B82F6",
+            ["Gamivo"]         = "#A78BFA",
+            ["HRK Game"]       = "#F97316",
+        };
+
+        var datasets = new List<object>();
+        var colorIdx = 0;
+        var fallbackColors = new[] { "#A78BFA", "#10B981", "#3B82F6", "#F59E0B", "#EF4444", "#22C55E", "#F97316", "#EC4899" };
+
+        foreach (var store in byStore.OrderBy(s => s.Key))
+        {
+            var color = storeColors.GetValueOrDefault(store.Key, fallbackColors[colorIdx % fallbackColors.Length]);
+            colorIdx++;
+
+            var prices = allDates.Select(d =>
+            {
+                var record = store
+                    .Where(h => h.RecordedAt.Date == d)
+                    .OrderByDescending(h => h.RecordedAt)
+                    .FirstOrDefault();
+                return record is not null ? (double)record.Price : (double?)null;
+            }).ToList();
+
+            datasets.Add(new
+            {
+                label = store.Key,
+                data = prices,
+                borderColor = color,
+                backgroundColor = color + "22",
+                borderWidth = 2,
+                pointRadius = 3,
+                pointHoverRadius = 6,
+                tension = 0.3,
+                spanGaps = true,
+                fill = false
+            });
+        }
+
+        var chartData = new
+        {
+            labels,
+            datasets
+        };
+
+        await JS.InvokeVoidAsync("KeyFinderCharts.renderPriceChart", _chartId, chartData);
     }
 
     private async Task ToggleWishlistDetail()

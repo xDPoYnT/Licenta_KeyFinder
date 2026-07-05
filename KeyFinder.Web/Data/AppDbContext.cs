@@ -14,6 +14,9 @@ public class AppDbContext : IdentityDbContext<ApplicationUser>
     public DbSet<PriceRecord>  PriceRecords   => Set<PriceRecord>();
     public DbSet<WishlistItem> WishlistItems  => Set<WishlistItem>();
     public DbSet<UserActivity> UserActivities => Set<UserActivity>();
+    public DbSet<PriceHistory> PriceHistories => Set<PriceHistory>();
+    public DbSet<GenreCategory>     GenreCategories     => Set<GenreCategory>();
+    public DbSet<PlatformCategory> PlatformCategories => Set<PlatformCategory>();
 
     protected override void OnModelCreating(ModelBuilder b)
     {
@@ -41,6 +44,13 @@ public class AppDbContext : IdentityDbContext<ApplicationUser>
             e.HasOne(x => x.User).WithMany(u => u.Activities).HasForeignKey(x => x.UserId).OnDelete(DeleteBehavior.Cascade);
             e.HasOne(x => x.Game).WithMany().HasForeignKey(x => x.GameId).OnDelete(DeleteBehavior.SetNull);
             e.HasOne(x => x.Store).WithMany().HasForeignKey(x => x.StoreId).OnDelete(DeleteBehavior.SetNull);
+        });
+
+        b.Entity<PriceHistory>(e =>
+        {
+            e.HasIndex(x => new { x.GameId, x.StoreId, x.RecordedAt });
+            e.HasOne(x => x.Game).WithMany().HasForeignKey(x => x.GameId).OnDelete(DeleteBehavior.Cascade);
+            e.HasOne(x => x.Store).WithMany().HasForeignKey(x => x.StoreId).OnDelete(DeleteBehavior.Cascade);
         });
 
         SeedData(b);

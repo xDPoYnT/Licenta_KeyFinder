@@ -1,4 +1,5 @@
 using KeyFinder.Web.Data;
+using KeyFinder.Web.Models;
 using Microsoft.AspNetCore.Cors;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
@@ -126,6 +127,19 @@ public class ScraperBridgeController : ControllerBase
             "GBP" => Math.Round(dto.Price * 5.85m, 2),
             _     => Math.Round(dto.Price, 2)   // presupunem RON dacă nu e specificat
         };
+
+        // Salvează prețul vechi în PriceHistory înainte de actualizare
+        if (Math.Abs(priceRON - oldPrice) > 0.05m)
+        {
+            _db.PriceHistories.Add(new PriceHistory
+            {
+                GameId     = record.GameId,
+                StoreId    = record.StoreId,
+                Price      = oldPrice,
+                Currency   = "RON",
+                RecordedAt = DateTime.UtcNow
+            });
+        }
 
         record.CurrentPrice = priceRON;
         record.IsAvailable  = dto.Available;

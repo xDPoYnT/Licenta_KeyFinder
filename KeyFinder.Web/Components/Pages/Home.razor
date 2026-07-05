@@ -83,13 +83,19 @@
         </MudText>
     </div>
     <MudSpacer />
-    <MudSelect T="string" @bind-Value="_sort" @bind-Value:after="StateHasChanged" Label="Sortare" Variant="Variant.Outlined" Dense="true" Style="min-width:200px;">
-        <MudSelectItem Value="@("gvi")">GVI descrescator</MudSelectItem>
-        <MudSelectItem Value="@("price")">Pret crescator</MudSelectItem>
-        <MudSelectItem Value="@("title")">Titlu A-Z</MudSelectItem>
-        <MudSelectItem Value="@("hours")">Ore gameplay</MudSelectItem>
+    <MudSelect T="string" @bind-Value="_sort" @bind-Value:after="StateHasChanged" Placeholder="Sortare" Variant="Variant.Outlined" Dense="true" Style="min-width:220px;"
+               AnchorOrigin="Origin.TopCenter" TransformOrigin="Origin.BottomCenter" PopoverClass="kf-select-popover">
+        <MudSelectItem Value="@("gvi_desc")">GVI descrescător</MudSelectItem>
+        <MudSelectItem Value="@("gvi_asc")">GVI crescător</MudSelectItem>
+        <MudSelectItem Value="@("price_asc")">Preț: cel mai mic</MudSelectItem>
+        <MudSelectItem Value="@("price_desc")">Preț: cel mai mare</MudSelectItem>
+        <MudSelectItem Value="@("metacritic")">Metacritic descrescător</MudSelectItem>
+        <MudSelectItem Value="@("title")">Titlu A–Z</MudSelectItem>
+        <MudSelectItem Value="@("title_desc")">Titlu Z–A</MudSelectItem>
+        <MudSelectItem Value="@("hours")">Ore gameplay (desc)</MudSelectItem>
     </MudSelect>
-    <MudSelect T="string" @bind-Value="_genre" @bind-Value:after="ApplyFilters" Label="Gen" Variant="Variant.Outlined" Dense="true" Style="min-width:160px;">
+    <MudSelect T="string" @bind-Value="_genre" @bind-Value:after="ApplyFilters" Placeholder="Gen" Variant="Variant.Outlined" Dense="true" Style="min-width:160px;"
+               AnchorOrigin="Origin.TopCenter" TransformOrigin="Origin.BottomCenter" PopoverClass="kf-select-popover">
         <MudSelectItem Value="@("")">Toate genurile</MudSelectItem>
         @foreach (var g in _allGenres)
         {
@@ -161,7 +167,7 @@ else
 
 @code {
     private string _search = "";
-    private string _sort   = "gvi";
+    private string _sort   = "gvi_desc";
     private string _genre  = "";
     private bool   _loading = true;
 
@@ -172,17 +178,21 @@ else
 
     private IEnumerable<Game> SortedGames => _sort switch
     {
-        "price" => _displayed.OrderBy(g  => GameService.GetLowestPrice(g)?.CurrentPrice ?? 999),
-        "gvi"   => _displayed.OrderByDescending(g => GameService.GetLowestPrice(g)?.GameplayValueIndex ?? 0),
-        "title" => _displayed.OrderBy(g  => g.Title),
-        "hours" => _displayed.OrderByDescending(g => g.EstimatedGameplayHours),
-        _       => _displayed
+        "price_asc"  => _displayed.OrderBy(g => GameService.GetLowestPrice(g)?.CurrentPrice ?? 9999),
+        "price_desc" => _displayed.OrderByDescending(g => GameService.GetLowestPrice(g)?.CurrentPrice ?? 0),
+        "gvi_desc"   => _displayed.OrderByDescending(g => GameService.GetLowestPrice(g)?.GameplayValueIndex ?? 0),
+        "gvi_asc"    => _displayed.OrderBy(g => GameService.GetLowestPrice(g)?.GameplayValueIndex ?? 9999),
+        "metacritic" => _displayed.OrderByDescending(g => g.MetacriticScore ?? 0),
+        "title"      => _displayed.OrderBy(g => g.Title),
+        "title_desc" => _displayed.OrderByDescending(g => g.Title),
+        "hours"      => _displayed.OrderByDescending(g => g.EstimatedGameplayHours),
+        _            => _displayed
     };
 
     protected override async Task OnInitializedAsync()
     {
         _allGames  = await GameSvc.GetAllAsync();
-        _allGenres = _allGames.Select(g => g.Genre).Distinct().OrderBy(g => g).ToList();
+        _allGenres = await GameSvc.GetGenreCategoriesAsync();
         _topThree  = await GameSvc.GetTopValueAsync(3);
         ApplyFilters();
         _loading = false;
@@ -195,7 +205,7 @@ else
             list = list.Where(g => g.Title.Contains(_search, StringComparison.OrdinalIgnoreCase)
                                 || g.Genre.Contains(_search, StringComparison.OrdinalIgnoreCase));
         if (!string.IsNullOrWhiteSpace(_genre))
-            list = list.Where(g => g.Genre == _genre);
+            list = list.Where(g => GameService.NormalizeGenre(g.Genre) == _genre);
         _displayed = list.ToList();
     }
 

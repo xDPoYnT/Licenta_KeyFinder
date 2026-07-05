@@ -1,6 +1,7 @@
 using KeyFinder.Web.Data;
 using KeyFinder.Web.Models;
 using Microsoft.EntityFrameworkCore;
+using MudBlazor;
 
 namespace KeyFinder.Web.Services;
 
@@ -121,5 +122,167 @@ public class GameService
         > 1.0 => "rgba(59,130,246,0.12)",
         > 0.5 => "rgba(245,158,11,0.12)",
         _     => "rgba(239,68,68,0.12)"
+    };
+
+    // ── Normalizare genuri (categorii generale) ──────────────────────────
+    private static readonly Dictionary<string, string> GenreMap = new(StringComparer.OrdinalIgnoreCase)
+    {
+        ["ARPG"]            = "Action",
+        ["Action"]          = "Action",
+        ["Action Adventure"]= "Action",
+        ["Action RPG"]      = "Action",
+        ["Co-op Adventure"] = "Adventure",
+        ["FPS"]             = "Shooter",
+        ["Horror"]          = "Horror",
+        ["JRPG"]            = "RPG",
+        ["Metroidvania"]    = "Action",
+        ["Platformer"]      = "Platformer",
+        ["Puzzle"]          = "Puzzle",
+        ["RPG"]             = "RPG",
+        ["Racing"]          = "Racing",
+        ["Roguelite"]       = "RPG",
+        ["Run and Gun"]     = "Shooter",
+        ["Sandbox"]         = "Sandbox",
+        ["Shooter"]         = "Shooter",
+        ["Simulation"]      = "Simulation",
+        ["Strategy"]        = "Strategy",
+        ["Survival"]        = "Survival",
+        ["Survival Horror"] = "Horror",
+    };
+
+    public static string NormalizeGenre(string genre) =>
+        GenreMap.TryGetValue(genre ?? "", out var mapped) ? mapped : genre ?? "Other";
+
+    // ── Genre Categories (from DB) ───────────────────────────────────────
+    public async Task<List<string>> GetGenreCategoriesAsync()
+    {
+        return await _db.GenreCategories
+            .AsNoTracking()
+            .OrderBy(g => g.Name)
+            .Select(g => g.Name)
+            .ToListAsync();
+    }
+
+    // ── Price History ─────────────────────────────────────────────────────
+    public async Task<List<PriceHistory>> GetPriceHistoryAsync(int gameId, int days = 90)
+    {
+        var since = DateTime.UtcNow.AddDays(-days);
+        return await _db.PriceHistories
+            .AsNoTracking()
+            .Include(h => h.Store)
+            .Where(h => h.GameId == gameId && h.RecordedAt >= since)
+            .OrderByDescending(h => h.RecordedAt)
+            .ToListAsync();
+    }
+
+    // ── Buy Recommendation ─────────────────────────────────────────────────
+    public async Task<BuyRecommendation> GetBuyRecommendationAsync(int gameId)
+    {
+        var history = await _db.PriceHistories
+            .AsNoTracking()
+            .Where(h => h.GameId == gameId)
+            .OrderBy(h => h.RecordedAt)
+            .ToListAsync();
+
+        var currentPrices = await _db.PriceRecords
+            .AsNoTracking()
+            .Include(p => p.Store)
+            .Where(p => p.GameId == gameId && p.IsAvailable && p.CurrentPrice > 0)
+            .ToListAsync();
+        currentPrices = currentPrices.OrderBy(p => p.CurrentPrice).ToList();
+
+        if (history.Count == 0 || currentPrices.Count == 0)
+            return new BuyRecommendation("buy", "Prețul curent este primul înregistrat.", currentPrices);
+
+        var minPrice = history.Min(h => h.Price);
+        var maxPrice = history.Max(h => h.Price);
+        var avgPrice = history.Average(h => (double)h.Price);
+        var currentLowest = (double)currentPrices.First().CurrentPrice;
+
+        // Sezon: luna curenta
+        var month = DateTime.UtcNow.Month;
+        var seasonalLows = new[] { 3, 6, 7, 11, 12 }; // Spring, Summer, July Sales, BlackFri, Winter
+        var isSaleSeason = seasonalLows.Contains(month);
+
+        // S-a redus recent?
+        var recent = history.OrderByDescending(h => h.RecordedAt).Take(3).ToList();
+        var trendingDown = recent.Count >= 2 && recent[0].Price < recent[^1].Price * 0.97m;
+
+        var range = maxPrice - minPrice;
+        double proximityToLow = range > 0
+            ? ((double)(currentLowest - (double)minPrice) / (double)range) * 100
+            : 0;
+
+        if (currentLowest <= (double)minPrice * 1.05 || (isSaleSeason && proximityToLow < 20))
+        {
+            return new BuyRecommendation("buy",
+                $"Prețul este la minimul istoric ({minPrice:N2} RON)! Alege magazinul cel mai ieftin." +
+                (isSaleSeason ? " Sezon de reduceri activ." : ""),
+                currentPrices, minPrice, maxPrice, avgPrice);
+        }
+
+        if (trendingDown || proximityToLow < 30)
+        {
+            return new BuyRecommendation("watch",
+                $"Prețul e aproape de minim (la {proximityToLow:F0}% din interval)." +
+                (isSaleSeason ? " Sezon de reduceri — urmărește-l." : " Așteaptă o reducere suplimentară."),
+                currentPrices, minPrice, maxPrice, avgPrice);
+        }
+
+        if (isSaleSeason && proximityToLow < 50)
+        {
+            return new BuyRecommendation("wait",
+                $"E sezon de reduceri, iar prețul e la {(int)proximityToLow}% din interval. Mai așteaptă.",
+                currentPrices, minPrice, maxPrice, avgPrice);
+        }
+
+        return new BuyRecommendation("wait",
+            $"Prețul e la {(int)proximityToLow}% față de minimul istoric de {minPrice:N2} RON. Mai bine aștepți o ofertă.",
+            currentPrices, minPrice, maxPrice, avgPrice);
+    }
+
+    // ── Record price history la actualizarea unui PriceRecord ────────────────
+    public async Task RecordPriceSnapshotAsync(int gameId, int storeId, decimal price, string currency)
+    {
+        _db.PriceHistories.Add(new PriceHistory
+        {
+            GameId = gameId,
+            StoreId = storeId,
+            Price = price,
+            Currency = currency,
+            RecordedAt = DateTime.UtcNow
+        });
+        await _db.SaveChangesAsync();
+    }
+}
+
+public record BuyRecommendation(
+    string Action,
+    string Message,
+    List<PriceRecord> CurrentPrices,
+    decimal? MinPrice = null,
+    decimal? MaxPrice = null,
+    double? AvgPrice = null
+)
+{
+    public string ActionColor => Action switch
+    {
+        "buy"   => "#10B981",
+        "watch" => "#F59E0B",
+        "wait"  => "#EF4444",
+        _       => "#94A3B8"
+    };
+    public string ActionLabel => Action switch
+    {
+        "buy"   => "Cumpără acum",
+        "watch" => "Urmărește",
+        "wait"  => "Așteaptă"
+    };
+    public string ActionIcon => Action switch
+    {
+        "buy"   => Icons.Material.Filled.ShoppingCart,
+        "watch" => Icons.Material.Filled.Visibility,
+        "wait"  => Icons.Material.Filled.Schedule,
+        _       => Icons.Material.Filled.Info
     };
 }

@@ -2,6 +2,7 @@
 @rendermode InteractiveServer
 @attribute [Authorize]
 @inject ISnackbar Snackbar
+@inject IWebHostEnvironment WebHostEnv
 
 <PageTitle>Profilul meu — KeyFinder</PageTitle>
 
@@ -17,11 +18,27 @@
 
             <MudPaper Elevation="0" Style="background:#1E1E35;border:1px solid #2D2D4E;border-radius:16px;padding:2rem;margin-bottom:1.5rem;">
                 <div style="display:flex;align-items:center;gap:16px;margin-bottom:1.5rem;">
-                    <div style="width:56px;height:56px;border-radius:50%;background:rgba(124,58,237,.3);border:2px solid #7C3AED;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:800;color:#A78BFA;">
-                        @(context.User.Identity?.Name?.Length > 0 ? context.User.Identity.Name[0].ToString().ToUpper() : "U")
+                    <div style="position:relative;width:64px;height:64px;border-radius:50%;border:2px solid #7C3AED;overflow:hidden;flex-shrink:0;">
+                        @if (!string.IsNullOrEmpty(_avatarUrl))
+                        {
+                            <img src="@_avatarUrl" alt="avatar"
+                                 style="width:100%;height:100%;object-fit:cover;" />
+                        }
+                        else
+                        {
+                            <div style="width:100%;height:100%;background:rgba(124,58,237,.3);display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:800;color:#A78BFA;">
+                                @(context.User.Identity?.Name?.Length > 0 ? context.User.Identity.Name[0].ToString().ToUpper() : "U")
+                            </div>
+                        }
+                        <div style="position:absolute;inset:0;background:rgba(0,0,0,.5);display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity .2s;cursor:pointer;"
+                             onmouseover="this.style.opacity=1" onmouseout="this.style.opacity=0"
+                             onclick="document.getElementById('avatar-upload-input').click()">
+                            <MudIcon Icon="@Icons.Material.Filled.CameraAlt" Style="color:#fff;font-size:20px;" />
+                        </div>
                     </div>
                     <div>
                         <MudText Typo="Typo.h6" Style="font-weight:700;">@context.User.Identity?.Name</MudText>
+                        <MudText Typo="Typo.caption" Style="color:#64748B;">Apasa pe poza pentru a o schimba</MudText>
                         <AuthorizeView Roles="Admin" Context="roleCtx">
                             <Authorized Context="roleCtxA">
                                 <span style="font-size:12px;background:rgba(124,58,237,.2);color:#A78BFA;border-radius:6px;padding:2px 8px;font-weight:600;">ADMINISTRATOR</span>
@@ -31,6 +48,7 @@
                             </NotAuthorized>
                         </AuthorizeView>
                     </div>
+                    <InputFile OnChange="HandleAvatarUpload" accept=".jpg,.jpeg,.png,.webp" id="avatar-upload-input" style="display:none;" />
                 </div>
 
                 <MudTextField @bind-Value="_displayName" Label="Nume afisat" Variant="Variant.Outlined"
@@ -71,6 +89,7 @@
     private string _oldPw       = "";
     private string _newPw       = "";
     private bool   _saving      = false;
+    private string _avatarUrl   = "";
 
     protected override async Task OnInitializedAsync()
     {
@@ -80,6 +99,7 @@
         {
             _displayName = user.DisplayName;
             _email       = user.Email ?? "";
+            _avatarUrl   = user.AvatarUrl ?? "";
         }
     }
 
@@ -113,5 +133,53 @@
         }
         _oldPw = ""; _newPw = "";
         _saving = false;
+    }
+
+    private async Task HandleAvatarUpload(InputFileChangeEventArgs e)
+    {
+        var file = e.File;
+        if (file is null) return;
+
+        var ext = Path.GetExtension(file.Name).ToLowerInvariant();
+        if (ext is not ".jpg" and not ".jpeg" and not ".png" and not ".webp")
+        {
+            Snackbar.Add("Format neacceptat. Foloseste JPG, PNG sau WEBP.", Severity.Error);
+            return;
+        }
+
+        if (file.Size > 2 * 1024 * 1024)
+        {
+            Snackbar.Add("Imaginea este prea mare. Maximum 2MB.", Severity.Error);
+            return;
+        }
+
+        try
+        {
+            var uploadsDir = Path.Combine(WebHostEnv.WebRootPath, "uploads", "avatars");
+            Directory.CreateDirectory(uploadsDir);
+
+            var fileName = $"{Guid.NewGuid()}{ext}";
+            var filePath = Path.Combine(uploadsDir, fileName);
+
+            await using var stream = new FileStream(filePath, FileMode.Create);
+            await file.OpenReadStream(maxAllowedSize: 2 * 1024 * 1024).CopyToAsync(stream);
+
+            var avatarUrl = $"/uploads/avatars/{fileName}";
+
+            var auth = await AuthState.GetAuthenticationStateAsync();
+            var user = await UserMgr.GetUserAsync(auth.User);
+            if (user is not null)
+            {
+                user.AvatarUrl = avatarUrl;
+                await UserMgr.UpdateAsync(user);
+                _avatarUrl = avatarUrl;
+                Snackbar.Add("Poza de profil a fost actualizata!", Severity.Success);
+                StateHasChanged();
+            }
+        }
+        catch (Exception ex)
+        {
+            Snackbar.Add($"Eroare la incarcarea imaginii: {ex.Message}", Severity.Error);
+        }
     }
 }

@@ -62,7 +62,6 @@
             @foreach (var t in _techStack)
             {
                 <div style="display:flex;align-items:flex-start;gap:10px;margin-bottom:12px;background:#0F0F1A;border-radius:8px;padding:10px 12px;">
-                    <span style="font-size:18px;">@t.Emoji</span>
                     <div>
                         <MudText Typo="Typo.body2" Style="font-weight:600;">@t.Name</MudText>
                         <MudText Typo="Typo.caption" Style="color:#64748B;">@t.Desc</MudText>
@@ -96,13 +95,13 @@
         ("Elden Ring",     80, "115.00","0.696", "1.44", "#F59E0B"),
     ];
 
-    private readonly (string Emoji, string Name, string Desc)[] _techStack =
+    private readonly (string Name, string Desc)[] _techStack =
     [
-        ("⚡", "Blazor Web App (.NET 9)", "Frontend C# cu Server-Side Rendering și SignalR"),
-        ("🗄️", "Entity Framework Core 9", "ORM cu migrații automate + SQLite"),
-        ("🎨", "MudBlazor 7", "Componente Material Design, Dark Theme"),
-        ("🕸️", "HtmlAgilityPack", "Motor de scraping HTML cu XPath"),
-        ("⏱️", "IHostedService", "Background worker — actualizare prețuri la 6h"),
+        ("Blazor Web App (.NET 9)", "Frontend C# cu Server-Side Rendering și SignalR"),
+        ("Entity Framework Core 9", "ORM cu migrații automate + SQLite"),
+        ("MudBlazor 7", "Componente Material Design, Dark Theme"),
+        ("HtmlAgilityPack", "Motor de scraping HTML cu XPath"),
+        ("IHostedService", "Background worker — actualizare prețuri la 6h"),
     ];
 
     private readonly (string Name, string Desc, string Color)[] _layers =

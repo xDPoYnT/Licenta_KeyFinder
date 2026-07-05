@@ -155,6 +155,15 @@ public class PriceUpdateWorker : BackgroundService
                         var diff = Math.Abs(price.Value - rec.CurrentPrice);
                         if (diff > 0.05m)
                         {
+                            // Salvează prețul vechi în PriceHistory
+                            db.PriceHistories.Add(new PriceHistory
+                            {
+                                GameId = rec.GameId,
+                                StoreId = rec.StoreId,
+                                Price = rec.CurrentPrice,
+                                Currency = "RON",
+                                RecordedAt = DateTime.UtcNow
+                            });
                             var old = rec.CurrentPrice;
                             rec.CurrentPrice = price.Value;
                             rec.LastUpdated  = DateTime.UtcNow;

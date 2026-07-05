@@ -1,5 +1,12 @@
 @inherits LayoutComponentBase
 @using MudBlazor
+@using KeyFinder.Web.Models
+@using Microsoft.AspNetCore.Identity
+@using KeyFinder.Web.Data
+@using Microsoft.EntityFrameworkCore
+@using Microsoft.AspNetCore.Components.Authorization
+@inject UserManager<ApplicationUser> UserMgr
+@inject AuthenticationStateProvider AuthState
 
 <MudThemeProvider Theme="_theme" IsDarkMode="true" />
 <MudPopoverProvider />
@@ -13,7 +20,9 @@
         <MudIconButton Icon="@Icons.Material.Filled.Menu" Color="Color.Inherit"
                        Edge="Edge.Start" OnClick="@(() => _drawerOpen = !_drawerOpen)" />
         <MudText Typo="Typo.h6" Style="font-weight:700;letter-spacing:-0.5px;margin-left:8px;">
-            <span style="color:#A78BFA">Key</span><span style="color:#10B981">Finder</span>
+            <a href="/" style="text-decoration:none;">
+                <span style="color:#A78BFA">Key</span><span style="color:#10B981">Finder</span>
+            </a>
         </MudText>
         <MudSpacer />
         <MudText Typo="Typo.caption" Style="color:#475569;" Class="mr-3 d-none d-sm-flex">KeyFinders Solutions</MudText>
@@ -31,8 +40,17 @@
                 <MudMenu AnchorOrigin="Origin.BottomRight" TransformOrigin="Origin.TopRight">
                     <ActivatorContent>
                         <div style="display:flex;align-items:center;gap:8px;cursor:pointer;padding:4px 10px;border-radius:8px;background:rgba(124,58,237,.1);border:1px solid rgba(124,58,237,.25);">
-                            <div style="width:28px;height:28px;border-radius:50%;background:rgba(124,58,237,.4);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;color:#A78BFA;">
-                                @(authCtx.User.Identity?.Name?.Length > 0 ? authCtx.User.Identity.Name[0].ToString().ToUpper() : "U")
+                            <div style="width:32px;height:32px;border-radius:50%;overflow:hidden;border:1px solid rgba(124,58,237,.4);flex-shrink:0;">
+                                @if (!string.IsNullOrEmpty(_avatarUrl))
+                                {
+                                    <img src="@_avatarUrl" alt="" style="width:100%;height:100%;object-fit:cover;" />
+                                }
+                                else
+                                {
+                                    <div style="width:100%;height:100%;background:rgba(124,58,237,.4);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;color:#A78BFA;">
+                                        @(authCtx.User.Identity?.Name?.Length > 0 ? authCtx.User.Identity.Name[0].ToString().ToUpper() : "U")
+                                    </div>
+                                }
                             </div>
                             <span style="font-size:13px;color:#E2E8F0;max-width:120px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">
                                 @authCtx.User.Identity?.Name
@@ -156,6 +174,22 @@
 
 @code {
     private bool _drawerOpen = true;
+    private string _avatarUrl = "";
+
+    protected override async Task OnInitializedAsync()
+    {
+        try
+        {
+            var authState = await AuthState.GetAuthenticationStateAsync();
+            if (authState.User.Identity?.IsAuthenticated == true)
+            {
+                var user = await UserMgr.GetUserAsync(authState.User);
+                if (user?.AvatarUrl is not null)
+                    _avatarUrl = user.AvatarUrl;
+            }
+        }
+        catch { /* best-effort */ }
+    }
 
     private readonly MudTheme _theme = new()
     {

@@ -31,3 +31,17 @@ html, body {
     to   { opacity:1; transform:translateY(0);    }
 }
 .mud-container > * { animation: fadeUp .35s ease both; }
+
+/* Dropdown poziționat mai jos, fără animație */
+.kf-select-popover {
+    margin-top: 8px !important;
+}
+.kf-select-popover .mud-popover {
+    animation: none !important;
+    transition: none !important;
+}
+.kf-select-popover .mud-popover-open {
+    animation: none !important;
+    transition: none !important;
+}
+

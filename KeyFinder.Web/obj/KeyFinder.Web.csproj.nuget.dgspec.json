@@ -1,31 +1,25 @@
 {
   "format": 1,
   "restore": {
-    "C:\\Users\\Andrei\\Desktop\\licenta keyfinder\\KeyFinder.Web\\KeyFinder.Web.csproj": {}
+    "/home/user/app/KeyFinder.Web/KeyFinder.Web.csproj": {}
   },
   "projects": {
-    "C:\\Users\\Andrei\\Desktop\\licenta keyfinder\\KeyFinder.Web\\KeyFinder.Web.csproj": {
+    "/home/user/app/KeyFinder.Web/KeyFinder.Web.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\Andrei\\Desktop\\licenta keyfinder\\KeyFinder.Web\\KeyFinder.Web.csproj",
+        "projectUniqueName": "/home/user/app/KeyFinder.Web/KeyFinder.Web.csproj",
         "projectName": "KeyFinder.Web",
-        "projectPath": "C:\\Users\\Andrei\\Desktop\\licenta keyfinder\\KeyFinder.Web\\KeyFinder.Web.csproj",
-        "packagesPath": "C:\\Users\\Andrei\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\Andrei\\Desktop\\licenta keyfinder\\KeyFinder.Web\\obj\\",
+        "projectPath": "/home/user/app/KeyFinder.Web/KeyFinder.Web.csproj",
+        "packagesPath": "/root/.nuget/packages/",
+        "outputPath": "/home/user/app/KeyFinder.Web/obj/",
         "projectStyle": "PackageReference",
-        "fallbackFolders": [
-          "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
-        ],
         "configFilePaths": [
-          "C:\\Users\\Andrei\\AppData\\Roaming\\NuGet\\NuGet.Config",
-          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
-          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
+          "/root/.nuget/NuGet/NuGet.Config"
         ],
         "originalTargetFrameworks": [
           "net9.0"
         ],
         "sources": {
-          "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
           "https://api.nuget.org/v3/index.json": {}
         },
         "frameworks": {
@@ -44,7 +38,7 @@
           "auditLevel": "low",
           "auditMode": "direct"
         },
-        "SdkAnalysisLevel": "10.0.200"
+        "SdkAnalysisLevel": "9.0.300"
       },
       "frameworks": {
         "net9.0": {
@@ -92,7 +86,7 @@
               "privateAssets": "all"
             }
           },
-          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\10.0.201/PortableRuntimeIdentifierGraph.json"
+          "runtimeIdentifierGraphPath": "/root/.dotnet/sdk/9.0.315/PortableRuntimeIdentifierGraph.json"
         }
       }
     }

@@ -66,11 +66,25 @@ public class AdminService
             .OrderByDescending(u => u.CreatedAt)
             .ToListAsync();
 
+        // Grab recent activities for all users in one query
+        var userIds = users.Select(u => u.Id).ToList();
+        var allActivities = await _db.UserActivities
+            .Include(a => a.Game)
+            .Include(a => a.Store)
+            .Where(a => userIds.Contains(a.UserId))
+            .OrderByDescending(a => a.CreatedAt)
+            .ToListAsync();
+
+        var recentActivities = allActivities
+            .GroupBy(a => a.UserId)
+            .ToDictionary(g => g.Key, g => g.Take(10).ToList());
+
         var result = new List<UserInfo>();
         foreach (var u in users)
         {
             var roles = await _userMgr.GetRolesAsync(u);
-            result.Add(new UserInfo(u, roles.ToList()));
+            var act = recentActivities.GetValueOrDefault(u.Id, []);
+            result.Add(new UserInfo(u, roles.ToList(), act));
         }
         return result;
     }
@@ -94,6 +108,47 @@ public class AdminService
         if (user is null) return false;
         await _userMgr.DeleteAsync(user);
         return true;
+    }
+
+    // ── Activity filtered by user ────────────────────────────────────────
+
+    public async Task<List<UserActivity>> GetUserActivitiesAsync(string? userId, int take = 50)
+    {
+        var query = _db.UserActivities
+            .Include(a => a.User)
+            .Include(a => a.Game)
+            .Include(a => a.Store)
+            .AsQueryable();
+
+        if (!string.IsNullOrEmpty(userId))
+            query = query.Where(a => a.UserId == userId);
+
+        return await query
+            .OrderByDescending(a => a.CreatedAt)
+            .Take(take)
+            .ToListAsync();
+    }
+
+    /// <summary>
+    /// Returnează activitățile unui utilizator cu paginare + numărul total.
+    /// </summary>
+    public async Task<(List<UserActivity> Activities, int TotalCount)> GetUserActivitiesPagedAsync(
+        string userId, int page = 1, int pageSize = 50)
+    {
+        var query = _db.UserActivities
+            .Include(a => a.Game)
+            .Include(a => a.Store)
+            .Where(a => a.UserId == userId);
+
+        var totalCount = await query.CountAsync();
+
+        var activities = await query
+            .OrderByDescending(a => a.CreatedAt)
+            .Skip((page - 1) * pageSize)
+            .Take(pageSize)
+            .ToListAsync();
+
+        return (activities, totalCount);
     }
 
     // ── Activity logging ──────────────────────────────────────────────────
@@ -127,7 +182,7 @@ public record DashboardStats(
 
 public record TopGameStat(string Title, int Count);
 
-public record UserInfo(ApplicationUser User, List<string> Roles)
+public record UserInfo(ApplicationUser User, List<string> Roles, List<UserActivity> RecentActivities)
 {
     public bool IsAdmin => Roles.Contains("Admin");
 }

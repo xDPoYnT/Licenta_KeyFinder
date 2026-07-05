@@ -4,8 +4,11 @@
 @inject AppDbContext        Db
 @inject ISnackbar           Snackbar
 @inject PriceUpdateWorker   PriceWorker
+@inject IWebHostEnvironment WebHostEnv
 @using Microsoft.EntityFrameworkCore
 @using KeyFinder.Web.Services
+@using System.Text.Json
+@using System.Net.Http
 
 <PageTitle>Jocuri &amp; Prețuri — Admin</PageTitle>
 
@@ -30,6 +33,129 @@
     </div>
 </div>
 
+@* ── Management Magazine & Genuri ──────────────────────────────────────────── *@
+<div style="display:flex;gap:12px;margin-bottom:1.5rem;flex-wrap:wrap;">
+    <MudButton OnClick="@(() => _showStorePanel = !_showStorePanel)" Variant="Variant.Outlined"
+               Color="Color.Info" StartIcon="@Icons.Material.Filled.Store">
+        @(_showStorePanel ? "Ascunde Magazinele" : "Gestionează Magazine")
+    </MudButton>
+    <MudButton OnClick="@(() => _showGenrePanel = !_showGenrePanel)" Variant="Variant.Outlined"
+               Color="Color.Secondary" StartIcon="@Icons.Material.Filled.Category">
+        @(_showGenrePanel ? "Ascunde Genurile" : "Gestionează Genuri")
+    </MudButton>
+    <MudButton OnClick="@(() => _showPlatformPanel = !_showPlatformPanel)" Variant="Variant.Outlined"
+               Color="Color.Warning" StartIcon="@Icons.Material.Filled.Devices">
+        @(_showPlatformPanel ? "Ascunde Platformele" : "Gestionează Platforme")
+    </MudButton>
+</div>
+
+@* ── Panel Magazine ─────────────────────────────────────────────────────────── *@
+@if (_showStorePanel)
+{
+    <MudPaper Elevation="0" Style="background:#1E1E35;border:1px solid #2D2D4E;border-radius:16px;padding:1.25rem;margin-bottom:1.5rem;">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1rem;flex-wrap:wrap;gap:8px;">
+            <MudText Typo="Typo.h6" Style="font-weight:700;">
+                <span style="color:#A78BFA">Magazine</span>
+            </MudText>
+            <MudButton OnClick="OpenAddStore" Variant="Variant.Filled" Color="Color.Success"
+                       Size="Size.Small" StartIcon="@Icons.Material.Filled.Add">
+                Adaugă Magazin
+            </MudButton>
+        </div>
+        <MudTable Items="_stores" Dense="true" Hover="true" Style="background:transparent;" Elevation="0">
+            <HeaderContent>
+                <MudTh>Nume</MudTh>
+                <MudTh>URL</MudTh>
+                <MudTh>Emoji</MudTh>
+                <MudTh>Activ</MudTh>
+                <MudTh>Acțiuni</MudTh>
+            </HeaderContent>
+            <RowTemplate>
+                <MudTd><span style="color:#E2E8F0;font-weight:600;">@context.StoreName</span></MudTd>
+                <MudTd><span style="font-size:12px;color:#94A3B8;">@context.BaseUrl</span></MudTd>
+                <MudTd><span style="font-size:20px;">@context.LogoEmoji</span></MudTd>
+                <MudTd>
+                    <MudSwitch @bind-Value="context.IsActive" @bind-Value:after="@(() => ToggleStoreActive(context, context.IsActive))" Color="Color.Success" />
+                </MudTd>
+                <MudTd>
+                    <MudIconButton Icon="@Icons.Material.Filled.Delete" Color="Color.Error" Size="Size.Small"
+                                   OnClick="@(() => ConfirmDeleteStore(context))" />
+                </MudTd>
+            </RowTemplate>
+        </MudTable>
+    </MudPaper>
+}
+
+@* ── Panel Genuri ───────────────────────────────────────────────────────────── *@
+@if (_showGenrePanel)
+{
+    <MudPaper Elevation="0" Style="background:#1E1E35;border:1px solid #2D2D4E;border-radius:16px;padding:1.25rem;margin-bottom:1.5rem;">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1rem;flex-wrap:wrap;gap:8px;">
+            <MudText Typo="Typo.h6" Style="font-weight:700;">
+                <span style="color:#A78BFA">Genuri</span>
+                <span style="font-size:13px;color:#64748B;font-weight:400;margin-left:8px;">
+                    — genurile apar în filtrele de pe paginile Acasă și Jocuri
+                </span>
+            </MudText>
+            <div style="display:flex;gap:8px;">
+                <MudTextField @bind-Value="_newGenreName" Placeholder="Nume gen nou"
+                              Variant="Variant.Outlined" Dense="true" Immediate="true"
+                              Style="min-width:180px;" />
+                <MudButton OnClick="AddGenre" Variant="Variant.Filled" Color="Color.Success"
+                           Size="Size.Small" Disabled="string.IsNullOrWhiteSpace(_newGenreName)"
+                           StartIcon="@Icons.Material.Filled.Add">
+                    Adaugă
+                </MudButton>
+            </div>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;">
+            @foreach (var genre in _genres)
+            {
+                <div style="display:flex;align-items:center;gap:6px;background:#12121E;border:1px solid #2D2D4E;border-radius:8px;padding:6px 10px;">
+                    <span style="color:#E2E8F0;font-size:13px;font-weight:500;">@genre.Name</span>
+                    <MudIconButton Icon="@Icons.Material.Filled.Close" Color="Color.Error" Size="Size.Small"
+                                   OnClick="@(() => ConfirmDeleteGenre(genre))" Style="width:20px;height:20px;" />
+                </div>
+            }
+        </div>
+    </MudPaper>
+}
+
+@* ── Panel Platforme ────────────────────────────────────────────────────────── *@
+@if (_showPlatformPanel)
+{
+    <MudPaper Elevation="0" Style="background:#1E1E35;border:1px solid #2D2D4E;border-radius:16px;padding:1.25rem;margin-bottom:1.5rem;">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1rem;flex-wrap:wrap;gap:8px;">
+            <MudText Typo="Typo.h6" Style="font-weight:700;">
+                <span style="color:#A78BFA">Platforme</span>
+                <span style="font-size:13px;color:#64748B;font-weight:400;margin-left:8px;">
+                    — platformele pe care poate rula un joc
+                </span>
+            </MudText>
+            <div style="display:flex;gap:8px;">
+                <MudTextField @bind-Value="_newPlatformName" Placeholder="Nume platformă nouă"
+                              Variant="Variant.Outlined" Dense="true" Immediate="true"
+                              Style="min-width:180px;" />
+                <MudButton OnClick="AddPlatform" Variant="Variant.Filled" Color="Color.Success"
+                           Size="Size.Small" Disabled="string.IsNullOrWhiteSpace(_newPlatformName)"
+                           StartIcon="@Icons.Material.Filled.Add">
+                    Adaugă
+                </MudButton>
+            </div>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;">
+            @foreach (var platform in _platforms)
+            {
+                <div style="display:flex;align-items:center;gap:6px;background:#12121E;border:1px solid #2D2D4E;border-radius:8px;padding:6px 10px;">
+                    <span style="color:#E2E8F0;font-size:13px;font-weight:500;">@platform.Name</span>
+                    <MudIconButton Icon="@Icons.Material.Filled.Close" Color="Color.Error" Size="Size.Small"
+                                   OnClick="@(() => ConfirmDeletePlatform(platform))" Style="width:20px;height:20px;" />
+                </div>
+            }
+        </div>
+    </MudPaper>
+}
+
 @if (_games is null)
 {
     <div style="display:flex;align-items:center;justify-content:center;height:200px;">
@@ -41,6 +167,14 @@ else
     <MudTextField @bind-Value="_search" Placeholder="Cauta dupa titlu sau gen..." Immediate="true"
                   Variant="Variant.Outlined" FullWidth="true" Class="mb-4"
                   AdornmentIcon="@Icons.Material.Filled.Search" Adornment="Adornment.Start" />
+
+    <div style="display:flex;align-items:center;gap:8px;background:rgba(124,58,237,.08);border:1px solid rgba(124,58,237,.2);border-radius:8px;padding:8px 14px;margin-bottom:12px;font-size:12px;color:#94A3B8;">
+        <MudIcon Icon="@Icons.Material.Filled.Info" Style="color:#A78BFA;" Size="Size.Small" />
+        <span>
+            Pentru a adăuga o ediție nouă (ex: Standard, Premium), creează un joc nou cu <strong style="color:#E2E8F0;">același titlu</strong> și completează câmpul "Ediție" — sau folosește butonul
+            <MudIcon Icon="@Icons.Material.Filled.LibraryBooks" Size="Size.Small" Style="color:#A78BFA;vertical-align:middle;" /> din tabel.
+        </span>
+    </div>
 
     <MudPaper Elevation="0" Style="background:#1E1E35;border:1px solid #2D2D4E;border-radius:16px;overflow:hidden;">
         <MudTable Items="Filtered" Dense="true" Hover="true" Style="background:transparent;" Elevation="0">
@@ -112,6 +246,11 @@ else
                             <MudIconButton Icon="@Icons.Material.Filled.Edit"
                                            Color="Color.Primary" Size="Size.Small"
                                            OnClick="@(() => OpenEditGame(context))" />
+                        </MudTooltip>
+                        <MudTooltip Text="Adaugă o ediție nouă">
+                            <MudIconButton Icon="@Icons.Material.Filled.LibraryBooks"
+                                           Color="Color.Secondary" Size="Size.Small"
+                                           OnClick="@(() => OpenAddEdition(context))" />
                         </MudTooltip>
                         <MudTooltip Text="Șterge joc">
                             <MudIconButton Icon="@Icons.Material.Filled.Delete"
@@ -204,6 +343,14 @@ else
                                              Min="0" FullWidth="true" Class="mt-2"
                                              HideSpinButtons="true"
                                              ValueChanged="@((decimal v) => SetPrice(store.Id, v, link))" />
+                            <div style="margin-top:8px;text-align:right;">
+                                <MudButton OnClick="@(() => OpenPriceHistory(_linksGame!.Id, store))"
+                                           Size="Size.Small" Variant="Variant.Text"
+                                           Color="Color.Info"
+                                           StartIcon="@Icons.Material.Filled.History">
+                                    Istoric prețuri
+                                </MudButton>
+                            </div>
                         </MudPaper>
                     </MudItem>
                 }
@@ -259,6 +406,83 @@ else
     </DialogActions>
 </MudDialog>
 
+@* ── Dialog Istoric Prețuri ────────────────────────────────────────────────── *@
+<MudDialog @bind-Visible="_showPriceHistoryDialog"
+           Options="@(new DialogOptions { MaxWidth = MaxWidth.Medium, FullWidth = true, CloseButton = true })">
+    <TitleContent>
+        <div style="display:flex;align-items:center;gap:8px;">
+            <span style="font-size:20px;">@_priceHistoryStore?.LogoEmoji</span>
+            <MudText Typo="Typo.h6" Style="font-weight:700;">
+                Istoric Prețuri —
+                <span style="color:#A78BFA">@_priceHistoryStore?.StoreName</span>
+                <span style="font-size:13px;color:#64748B;font-weight:400;margin-left:8px;">
+                    pentru <span style="color:#10B981;">@_priceHistoryGameTitle</span>
+                </span>
+            </MudText>
+        </div>
+    </TitleContent>
+    <DialogContent>
+        @if (_priceHistoryLoading)
+        {
+            <div style="display:flex;align-items:center;justify-content:center;padding:2rem;">
+                <MudProgressCircular Indeterminate="true" Color="Color.Primary" />
+            </div>
+        }
+        else
+        {
+            @* Adaugă intrare nouă *@
+            <div style="display:flex;align-items:flex-end;gap:12px;margin-bottom:1.25rem;flex-wrap:wrap;background:#12121E;border-radius:12px;padding:1rem;border:1px solid #2D2D4E;">
+                <MudNumericField @bind-Value="_newHistoryPrice"
+                                 Label="Preț (RON)"
+                                 Variant="Variant.Outlined" T="decimal"
+                                 Min="0" HideSpinButtons="true"
+                                 Style="min-width:140px;" />
+                <MudTextField @bind-Value="_newHistoryDate"
+                              Label="Data (ZZ/LL/AAAA)"
+                              Variant="Variant.Outlined"
+                              Placeholder="ZZ/LL/AAAA"
+                              Immediate="true"
+                              Style="min-width:160px;" />
+                <MudButton OnClick="AddPriceHistoryEntry"
+                           Variant="Variant.Filled" Color="Color.Success"
+                           Size="Size.Small" Disabled="_newHistoryPrice <= 0"
+                           StartIcon="@Icons.Material.Filled.Add">
+                    Adaugă
+                </MudButton>
+            </div>
+
+            @* Tabel istoric *@
+            @if (_priceHistoryEntries.Count == 0)
+            {
+                <MudText Typo="Typo.body2" Style="color:#64748B;text-align:center;padding:2rem;">
+                    Nu există intrări în istoric pentru acest magazin.
+                </MudText>
+            }
+            else
+            {
+                <MudTable Items="_priceHistoryEntries" Dense="true" Hover="true" Style="background:transparent;" Elevation="0">
+                    <HeaderContent>
+                        <MudTh>Dată</MudTh>
+                        <MudTh>Preț</MudTh>
+                        <MudTh>Acțiuni</MudTh>
+                    </HeaderContent>
+                    <RowTemplate>
+                        <MudTd><span style="color:#E2E8F0;font-size:13px;">@context.RecordedAt.ToString("dd.MM.yyyy HH:mm")</span></MudTd>
+                        <MudTd><span style="color:#10B981;font-weight:600;font-size:13px;">@context.Price.ToString("F2") RON</span></MudTd>
+                        <MudTd>
+                            <MudIconButton Icon="@Icons.Material.Filled.Delete" Color="Color.Error" Size="Size.Small"
+                                           OnClick="@(() => DeletePriceHistoryEntry(context))" />
+                        </MudTd>
+                    </RowTemplate>
+                </MudTable>
+            }
+        }
+    </DialogContent>
+    <DialogActions>
+        <MudButton OnClick="@(() => _showPriceHistoryDialog = false)" Color="Color.Default">Închide</MudButton>
+    </DialogActions>
+</MudDialog>
+
 @* ── Dialog Adaugă/Editează Joc ─────────────────────────────────────────── *@
 <MudDialog @bind-Visible="_showGameDialog"
            Options="@(new DialogOptions { MaxWidth = MaxWidth.Medium, FullWidth = true })">
@@ -270,7 +494,32 @@ else
     <DialogContent>
         <MudGrid>
             <MudItem xs="12">
-                <MudTextField @bind-Value="_editGame.Title" Label="Titlu" Variant="Variant.Outlined" Required="true" FullWidth="true" />
+                <MudTextField @bind-Value="_editGame.Title" @bind-Value:after="OnTitleChanged" Label="Titlu" Variant="Variant.Outlined" Required="true" FullWidth="true" />
+            </MudItem>
+            <MudItem xs="12" md="6">
+                <MudTextField @bind-Value="_editGame.Edition" Label="Ediție (opțional)" Variant="Variant.Outlined" FullWidth="true" Placeholder="Java Edition, Bedrock Edition..." />
+            </MudItem>
+            <MudItem xs="12" md="6">
+                @if (!string.IsNullOrEmpty(_editGame.Title) && _existingEditions.Count > 0)
+                {
+                    <MudText Typo="Typo.caption" Style="color:#64748B;display:block;margin-top:8px;">
+                        @(_editGame.Id == 0 ? "Există deja ediții pentru acest titlu:" : "Alte ediții pentru") <span style="color:#A78BFA;">@_editGame.Title</span>:
+                    </MudText>
+                    <div style="display:flex;flex-wrap:wrap;gap:4px;margin-top:4px;">
+                        @foreach (var ed in _existingEditions)
+                        {
+                            <MudChip T="string" Size="Size.Small" Style="background:#12121E;border:1px solid #2D2D4E;color:#94A3B8;">
+                                @(string.IsNullOrEmpty(ed.Edition) ? "Standard" : ed.Edition)
+                            </MudChip>
+                        }
+                    </div>
+                }
+                else if (!string.IsNullOrEmpty(_editGame.Title) && _editGame.Id == 0)
+                {
+                    <MudText Typo="Typo.caption" Style="color:#475569;display:block;margin-top:8px;">
+                        &#8593; Completează numele ediției mai sus pentru a crea o variantă nouă
+                    </MudText>
+                }
             </MudItem>
             <MudItem xs="12" md="6">
                 <MudTextField @bind-Value="_editGame.Genre" Label="Gen" Variant="Variant.Outlined" FullWidth="true" />
@@ -284,11 +533,72 @@ else
             <MudItem xs="12" md="6">
                 <MudCheckBox @bind-Value="_editGame.IsFreeToPlay" Label="Free to Play" Color="Color.Primary" />
             </MudItem>
+            @* Steam Auto-Fetch *@
             <MudItem xs="12">
-                <MudTextField @bind-Value="_editGame.HeaderImageUrl" Label="URL Imagine (Steam CDN)" Variant="Variant.Outlined" FullWidth="true" />
+                <div style="display:flex;align-items:center;gap:8px;margin-bottom:4px;">
+                    <MudIcon Icon="@Icons.Material.Filled.CloudDownload" Style="color:#A78BFA;" Size="Size.Small" />
+                    <MudText Typo="Typo.subtitle2" Style="color:#94A3B8;">Importă automat din Steam</MudText>
+                </div>
+                <div style="display:flex;gap:8px;align-items:center;">
+                    <MudTextField @bind-Value="_steamAppId" Placeholder="ID-ul jocului (ex: 730)" Variant="Variant.Outlined"
+                                  Immediate="true" Style="flex:1;" />
+                    <MudButton OnClick="FetchFromSteam" Color="Color.Primary" Variant="Variant.Filled"
+                               Disabled="_fetching || string.IsNullOrWhiteSpace(_steamAppId)"
+                               Size="Size.Small" Style="white-space:nowrap;min-width:100px;height:40px;">
+                        @if (_fetching)
+                        {
+                            <MudProgressCircular Indeterminate="true" Size="Size.Small" Class="mr-1" Color="Color.Inherit" />
+                        }
+                        @(_fetching ? "Se încarcă..." : "Fetch")
+                    </MudButton>
+                </div>
+            </MudItem>
+            <MudItem xs="12">
+                <MudTextField @bind-Value="_editGame.HeaderImageUrl" Label="URL Imagine header"
+                              Variant="Variant.Outlined" FullWidth="true"
+                              Placeholder="https://shared.akamai.steamstatic.com/..." />
+            </MudItem>
+            <MudItem xs="12">
+                <MudText Typo="Typo.subtitle2" Style="color:#94A3B8;margin-bottom:4px;">Sau încarcă o imagine locală</MudText>
+                <div style="display:flex;align-items:center;gap:12px;padding:10px 14px;border:1px dashed #2D2D4E;border-radius:8px;background:#12121E;">
+                    <InputFile OnChange="HandleImageUpload" accept=".jpg,.jpeg,.png,.webp" />
+                    @if (_uploadPreviewVisible && !string.IsNullOrEmpty(_editGame.HeaderImageUrl))
+                    {
+                        <img src="@_editGame.HeaderImageUrl" alt="preview"
+                             style="height:40px;border-radius:4px;object-fit:cover;" />
+                    }
+                </div>
             </MudItem>
             <MudItem xs="12">
                 <MudTextField @bind-Value="_editGame.Description" Label="Descriere" Variant="Variant.Outlined" Lines="3" FullWidth="true" />
+            </MudItem>
+            <MudItem xs="12" md="6">
+                <MudTextField @bind-Value="_editGame.Developer" Label="Developer" Variant="Variant.Outlined" FullWidth="true" />
+            </MudItem>
+            <MudItem xs="12" md="6">
+                <MudTextField @bind-Value="_editGame.Publisher" Label="Publisher" Variant="Variant.Outlined" FullWidth="true" />
+            </MudItem>
+            <MudItem xs="12" md="6">
+                <MudTextField @bind-Value="_editGame.Tags" Label="Tag-uri (separate prin virgulă)" Variant="Variant.Outlined" FullWidth="true" Placeholder="RPG, Open World, Fantasy" />
+            </MudItem>
+            <MudItem xs="12" md="6">
+                <MudTextField @bind-Value="_editGame.KeyType" Label="Tip cheie" Variant="Variant.Outlined" FullWidth="true" Placeholder="Steam Key" />
+            </MudItem>
+            <MudItem xs="12">
+                <MudText Typo="Typo.subtitle2" Style="color:#94A3B8;margin-bottom:8px;">Platforme disponibile</MudText>
+                <div style="display:flex;flex-wrap:wrap;gap:8px;">
+                    @foreach (var p in _platforms)
+                    {
+                        var isChecked = _editGame.SelectedPlatforms.Contains(p.Name);
+                        <div @onclick="@(() => TogglePlatform(p.Name, !isChecked))"
+                             style="cursor:pointer;display:flex;align-items:center;gap:6px;padding:5px 10px;border-radius:8px;background:@(isChecked ? "rgba(167,139,250,.15)" : "#12121E");border:1px solid @(isChecked ? "#A78BFA" : "#2D2D4E");user-select:none;transition:all .15s;">
+                            <span style="width:16px;height:16px;border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;background:@(isChecked ? "#A78BFA" : "transparent");border:2px solid @(isChecked ? "#A78BFA" : "#475569");color:#fff;">
+                                @(isChecked ? "✓" : "")
+                            </span>
+                            <span style="font-size:13px;color:#E2E8F0;font-weight:500;">@p.Name</span>
+                        </div>
+                    }
+                </div>
             </MudItem>
         </MudGrid>
     </DialogContent>
@@ -316,6 +626,71 @@ else
     </DialogActions>
 </MudDialog>
 
+@* ── Dialog Adaugă Magazin ─────────────────────────────────────────────────── *@
+<MudDialog @bind-Visible="_showAddStoreDialog" Options="@(new DialogOptions { MaxWidth = MaxWidth.Small })">
+    <TitleContent>
+        <MudText Typo="Typo.h6" Style="font-weight:700;">Adaugă Magazin Nou</MudText>
+    </TitleContent>
+    <DialogContent>
+        <MudTextField @bind-Value="_newStoreName" Label="Nume magazin" Variant="Variant.Outlined"
+                      Required="true" FullWidth="true" Immediate="true" Class="mb-3" />
+        <MudTextField @bind-Value="_newStoreUrl" Label="URL de bază (ex: https://store.com)" Variant="Variant.Outlined"
+                      FullWidth="true" Placeholder="https://..." Class="mb-3" />
+        <MudTextField @bind-Value="_newStoreEmoji" Label="Emoji" Variant="Variant.Outlined"
+                      FullWidth="true" Placeholder="🛒" />
+    </DialogContent>
+    <DialogActions>
+        <MudButton OnClick="@(() => _showAddStoreDialog = false)" Color="Color.Default">Anulează</MudButton>
+        <MudButton OnClick="SaveNewStore" Color="Color.Primary" Variant="Variant.Filled"
+                   Disabled="string.IsNullOrWhiteSpace(_newStoreName)">Salvează</MudButton>
+    </DialogActions>
+</MudDialog>
+
+@* ── Dialog Ștergere Magazin ────────────────────────────────────────────────── *@
+<MudDialog @bind-Visible="_showDeleteStoreDialog" Options="@(new DialogOptions { MaxWidth = MaxWidth.Small })">
+    <TitleContent>
+        <MudText Typo="Typo.h6" Style="color:#EF4444;font-weight:700;">Șterge Magazin</MudText>
+    </TitleContent>
+    <DialogContent>
+        <MudText>Ești sigur că vrei să ștergi magazinul <b style="color:#A78BFA">@_deleteStoreTarget?.StoreName</b>?</MudText>
+        <MudText Typo="Typo.caption" Style="color:#64748B;">Această acțiune va șterge și toate prețurile asociate acestui magazin.</MudText>
+    </DialogContent>
+    <DialogActions>
+        <MudButton OnClick="@(() => _showDeleteStoreDialog = false)" Color="Color.Default">Anulează</MudButton>
+        <MudButton OnClick="DeleteStore" Color="Color.Error" Variant="Variant.Filled">Șterge</MudButton>
+    </DialogActions>
+</MudDialog>
+
+@* ── Dialog Ștergere Gen ────────────────────────────────────────────────────── *@
+<MudDialog @bind-Visible="_showDeleteGenreDialog" Options="@(new DialogOptions { MaxWidth = MaxWidth.Small })">
+    <TitleContent>
+        <MudText Typo="Typo.h6" Style="color:#EF4444;font-weight:700;">Șterge Gen</MudText>
+    </TitleContent>
+    <DialogContent>
+        <MudText>Ești sigur că vrei să ștergi genul <b style="color:#A78BFA">@_deleteGenreTarget?.Name</b>?</MudText>
+        <MudText Typo="Typo.caption" Style="color:#64748B;">Această acțiune nu va afecta jocurile deja existente cu acest gen.</MudText>
+    </DialogContent>
+    <DialogActions>
+        <MudButton OnClick="@(() => _showDeleteGenreDialog = false)" Color="Color.Default">Anulează</MudButton>
+        <MudButton OnClick="DeleteGenre" Color="Color.Error" Variant="Variant.Filled">Șterge</MudButton>
+    </DialogActions>
+</MudDialog>
+
+@* ── Dialog Ștergere Platformă ──────────────────────────────────────────────── *@
+<MudDialog @bind-Visible="_showDeletePlatformDialog" Options="@(new DialogOptions { MaxWidth = MaxWidth.Small })">
+    <TitleContent>
+        <MudText Typo="Typo.h6" Style="color:#EF4444;font-weight:700;">Șterge Platformă</MudText>
+    </TitleContent>
+    <DialogContent>
+        <MudText>Ești sigur că vrei să ștergi platforma <b style="color:#A78BFA">@_deletePlatformTarget?.Name</b>?</MudText>
+        <MudText Typo="Typo.caption" Style="color:#64748B;">Această acțiune nu va afecta jocurile deja existente.</MudText>
+    </DialogContent>
+    <DialogActions>
+        <MudButton OnClick="@(() => _showDeletePlatformDialog = false)" Color="Color.Default">Anulează</MudButton>
+        <MudButton OnClick="DeletePlatform" Color="Color.Error" Variant="Variant.Filled">Șterge</MudButton>
+    </DialogActions>
+</MudDialog>
+
 @code {
     private List<Game>?       _games;
     private List<Store>?      _stores;
@@ -323,15 +698,52 @@ else
     private bool              _saving       = false;
     private int               _refreshingId = 0;
 
+    // Steam Auto-Fetch & Image Upload
+    private string            _steamAppId            = "";
+    private bool              _fetching              = false;
+    private bool              _uploadPreviewVisible  = false;
+
+    // Store & Genre management
+    private bool              _showStorePanel = false;
+    private bool              _showGenrePanel = false;
+    private List<GenreCategory> _genres = [];
+    private string            _newGenreName  = "";
+    private bool              _showAddStoreDialog = false;
+    private string            _newStoreName  = "";
+    private string            _newStoreUrl   = "";
+    private string            _newStoreEmoji = "🛒";
+    private bool              _showDeleteStoreDialog = false;
+    private Store?            _deleteStoreTarget;
+    private bool              _showDeleteGenreDialog = false;
+    private GenreCategory?    _deleteGenreTarget;
+
+    // Platform management
+    private bool              _showPlatformPanel = false;
+    private List<PlatformCategory> _platforms = [];
+    private string            _newPlatformName  = "";
+    private bool              _showDeletePlatformDialog = false;
+    private PlatformCategory? _deletePlatformTarget;
+
     // Links dialog
     private bool              _showLinksDialog = false;
     private Game?             _linksGame;
     private List<PriceRecord> _editPrices      = [];
     private List<ScrapeDetail> _lastRefreshDetails = [];
 
+    // Price History dialog
+    private bool              _showPriceHistoryDialog = false;
+    private string            _priceHistoryGameTitle  = "";
+    private Store?            _priceHistoryStore;
+    private int               _priceHistoryGameId     = 0;
+    private List<PriceHistory> _priceHistoryEntries   = [];
+    private bool              _priceHistoryLoading    = false;
+    private decimal           _newHistoryPrice        = 0;
+    private string            _newHistoryDate         = "";
+
     // Game dialog
     private bool              _showGameDialog  = false;
     private GameEditModel     _editGame        = new();
+    private List<Game>        _existingEditions = [];
 
     // Delete dialog
     private bool              _showDeleteDialog = false;
@@ -345,6 +757,8 @@ else
     protected override async Task OnInitializedAsync()
     {
         _stores = await Db.Stores.OrderBy(s => s.StoreName).ToListAsync();
+        _genres = await Db.GenreCategories.OrderBy(g => g.Name).ToListAsync();
+        _platforms = await Db.PlatformCategories.OrderBy(p => p.Name).ToListAsync();
         await LoadGamesAsync();
     }
 
@@ -473,27 +887,137 @@ else
         await LoadGamesAsync();
     }
 
+    // ── Price History Management ─────────────────────────────────────────────
+    private async Task OpenPriceHistory(int gameId, Store store)
+    {
+        _priceHistoryGameId    = gameId;
+        _priceHistoryStore     = store;
+        _priceHistoryGameTitle = _linksGame?.Title ?? "";
+        _priceHistoryLoading   = true;
+        _showPriceHistoryDialog = true;
+        StateHasChanged();
+
+        _priceHistoryEntries = await Db.PriceHistories
+            .Where(h => h.GameId == gameId && h.StoreId == store.Id)
+            .OrderByDescending(h => h.RecordedAt)
+            .ToListAsync();
+
+        _priceHistoryLoading = false;
+        _newHistoryPrice     = 0;
+        _newHistoryDate      = "";
+        StateHasChanged();
+    }
+
+    private async Task AddPriceHistoryEntry()
+    {
+        if (_newHistoryPrice <= 0) return;
+
+        DateTime parsedDate;
+        if (!string.IsNullOrWhiteSpace(_newHistoryDate))
+        {
+            if (!DateTime.TryParseExact(_newHistoryDate.Trim(), new[] { "dd.MM.yyyy", "dd/MM/yyyy", "yyyy-MM-dd" },
+                    null, System.Globalization.DateTimeStyles.None, out parsedDate))
+            {
+                Snackbar.Add("Format dată invalid. Folosește ZZ.LL.AAAA", Severity.Warning);
+                return;
+            }
+        }
+        else
+        {
+            parsedDate = DateTime.UtcNow;
+        }
+
+        var entry = new PriceHistory
+        {
+            GameId     = _priceHistoryGameId,
+            StoreId    = _priceHistoryStore!.Id,
+            Price      = _newHistoryPrice,
+            Currency   = "RON",
+            RecordedAt = parsedDate.ToUniversalTime()
+        };
+        Db.PriceHistories.Add(entry);
+        await Db.SaveChangesAsync();
+
+        _priceHistoryEntries.Insert(0, entry);
+        _newHistoryPrice = 0;
+        _newHistoryDate  = "";
+        Snackbar.Add($"Intrare adăugată: {entry.Price:F2} RON la {entry.RecordedAt:dd.MM.yyyy}", Severity.Success);
+        StateHasChanged();
+    }
+
+    private async Task DeletePriceHistoryEntry(PriceHistory entry)
+    {
+        var e = await Db.PriceHistories.FindAsync(entry.Id);
+        if (e != null)
+        {
+            Db.PriceHistories.Remove(e);
+            await Db.SaveChangesAsync();
+            _priceHistoryEntries.Remove(entry);
+            Snackbar.Add($"Intrare ștearsă: {entry.Price:F2} RON din {entry.RecordedAt:dd.MM.yyyy}", Severity.Warning);
+            StateHasChanged();
+        }
+    }
+
     // ── Add/Edit Game ─────────────────────────────────────────────────────────
     private void OpenAddGame()
     {
         _editGame = new GameEditModel();
+        _steamAppId = "";
+        _uploadPreviewVisible = false;
+        _existingEditions = [];
         _showGameDialog = true;
     }
 
-    private void OpenEditGame(Game g)
+    private void OpenAddEdition(Game g)
     {
+        _editGame = new GameEditModel
+        {
+            Title = g.Title,
+            Genre = g.Genre,
+            Developer = g.Developer,
+            Publisher = g.Publisher,
+            Tags = g.Tags,
+            KeyType = g.KeyType,
+            SelectedPlatforms = string.IsNullOrWhiteSpace(g.Platforms)
+                ? new HashSet<string>()
+                : g.Platforms.Split(" | ", StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries).ToHashSet()
+        };
+        _steamAppId = "";
+        _uploadPreviewVisible = false;
+        _showGameDialog = true;
+        // Pre-fill existing editions
+        _ = OnTitleChanged();
+    }
+
+    private async void OpenEditGame(Game g)
+    {
+        var selected = string.IsNullOrWhiteSpace(g.Platforms)
+            ? new HashSet<string>()
+            : g.Platforms.Split(" | ", StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries).ToHashSet();
         _editGame = new GameEditModel
         {
             Id                     = g.Id,
             Title                  = g.Title,
+            Edition                = g.Edition ?? "",
             Genre                  = g.Genre,
             Description            = g.Description,
             EstimatedGameplayHours = g.EstimatedGameplayHours,
             MetacriticScore        = g.MetacriticScore,
             IsFreeToPlay           = g.IsFreeToPlay,
-            HeaderImageUrl         = g.HeaderImageUrl
+            HeaderImageUrl         = g.HeaderImageUrl,
+            Developer              = g.Developer,
+            Publisher              = g.Publisher,
+            Tags                   = g.Tags,
+            KeyType                = g.KeyType,
+            SelectedPlatforms      = selected
         };
+        _existingEditions = await Db.Games
+            .Where(x => x.Title == g.Title && x.Id != g.Id)
+            .OrderBy(x => x.Edition)
+            .ToListAsync();
         _showGameDialog = true;
+        _steamAppId = "";
+        _uploadPreviewVisible = !string.IsNullOrEmpty(g.HeaderImageUrl);
     }
 
     private async Task SaveGame()
@@ -501,17 +1025,25 @@ else
         if (string.IsNullOrWhiteSpace(_editGame.Title)) return;
         _saving = true;
 
+        var platformsStr = string.Join(" | ", _editGame.SelectedPlatforms.Order());
+
         if (_editGame.Id == 0)
         {
             var game = new Game
             {
                 Title                  = _editGame.Title.Trim(),
+                Edition                = string.IsNullOrWhiteSpace(_editGame.Edition) ? null : _editGame.Edition.Trim(),
                 Genre                  = _editGame.Genre?.Trim() ?? "",
                 Description            = _editGame.Description?.Trim() ?? "",
                 EstimatedGameplayHours = _editGame.EstimatedGameplayHours,
                 MetacriticScore        = _editGame.MetacriticScore,
                 IsFreeToPlay           = _editGame.IsFreeToPlay,
                 HeaderImageUrl         = _editGame.HeaderImageUrl?.Trim() ?? "",
+                Platforms              = platformsStr,
+                Developer              = _editGame.Developer?.Trim() ?? "",
+                Publisher              = _editGame.Publisher?.Trim() ?? "",
+                Tags                   = _editGame.Tags?.Trim() ?? "",
+                KeyType                = _editGame.KeyType?.Trim() ?? "Steam Key",
                 CreatedAt              = DateTime.UtcNow
             };
             Db.Games.Add(game);
@@ -524,12 +1056,18 @@ else
             if (game != null)
             {
                 game.Title                  = _editGame.Title.Trim();
+                game.Edition                = string.IsNullOrWhiteSpace(_editGame.Edition) ? null : _editGame.Edition.Trim();
                 game.Genre                  = _editGame.Genre?.Trim() ?? "";
                 game.Description            = _editGame.Description?.Trim() ?? "";
                 game.EstimatedGameplayHours = _editGame.EstimatedGameplayHours;
                 game.MetacriticScore        = _editGame.MetacriticScore;
                 game.IsFreeToPlay           = _editGame.IsFreeToPlay;
                 game.HeaderImageUrl         = _editGame.HeaderImageUrl?.Trim() ?? "";
+                game.Platforms              = platformsStr;
+                game.Developer              = _editGame.Developer?.Trim() ?? "";
+                game.Publisher              = _editGame.Publisher?.Trim() ?? "";
+                game.Tags                   = _editGame.Tags?.Trim() ?? "";
+                game.KeyType                = _editGame.KeyType?.Trim() ?? "Steam Key";
                 await Db.SaveChangesAsync();
                 Snackbar.Add($"Joc \"{game.Title}\" actualizat!", Severity.Success);
             }
@@ -538,6 +1076,19 @@ else
         _saving = false;
         _showGameDialog = false;
         await LoadGamesAsync();
+    }
+
+    private async Task OnTitleChanged()
+    {
+        if (string.IsNullOrWhiteSpace(_editGame.Title))
+        {
+            _existingEditions = [];
+            return;
+        }
+        _existingEditions = await Db.Games
+            .Where(x => x.Title == _editGame.Title.Trim() && x.Id != _editGame.Id)
+            .OrderBy(x => x.Edition)
+            .ToListAsync();
     }
 
     // ── Delete ───────────────────────────────────────────────────────────────
@@ -564,15 +1115,318 @@ else
         await LoadGamesAsync();
     }
 
+    // ── Store Management ─────────────────────────────────────────────────────
+    private void OpenAddStore()
+    {
+        _newStoreName  = "";
+        _newStoreUrl   = "";
+        _newStoreEmoji = "🛒";
+        _showAddStoreDialog = true;
+    }
+
+    private async Task SaveNewStore()
+    {
+        if (string.IsNullOrWhiteSpace(_newStoreName)) return;
+        if (await Db.Stores.AnyAsync(s => s.StoreName == _newStoreName.Trim()))
+        {
+            Snackbar.Add($"Magazinul \"{_newStoreName}\" există deja!", Severity.Warning);
+            return;
+        }
+        Db.Stores.Add(new Store
+        {
+            StoreName = _newStoreName.Trim(),
+            BaseUrl   = _newStoreUrl?.Trim() ?? "",
+            LogoEmoji = _newStoreEmoji?.Trim() ?? "🛒",
+            IsActive  = true
+        });
+        await Db.SaveChangesAsync();
+        _stores = await Db.Stores.OrderBy(s => s.StoreName).ToListAsync();
+        _showAddStoreDialog = false;
+        Snackbar.Add($"Magazin \"{_newStoreName}\" adăugat!", Severity.Success);
+    }
+
+    private void ConfirmDeleteStore(Store s)
+    {
+        _deleteStoreTarget = s;
+        _showDeleteStoreDialog = true;
+    }
+
+    private async Task DeleteStore()
+    {
+        if (_deleteStoreTarget is null) return;
+        var store = await Db.Stores.FindAsync(_deleteStoreTarget.Id);
+        if (store != null)
+        {
+            Db.Stores.Remove(store);
+            await Db.SaveChangesAsync();
+            _stores = await Db.Stores.OrderBy(s => s.StoreName).ToListAsync();
+            Snackbar.Add($"Magazin \"{store.StoreName}\" șters.", Severity.Warning);
+        }
+        _showDeleteStoreDialog = false;
+        _deleteStoreTarget = null;
+    }
+
+    private async Task ToggleStoreActive(Store s, bool isActive)
+    {
+        var store = await Db.Stores.FindAsync(s.Id);
+        if (store != null)
+        {
+            store.IsActive = isActive;
+            await Db.SaveChangesAsync();
+        }
+    }
+
+    // ── Genre Management ─────────────────────────────────────────────────────
+    private async Task AddGenre()
+    {
+        if (string.IsNullOrWhiteSpace(_newGenreName)) return;
+        var name = _newGenreName.Trim();
+        if (_genres.Any(g => g.Name.Equals(name, StringComparison.OrdinalIgnoreCase)))
+        {
+            Snackbar.Add($"Genul \"{name}\" există deja!", Severity.Warning);
+            return;
+        }
+        var genre = new GenreCategory { Name = name };
+        Db.GenreCategories.Add(genre);
+        await Db.SaveChangesAsync();
+        _genres = await Db.GenreCategories.OrderBy(g => g.Name).ToListAsync();
+        _newGenreName = "";
+        Snackbar.Add($"Genul \"{name}\" a fost adăugat!", Severity.Success);
+    }
+
+    private void ConfirmDeleteGenre(GenreCategory g)
+    {
+        _deleteGenreTarget = g;
+        _showDeleteGenreDialog = true;
+    }
+
+    private async Task DeleteGenre()
+    {
+        if (_deleteGenreTarget is null) return;
+        var genre = await Db.GenreCategories.FindAsync(_deleteGenreTarget.Id);
+        if (genre != null)
+        {
+            Db.GenreCategories.Remove(genre);
+            await Db.SaveChangesAsync();
+            _genres = await Db.GenreCategories.OrderBy(g => g.Name).ToListAsync();
+            Snackbar.Add($"Genul \"{genre.Name}\" a fost șters.", Severity.Warning);
+        }
+        _showDeleteGenreDialog = false;
+        _deleteGenreTarget = null;
+    }
+
+    // ── Platform Management ──────────────────────────────────────────────────
+    private async Task AddPlatform()
+    {
+        if (string.IsNullOrWhiteSpace(_newPlatformName)) return;
+        var name = _newPlatformName.Trim();
+        if (_platforms.Any(p => p.Name.Equals(name, StringComparison.OrdinalIgnoreCase)))
+        {
+            Snackbar.Add($"Platforma \"{name}\" există deja!", Severity.Warning);
+            return;
+        }
+        var platform = new PlatformCategory { Name = name };
+        Db.PlatformCategories.Add(platform);
+        await Db.SaveChangesAsync();
+        _platforms = await Db.PlatformCategories.OrderBy(p => p.Name).ToListAsync();
+        _newPlatformName = "";
+        Snackbar.Add($"Platforma \"{name}\" a fost adăugată!", Severity.Success);
+    }
+
+    private void ConfirmDeletePlatform(PlatformCategory p)
+    {
+        _deletePlatformTarget = p;
+        _showDeletePlatformDialog = true;
+    }
+
+    private async Task DeletePlatform()
+    {
+        if (_deletePlatformTarget is null) return;
+        var platform = await Db.PlatformCategories.FindAsync(_deletePlatformTarget.Id);
+        if (platform != null)
+        {
+            Db.PlatformCategories.Remove(platform);
+            await Db.SaveChangesAsync();
+            _platforms = await Db.PlatformCategories.OrderBy(p => p.Name).ToListAsync();
+            Snackbar.Add($"Platforma \"{platform.Name}\" a fost ștearsă.", Severity.Warning);
+        }
+        _showDeletePlatformDialog = false;
+        _deletePlatformTarget = null;
+    }
+
+    private void TogglePlatform(string name, bool isChecked)
+    {
+        if (isChecked)
+            _editGame.SelectedPlatforms.Add(name);
+        else
+            _editGame.SelectedPlatforms.Remove(name);
+    }
+
+    // ── Steam Auto-Fetch ─────────────────────────────────────────────────────
+    private async Task FetchFromSteam()
+    {
+        if (string.IsNullOrWhiteSpace(_steamAppId)) return;
+        _fetching = true;
+        try
+        {
+            using var http = new HttpClient { Timeout = TimeSpan.FromSeconds(10) };
+            var url = $"https://store.steampowered.com/api/appdetails?appids={_steamAppId.Trim()}&cc=ro&l=romanian";
+            var json = await http.GetStringAsync(url);
+            using var doc = JsonDocument.Parse(json);
+            var root = doc.RootElement;
+
+            if (!root.TryGetProperty(_steamAppId.Trim(), out var app) ||
+                !app.TryGetProperty("success", out var success) || !success.GetBoolean() ||
+                !app.TryGetProperty("data", out var data))
+            {
+                Snackbar.Add("Nu s-a putut găsi jocul pe Steam. Verifică App ID-ul.", Severity.Error);
+                return;
+            }
+
+            // Title
+            if (data.TryGetProperty("name", out var name))
+                _editGame.Title = name.GetString() ?? "";
+
+            // Header image
+            if (data.TryGetProperty("header_image", out var headerImg))
+            {
+                _editGame.HeaderImageUrl = headerImg.GetString() ?? "";
+                _uploadPreviewVisible = true;
+            }
+
+            // Description
+            if (data.TryGetProperty("short_description", out var desc))
+                _editGame.Description = desc.GetString() ?? "";
+
+            // Developer
+            if (data.TryGetProperty("developers", out var devs) && devs.GetArrayLength() > 0)
+                _editGame.Developer = devs[0].GetString() ?? "";
+
+            // Publisher
+            if (data.TryGetProperty("publishers", out var pubs) && pubs.GetArrayLength() > 0)
+                _editGame.Publisher = pubs[0].GetString() ?? "";
+
+            // Metacritic score
+            if (data.TryGetProperty("metacritic", out var meta) && meta.TryGetProperty("score", out var score))
+                _editGame.MetacriticScore = score.GetInt32();
+
+            // Genres
+            if (data.TryGetProperty("genres", out var genres))
+            {
+                var genreNames = new List<string>();
+                foreach (var g in genres.EnumerateArray())
+                {
+                    if (g.TryGetProperty("description", out var gd))
+                        genreNames.Add(gd.GetString() ?? "");
+                }
+                _editGame.Genre = string.Join(", ", genreNames);
+            }
+
+            // Platforms
+            if (data.TryGetProperty("platforms", out var platforms))
+            {
+                _editGame.SelectedPlatforms.Clear();
+                if (platforms.TryGetProperty("windows", out var w) && w.GetBoolean()) _editGame.SelectedPlatforms.Add("PC");
+                if (platforms.TryGetProperty("mac", out var m) && m.GetBoolean()) _editGame.SelectedPlatforms.Add("Mac");
+                if (platforms.TryGetProperty("linux", out var l) && l.GetBoolean()) _editGame.SelectedPlatforms.Add("Linux");
+            }
+
+            // Tags
+            if (data.TryGetProperty("categories", out var cats))
+            {
+                var catNames = new List<string>();
+                foreach (var c in cats.EnumerateArray())
+                {
+                    if (c.TryGetProperty("description", out var cd))
+                        catNames.Add(cd.GetString() ?? "");
+                }
+                _editGame.Tags = string.Join(", ", catNames);
+            }
+
+            // Free to play
+            if (data.TryGetProperty("is_free", out var free))
+                _editGame.IsFreeToPlay = free.GetBoolean();
+
+            Snackbar.Add($"Jocul \"{_editGame.Title}\" a fost preluat de pe Steam!", Severity.Success);
+            StateHasChanged();
+        }
+        catch (HttpRequestException)
+        {
+            Snackbar.Add("Eroare de conexiune la Steam API. Verifică ID-ul și încearcă din nou.", Severity.Error);
+        }
+        catch (JsonException)
+        {
+            Snackbar.Add("Răspuns invalid de la Steam API. Încearcă din nou.", Severity.Error);
+        }
+        catch (Exception ex)
+        {
+            Snackbar.Add($"Eroare neașteptată: {ex.Message}", Severity.Error);
+        }
+        finally
+        {
+            _fetching = false;
+        }
+    }
+
+    // ── Image Upload ─────────────────────────────────────────────────────────
+    private async Task HandleImageUpload(InputFileChangeEventArgs e)
+    {
+        var file = e.File;
+        if (file is null) return;
+
+        // Validate file type
+        var ext = Path.GetExtension(file.Name).ToLowerInvariant();
+        if (ext is not ".jpg" and not ".jpeg" and not ".png" and not ".webp")
+        {
+            Snackbar.Add("Format neacceptat. Folosește JPG, PNG sau WEBP.", Severity.Error);
+            return;
+        }
+
+        // Validate size (max 5MB)
+        if (file.Size > 5 * 1024 * 1024)
+        {
+            Snackbar.Add("Imaginea este prea mare. Maximum 5MB.", Severity.Error);
+            return;
+        }
+
+        try
+        {
+            var uploadsDir = Path.Combine(WebHostEnv.WebRootPath, "uploads", "game-headers");
+            Directory.CreateDirectory(uploadsDir);
+
+            var fileName = $"{Guid.NewGuid()}{ext}";
+            var filePath = Path.Combine(uploadsDir, fileName);
+
+            await using var stream = new FileStream(filePath, FileMode.Create);
+            await file.OpenReadStream(maxAllowedSize: 5 * 1024 * 1024).CopyToAsync(stream);
+
+            _editGame.HeaderImageUrl = $"/uploads/game-headers/{fileName}";
+            _uploadPreviewVisible = true;
+
+            Snackbar.Add($"Imaginea \"{file.Name}\" a fost încărcată!", Severity.Success);
+            StateHasChanged();
+        }
+        catch (Exception ex)
+        {
+            Snackbar.Add($"Eroare la încărcarea imaginii: {ex.Message}", Severity.Error);
+        }
+    }
+
     private class GameEditModel
     {
         public int    Id                     { get; set; }
         public string Title                  { get; set; } = "";
+        public string Edition                { get; set; } = "";
         public string Genre                  { get; set; } = "";
         public string Description            { get; set; } = "";
         public double EstimatedGameplayHours { get; set; }
         public int?   MetacriticScore        { get; set; }
         public bool   IsFreeToPlay           { get; set; }
         public string HeaderImageUrl         { get; set; } = "";
+        public string Developer              { get; set; } = "";
+        public string Publisher              { get; set; } = "";
+        public string Tags                   { get; set; } = "";
+        public string KeyType                { get; set; } = "Steam Key";
+        public HashSet<string> SelectedPlatforms { get; set; } = [];
     }
 }

@@ -93,7 +93,7 @@
                 @if (!string.IsNullOrEmpty(context.AffiliateLink))
                 {
                     <MudButton Variant="Variant.Outlined" Color="Color.Primary" Size="Size.Small"
-                               OnClick="@(() => JS.InvokeVoidAsync("open", context.AffiliateLink, "_blank"))"
+                               OnClick="@(() => BuyClick(context))"
                                EndIcon="@Icons.Material.Filled.OpenInNew">
                         Cumpără
                     </MudButton>
@@ -106,6 +106,14 @@
 
 @code {
     [Parameter, EditorRequired] public List<PriceRecord> Prices { get; set; } = [];
+    [Parameter] public EventCallback<PriceRecord> OnBuyClick { get; set; }
+
+    private async Task BuyClick(PriceRecord record)
+    {
+        if (OnBuyClick.HasDelegate)
+            await OnBuyClick.InvokeAsync(record);
+        await JS.InvokeVoidAsync("open", record.AffiliateLink, "_blank");
+    }
 
     private IOrderedEnumerable<PriceRecord> SortedPrices => Prices.OrderBy(p => p.CurrentPrice);
 

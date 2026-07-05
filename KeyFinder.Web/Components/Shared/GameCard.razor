@@ -27,14 +27,9 @@
             </div>
         }
         <div style="position:absolute;bottom:8px;left:8px;background:rgba(124,58,237,0.85);color:#E2E8F0;border-radius:6px;padding:2px 8px;font-size:11px;font-weight:500;">
-            @Game.Genre
+            @GameService.NormalizeGenre(Game.Genre)
         </div>
-        @* Wishlist heart button overlay *@
-        <MudIconButton Icon="@(_inWishlist ? Icons.Material.Filled.Favorite : Icons.Material.Outlined.FavoriteBorder)"
-                       Size="Size.Small"
-                       Style="@($"position:absolute;top:6px;right:6px;background:rgba(15,15,26,0.75);color:{(_inWishlist ? "#EF4444" : "#94A3B8")};border-radius:50%;padding:4px;backdrop-filter:blur(4px);")"
-                       OnClick="ToggleWishlist"
-                       aria-label="@(_inWishlist ? "Elimină din wishlist" : "Adaugă la wishlist")" />
+        @* Wishlist button — mutat in card actions, stilizat ca butoanele de sortare *@
     </div>
 
     <MudCardContent Style="padding:1rem;">
@@ -50,7 +45,7 @@
         @if (!string.IsNullOrWhiteSpace(Game.Platforms) && Game.Platforms != "PC")
         {
             <div style="display:flex;flex-wrap:wrap;gap:4px;margin-top:7px;">
-                @foreach (var plat in Game.Platforms.Split('/').Select(p => p.Trim()).Take(4))
+                @foreach (var plat in Game.Platforms.Split(" | ", StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries).Take(4))
                 {
                     <span style="background:@PlatformBg(plat);color:@PlatformColor(plat);border-radius:5px;padding:1px 7px;font-size:10px;font-weight:600;white-space:nowrap;">
                         @PlatformShort(plat)
@@ -99,12 +94,20 @@
         }
     </MudCardContent>
 
-    <MudCardActions Style="padding:.75rem 1rem 1rem;border-top:1px solid #2D2D4E;">
-        <MudButton FullWidth="true" Variant="Variant.Filled" Color="Color.Primary"
+    <MudCardActions Style="padding:.75rem 1rem 1rem;border-top:1px solid #2D2D4E;display:flex;gap:8px;flex-wrap:wrap;">
+        <MudButton Variant="Variant.Filled" Color="Color.Primary"
                    Href="@($"/game/{Game.Id}")" Size="Size.Small"
-                   Style="border-radius:8px;font-weight:600;"
+                   Style="border-radius:8px;font-weight:600;flex:1;"
                    StartIcon="@(EditionCount > 1 ? Icons.Material.Filled.LibraryBooks : Icons.Material.Filled.CompareArrows)">
             @(EditionCount > 1 ? "Alege Ediția" : "Compară Prețuri")
+        </MudButton>
+        <MudButton Variant="Variant.Outlined"
+                   Size="Size.Small"
+                   StartIcon="@(_inWishlist ? Icons.Material.Filled.Favorite : Icons.Material.Outlined.FavoriteBorder)"
+                   Style="@($"border:1px solid #2D2D4E;color:{(_inWishlist ? "#EF4444" : "#94A3B8")};border-radius:8px;font-weight:600;background:#1A1A2E;height:36px;min-width:44px;text-transform:none;")"
+                   OnClick="ToggleWishlist"
+                   aria-label="@(_inWishlist ? "Elimină din wishlist" : "Adaugă la wishlist")">
+            @(_inWishlist ? "În Wishlist" : "Wishlist")
         </MudButton>
     </MudCardActions>
 </MudCard>

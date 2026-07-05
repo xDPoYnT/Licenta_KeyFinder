@@ -15,15 +15,18 @@
                   Adornment="Adornment.Start" AdornmentIcon="@Icons.Material.Filled.FilterList"
                   Variant="Variant.Outlined" Dense="true" Style="min-width:260px;"
                   Immediate="true" />
-    <MudSelect T="string" @bind-Value="_genre" Label="Gen" Variant="Variant.Outlined"
-               Dense="true" Style="min-width:160px;">
+    <MudSelect T="string" @bind-Value="_genre" @bind-Value:after="StateHasChanged" Placeholder="Gen" Variant="Variant.Outlined"
+               Dense="true" Style="min-width:160px;"
+               AnchorOrigin="Origin.TopCenter" TransformOrigin="Origin.BottomCenter" PopoverClass="kf-select-popover">
         <MudSelectItem Value="@("")">Toate genurile</MudSelectItem>
         @foreach (var g in _genres)
         { <MudSelectItem Value="@g">@g</MudSelectItem> }
     </MudSelect>
-    <MudSelect T="string" @bind-Value="_sort" Label="Sortare" Variant="Variant.Outlined"
-               Dense="true" Style="min-width:220px;">
-        <MudSelectItem Value="@("gvi")">GVI descrescător</MudSelectItem>
+    <MudSelect T="string" @bind-Value="_sort" @bind-Value:after="StateHasChanged" Placeholder="Sortare" Variant="Variant.Outlined"
+               Dense="true" Style="min-width:220px;"
+               AnchorOrigin="Origin.TopCenter" TransformOrigin="Origin.BottomCenter" PopoverClass="kf-select-popover">
+        <MudSelectItem Value="@("gvi_desc")">GVI descrescător</MudSelectItem>
+        <MudSelectItem Value="@("gvi_asc")">GVI crescător</MudSelectItem>
         <MudSelectItem Value="@("price_asc")">Preț: cel mai mic</MudSelectItem>
         <MudSelectItem Value="@("price_desc")">Preț: cel mai mare</MudSelectItem>
         <MudSelectItem Value="@("metacritic")">Metacritic descrescător</MudSelectItem>
@@ -58,7 +61,7 @@ else
 @code {
     private string _search = "";
     private string _genre  = "";
-    private string _sort   = "gvi";
+    private string _sort   = "gvi_desc";
     private bool   _loading = true;
     private List<Game>   _all    = [];
     private List<string> _genres = [];
@@ -73,12 +76,13 @@ else
                 list = list.Where(g => g.Title.Contains(_search, StringComparison.OrdinalIgnoreCase)
                                     || g.Genre.Contains(_search, StringComparison.OrdinalIgnoreCase));
             if (!string.IsNullOrWhiteSpace(_genre))
-                list = list.Where(g => g.Genre == _genre);
+                list = list.Where(g => GameService.NormalizeGenre(g.Genre) == _genre);
             return _sort switch
             {
                 "price_asc"  => list.OrderBy(g => GameService.GetLowestPrice(g)?.CurrentPrice ?? 9999),
                 "price_desc" => list.OrderByDescending(g => GameService.GetLowestPrice(g)?.CurrentPrice ?? 0),
-                "gvi"        => list.OrderByDescending(g => GameService.GetLowestPrice(g)?.GameplayValueIndex ?? 0),
+                "gvi_desc"   => list.OrderByDescending(g => GameService.GetLowestPrice(g)?.GameplayValueIndex ?? 0),
+                "gvi_asc"    => list.OrderBy(g => GameService.GetLowestPrice(g)?.GameplayValueIndex ?? 9999),
                 "metacritic" => list.OrderByDescending(g => g.MetacriticScore ?? 0),
                 "title"      => list.OrderBy(g => g.Title),
                 "title_desc" => list.OrderByDescending(g => g.Title),
@@ -93,7 +97,7 @@ else
         var all = await GameSvc.GetAllAsync();
         _editionCounts = all.GroupBy(g => g.Title).ToDictionary(g => g.Key, g => g.Count());
         _all    = await GameSvc.GetGroupedByTitleAsync();
-        _genres = _all.Select(g => g.Genre).Distinct().OrderBy(g => g).ToList();
+        _genres = await GameSvc.GetGenreCategoriesAsync();
         _loading = false;
     }
 }
